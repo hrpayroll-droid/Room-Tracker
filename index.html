@@ -276,6 +276,12 @@ body {
   border: 1px solid #cbd5e1;
 }
 
+.badge-dept {
+  background: #eef2ff;
+  color: #3730a3;
+  border: 1px solid #c7d2fe;
+}
+
 /* Main Content */
 .main-content {
   padding-top: 20px;
@@ -389,15 +395,9 @@ body {
 /* KPI Grid */
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
   gap: 12px;
   margin-bottom: 20px;
-}
-
-@media (max-width: 1150px) {
-  .kpi-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 640px) {
@@ -422,6 +422,11 @@ body {
 .kpi-highlight-indigo {
   border-color: #c7d2fe;
   background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100%);
+}
+
+.kpi-highlight-amber {
+  border-color: #fde68a;
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
 }
 
 .kpi-label {
@@ -1090,9 +1095,185 @@ body {
   }
 }
 
+/* Login Screen */
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 50%, #f8fafc 100%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 26px;
+  box-shadow: var(--shadow-lg);
+}
+
+.login-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.login-header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.login-header p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.login-error {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.pass-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pass-wrap input {
+  width: 100%;
+  padding-right: 60px;
+}
+
+.pass-toggle {
+  position: absolute;
+  right: 8px;
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.login-foot-note {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid #c7d2fe;
+}
+
+.user-card-row {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  margin-bottom: 10px;
+  background: var(--surface-alt);
+}
+
+.user-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 700px) {
+  .user-card-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.user-perms-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #334155;
+}
+
 </style>
 </head>
 <body>
+  <!-- Login Screen -->
+  <section id="loginScreen" class="login-screen no-print">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </div>
+        <div>
+          <h1>RoomTrack Pro</h1>
+          <p>Department &amp; Admin Portal Login</p>
+        </div>
+      </div>
+
+      <div id="loginError" class="login-error hidden"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginUsername">User ID</label>
+          <input type="text" id="loginUsername" required autocomplete="username" placeholder="Enter your Admin or Department ID" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <div class="pass-wrap">
+            <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Enter password" />
+            <button type="button" id="btnToggleLoginPass" class="pass-toggle">Show</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;padding:10px 14px;">Login to Dashboard</button>
+      </form>
+
+      <div class="login-foot-note">
+        4 Departments (Tower Crane, Passenger Hoist, RSP, DG Genset) &amp; Master Admin Access.<br />
+        Contact Admin if you need your Department ID or Password.
+      </div>
+    </div>
+  </section>
+
+  <!-- Main App Shell (Visible After Login) -->
+  <div id="appShell" class="hidden">
   <!-- Top Header -->
   <header class="app-header no-print">
     <div class="container header-inner">
@@ -1110,6 +1291,18 @@ body {
       </div>
 
       <div class="header-actions">
+        <span id="currentUserBadge" class="user-pill">User</span>
+
+        <button id="btnManageUsers" class="btn btn-outline btn-icon-text hidden" title="Create &amp; Manage Department IDs and Passwords">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Manage IDs</span>
+        </button>
+
         <button id="btnReminders" class="btn btn-outline btn-icon-text" title="View Payment Reminders">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
@@ -1127,7 +1320,7 @@ body {
           <span id="notifyBtnText">Alerts Off</span>
         </button>
 
-        <div class="dropdown">
+        <div id="backupDropdownWrap" class="dropdown">
           <button id="btnDataMenu" class="btn btn-outline btn-icon-text" title="Export or Import Data">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -1138,24 +1331,26 @@ body {
           </button>
           <div id="dataMenu" class="dropdown-menu hidden">
             <button id="btnExportCsv" class="dropdown-item">Export Excel (CSV)</button>
-            <button id="btnExportJson" class="dropdown-item">Download Backup (JSON)</button>
-            <label class="dropdown-item file-label">
+            <button id="btnExportJson" class="dropdown-item admin-only">Download Backup (JSON)</button>
+            <label class="dropdown-item file-label admin-only">
               Restore Backup (JSON)
               <input id="inputImportJson" type="file" accept=".json" hidden />
             </label>
-            <hr class="dropdown-divider" />
-            <button id="btnLoadDemo" class="dropdown-item">Load Sample Demo Data</button>
-            <button id="btnClearAll" class="dropdown-item text-danger">Clear All Data</button>
+            <hr class="dropdown-divider admin-only" />
+            <button id="btnLoadDemo" class="dropdown-item admin-only">Load Sample Demo Data</button>
+            <button id="btnClearAll" class="dropdown-item text-danger admin-only">Clear All Data</button>
           </div>
         </div>
 
-        <button id="btnAddRoom" class="btn btn-primary btn-icon-text">
+        <button id="btnAddRoom" class="btn btn-primary btn-icon-text admin-only">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <line x1="5" y1="12" x2="19" y2="12"></line>
           </svg>
           <span>Add Room</span>
         </button>
+
+        <button id="btnLogout" class="btn btn-danger-ghost" title="Logout">Logout</button>
       </div>
     </div>
   </header>
@@ -1196,22 +1391,28 @@ body {
         <div class="kpi-sub" id="kpiVacantRooms">0 rooms have space</div>
       </div>
 
-      <div class="kpi-card">
+      <div class="kpi-card billing-kpi">
         <div class="kpi-label">Total Room Rent</div>
         <div class="kpi-value" id="kpiRent">₹0</div>
         <div class="kpi-sub">Base rent total</div>
       </div>
 
-      <div class="kpi-card">
+      <div class="kpi-card billing-kpi">
         <div class="kpi-label">Electricity Bill</div>
         <div class="kpi-value" id="kpiElec">₹0</div>
         <div class="kpi-sub" id="kpiUnits">0 units consumed</div>
       </div>
 
-      <div class="kpi-card kpi-highlight-indigo">
+      <div class="kpi-card kpi-highlight-indigo billing-kpi">
         <div class="kpi-label">Total Bill / Pending</div>
         <div class="kpi-value" id="kpiTotalBill">₹0</div>
         <div class="kpi-sub" id="kpiPendingBill">Pending: ₹0</div>
+      </div>
+
+      <div class="kpi-card kpi-highlight-amber master-kpi">
+        <div class="kpi-label">Security &amp; Advance</div>
+        <div class="kpi-value" id="kpiSecurity">₹0</div>
+        <div class="kpi-sub" id="kpiAdvance">Advance: ₹0 to Owners</div>
       </div>
     </section>
 
@@ -1222,10 +1423,19 @@ body {
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input type="text" id="searchInput" placeholder="Search room, site, location, owner, tenant, phone..." />
+        <input type="text" id="searchInput" placeholder="Search room, department, site, location, owner, tenant, phone..." />
       </div>
 
       <div class="filters-group">
+        <select id="filterDepartment" aria-label="Filter by Department">
+          <option value="all">All Departments</option>
+          <option value="Tower Crane">Tower Crane</option>
+          <option value="Passenger Hoist">Passenger Hoist</option>
+          <option value="RSP">RSP</option>
+          <option value="DG Genset">DG Genset</option>
+          <option value="Other">Other</option>
+        </select>
+
         <select id="filterSite" aria-label="Filter by Site">
           <option value="all">All Sites</option>
         </select>
@@ -1260,7 +1470,7 @@ body {
       <div class="empty-icon">🏠</div>
       <h3>No Rooms Found</h3>
       <p>Add your first room or adjust your search/filters to view records.</p>
-      <button id="btnEmptyAdd" class="btn btn-primary">+ Add First Room</button>
+      <button id="btnEmptyAdd" class="btn btn-primary admin-only">+ Add First Room</button>
     </section>
 
     <!-- Table View -->
@@ -1268,8 +1478,8 @@ body {
       <table class="data-table">
         <thead>
           <tr>
-            <th>Room, Site &amp; Location</th>
-            <th>Owner, Contact &amp; Account</th>
+            <th>Room, Dept, Site &amp; Location</th>
+            <th>Owner, Account, Security &amp; Advance</th>
             <th>Tenants &amp; Vacancy</th>
             <th>Month</th>
             <th>Rent &amp; Electricity</th>
@@ -1299,11 +1509,21 @@ body {
 
         <!-- Section 1: Room & Site -->
         <div class="form-section">
-          <h3 class="form-section-title">1. Room, Site &amp; Location Details</h3>
-          <div class="form-grid-3">
+          <h3 class="form-section-title">1. Room, Department, Site &amp; Location Details</h3>
+          <div class="form-grid-4">
             <div class="form-group">
               <label for="roomName">Room No. / Name <span class="req">*</span></label>
               <input type="text" id="roomName" required placeholder="e.g. Room 101 / Flat A-2" />
+            </div>
+            <div class="form-group">
+              <label for="department">Department <span class="req">*</span></label>
+              <select id="department" required>
+                <option value="Tower Crane">Tower Crane</option>
+                <option value="Passenger Hoist">Passenger Hoist</option>
+                <option value="RSP">RSP</option>
+                <option value="DG Genset">DG Genset</option>
+                <option value="Other">Other</option>
+              </select>
             </div>
             <div class="form-group">
               <label for="siteName">Site / Building Name <span class="req">*</span></label>
@@ -1318,7 +1538,7 @@ body {
 
         <!-- Section 2: Owner & Account Details -->
         <div class="form-section">
-          <h3 class="form-section-title">2. Owner Contact &amp; Bank Account Details</h3>
+          <h3 class="form-section-title">2. Owner Contact, Account, Security Money &amp; Advance</h3>
           <div class="form-grid-3">
             <div class="form-group">
               <label for="ownerName">Owner Name <span class="req">*</span></label>
@@ -1347,6 +1567,41 @@ body {
             <div class="form-group">
               <label for="ifscCode">IFSC Code</label>
               <input type="text" id="ifscCode" placeholder="e.g. HDFC0001234" style="text-transform:uppercase" />
+            </div>
+          </div>
+
+          <div class="elec-box" style="margin-top:10px;">
+            <div style="font-size:12px;font-weight:700;color:#92400e;margin-bottom:8px;">Security Money &amp; Room Advance Paid to Owner</div>
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="securityStatus">Security Money Status</label>
+                <select id="securityStatus">
+                  <option value="Given">Given to Owner</option>
+                  <option value="Partial">Partial Given</option>
+                  <option value="Not Given">Not Given</option>
+                  <option value="Refunded">Refunded</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="securityAmount">Security Money Given (₹)</label>
+                <input type="number" id="securityAmount" min="0" step="0.01" value="0" placeholder="e.g. 15000" />
+              </div>
+              <div class="form-group">
+                <label for="securityDate">Security Given Date</label>
+                <input type="date" id="securityDate" />
+              </div>
+              <div class="form-group">
+                <label for="advanceAmount">Room Advance Paid (₹)</label>
+                <input type="number" id="advanceAmount" min="0" step="0.01" value="0" placeholder="e.g. 5000" />
+              </div>
+              <div class="form-group">
+                <label for="advanceDate">Advance Paid Date</label>
+                <input type="date" id="advanceDate" />
+              </div>
+              <div class="form-group">
+                <label for="securityAdvanceNote">Security / Advance Note</label>
+                <input type="text" id="securityAdvanceNote" placeholder="e.g. Refundable deposit via UPI" />
+              </div>
             </div>
           </div>
         </div>
@@ -1502,8 +1757,8 @@ body {
         <button type="button" id="btnDetailCopyReminder" class="btn btn-outline">Copy Reminder</button>
         <a id="btnDetailWhatsApp" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-success">WhatsApp Reminder</a>
         <button type="button" id="btnDetailPrint" class="btn btn-outline">Print / Save PDF</button>
-        <button type="button" id="btnDetailNextMonth" class="btn btn-indigo">Rollover Next Month</button>
-        <button type="button" id="btnDetailMarkPaid" class="btn btn-primary">Mark as Paid</button>
+        <button type="button" id="btnDetailNextMonth" class="btn btn-indigo admin-only">Rollover Next Month</button>
+        <button type="button" id="btnDetailMarkPaid" class="btn btn-primary admin-only">Mark as Paid</button>
       </div>
     </div>
   </div>
@@ -1562,6 +1817,31 @@ body {
     </div>
   </div>
 
+  <!-- Manage User IDs & Passwords Modal (Admin Only) -->
+  <div id="usersModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="usersModalTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2 id="usersModalTitle">Manage Admin &amp; Department IDs / Passwords</h2>
+        <button class="modal-close" data-close="usersModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="usersForm" class="modal-body">
+        <p style="margin:0 0 12px;font-size:12px;color:var(--text-muted);">
+          Yahan se aap har Department (<strong>Tower Crane, Passenger Hoist, RSP, DG Genset</strong>) aur <strong>Admin</strong> ka Login ID, Password aur Permissions set/change kar sakte hain.
+        </p>
+        <div id="usersListContainer"></div>
+        <div style="margin-top:10px;">
+          <button type="button" id="btnAddDeptUser" class="btn btn-sm btn-outline">+ Add Extra Department ID</button>
+        </div>
+        <div class="modal-footer" style="margin:14px -20px -18px;">
+          <button type="button" class="btn btn-outline" data-close="usersModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save All IDs &amp; Passwords</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  </div><!-- /#appShell -->
+
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden no-print" role="status"></div>
 
@@ -1571,6 +1851,8 @@ body {
 
   const STORAGE_KEY = 'roomtrack_pro_v1';
   const VIEW_KEY = 'roomtrack_pro_view_v1';
+  const USERS_KEY = 'roomtrack_users_v1';
+  const SESSION_KEY = 'roomtrack_session_v1';
 
   // ---- Date Helpers (Local Timezone Safe) ----
   function toLocalDateStr(date) {
@@ -1645,6 +1927,7 @@ body {
       {
         id: generateId(),
         roomName: 'Room 101',
+        department: 'Tower Crane',
         siteName: 'Sunshine Residency',
         location: 'Sector 62, Noida, UP',
         ownerName: 'Rajesh Sharma',
@@ -1654,6 +1937,12 @@ body {
         accountHolder: 'Rajesh Sharma',
         accountNumber: '50100234891201',
         ifscCode: 'HDFC0001234',
+        securityStatus: 'Given',
+        securityAmount: 18000,
+        securityDate: addDaysStr(now, -60),
+        advanceAmount: 4500,
+        advanceDate: addDaysStr(now, -15),
+        securityAdvanceNote: '2 months security deposit paid via UPI (refundable)',
         totalSeats: 3,
         occupiedSeats: 2,
         tenants: [
@@ -1680,6 +1969,7 @@ body {
       {
         id: generateId(),
         roomName: 'Room 204 (2nd Floor)',
+        department: 'Passenger Hoist',
         siteName: 'Green Park PG',
         location: 'Hauz Khas, New Delhi',
         ownerName: 'Sunita Devi',
@@ -1689,6 +1979,12 @@ body {
         accountHolder: 'Sunita Devi',
         accountNumber: '309811223344',
         ifscCode: 'SBIN0004567',
+        securityStatus: 'Given',
+        securityAmount: 22000,
+        securityDate: addDaysStr(now, -90),
+        advanceAmount: 0,
+        advanceDate: '',
+        securityAdvanceNote: 'Full security paid by NEFT',
         totalSeats: 2,
         occupiedSeats: 2,
         tenants: [
@@ -1715,6 +2011,7 @@ body {
       {
         id: generateId(),
         roomName: 'Flat B-12',
+        department: 'RSP',
         siteName: 'Metro View Apartments',
         location: 'Indirapuram, Ghaziabad',
         ownerName: 'Vikram Malhotra',
@@ -1724,6 +2021,12 @@ body {
         accountHolder: 'Vikram Malhotra',
         accountNumber: '004501556677',
         ifscCode: 'ICIC0000045',
+        securityStatus: 'Given',
+        securityAmount: 28000,
+        securityDate: addDaysStr(now, -45),
+        advanceAmount: 7000,
+        advanceDate: addDaysStr(now, -10),
+        securityAdvanceNote: 'Security ₹28,000 + ₹7,000 advance paid to owner',
         totalSeats: 4,
         occupiedSeats: 3,
         tenants: [
@@ -1753,6 +2056,7 @@ body {
       {
         id: generateId(),
         roomName: 'Room G-02',
+        department: 'DG Genset',
         siteName: 'Sunshine Residency',
         location: 'Sector 62, Noida, UP',
         ownerName: 'Rajesh Sharma',
@@ -1762,6 +2066,12 @@ body {
         accountHolder: 'Rajesh Sharma',
         accountNumber: '50100234891201',
         ifscCode: 'HDFC0001234',
+        securityStatus: 'Given',
+        securityAmount: 15000,
+        securityDate: addDaysStr(now, -120),
+        advanceAmount: 2500,
+        advanceDate: addDaysStr(now, -30),
+        securityAdvanceNote: 'Security deposit receipt signed',
         totalSeats: 2,
         occupiedSeats: 1,
         tenants: [
@@ -1791,8 +2101,111 @@ body {
 
   // ---- State ----
   let rooms = [];
+  let users = [];
+  let currentUser = null;
   let viewMode = localStorage.getItem(VIEW_KEY) || 'table';
   let activeDetailRoomId = null;
+
+  function createDefaultUsers() {
+    return [
+      {
+        uid: 'u_admin',
+        username: 'admin',
+        password: '123',
+        displayName: 'Master Admin',
+        role: 'admin',
+        department: 'ALL',
+        canViewBilling: true,
+        canViewMaster: true
+      },
+      {
+        uid: 'u_crane',
+        username: 'towercrane',
+        password: '123',
+        displayName: 'Tower Crane Dept',
+        role: 'department',
+        department: 'Tower Crane',
+        canViewBilling: true,
+        canViewMaster: false
+      },
+      {
+        uid: 'u_hoist',
+        username: 'hoist',
+        password: '123',
+        displayName: 'Passenger Hoist Dept',
+        role: 'department',
+        department: 'Passenger Hoist',
+        canViewBilling: true,
+        canViewMaster: false
+      },
+      {
+        uid: 'u_rsp',
+        username: 'rsp',
+        password: '123',
+        displayName: 'RSP Dept',
+        role: 'department',
+        department: 'RSP',
+        canViewBilling: true,
+        canViewMaster: false
+      },
+      {
+        uid: 'u_dg',
+        username: 'dggenset',
+        password: '123',
+        displayName: 'DG Genset Dept',
+        role: 'department',
+        department: 'DG Genset',
+        canViewBilling: true,
+        canViewMaster: false
+      }
+    ];
+  }
+
+  function loadUsers() {
+    const raw = localStorage.getItem(USERS_KEY);
+    if (raw === null) {
+      users = createDefaultUsers();
+      saveUsers();
+    } else {
+      try {
+        const parsed = JSON.parse(raw);
+        users = Array.isArray(parsed) && parsed.length ? parsed : createDefaultUsers();
+      } catch {
+        users = createDefaultUsers();
+      }
+    }
+  }
+
+  function saveUsers() {
+    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  }
+
+  function restoreSession() {
+    const uid = localStorage.getItem(SESSION_KEY);
+    if (!uid) {
+      currentUser = null;
+      return;
+    }
+    currentUser = users.find(u => u.uid === uid) || null;
+  }
+
+  function isAdmin() {
+    return !!(currentUser && currentUser.role === 'admin');
+  }
+
+  function canSeeBilling() {
+    return isAdmin() || !!(currentUser && currentUser.canViewBilling);
+  }
+
+  function canSeeMaster() {
+    return isAdmin() || !!(currentUser && currentUser.canViewMaster);
+  }
+
+  function getVisibleRooms() {
+    if (!currentUser) return [];
+    if (isAdmin()) return rooms;
+    return rooms.filter(r => (r.department || 'Other') === currentUser.department);
+  }
 
   function loadRooms() {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -1803,6 +2216,30 @@ body {
       try {
         const parsed = JSON.parse(raw);
         rooms = Array.isArray(parsed) ? parsed : [];
+        let migrated = false;
+        const sampleDefaults = {
+          'Room 101': { department: 'Tower Crane', securityStatus: 'Given', securityAmount: 18000, advanceAmount: 4500, securityAdvanceNote: '2 months security deposit paid via UPI (refundable)' },
+          'Room 204 (2nd Floor)': { department: 'Passenger Hoist', securityStatus: 'Given', securityAmount: 22000, advanceAmount: 0, securityAdvanceNote: 'Full security paid by NEFT' },
+          'Flat B-12': { department: 'RSP', securityStatus: 'Given', securityAmount: 28000, advanceAmount: 7000, securityAdvanceNote: 'Security ₹28,000 + ₹7,000 advance paid to owner' },
+          'Room G-02': { department: 'DG Genset', securityStatus: 'Given', securityAmount: 15000, advanceAmount: 2500, securityAdvanceNote: 'Security deposit receipt signed' }
+        };
+        rooms.forEach(r => {
+          const def = sampleDefaults[r.roomName];
+          if (!r.department) {
+            r.department = def ? def.department : 'Other';
+            migrated = true;
+          }
+          if (r.securityAmount === undefined) {
+            r.securityStatus = def ? def.securityStatus : 'Not Given';
+            r.securityAmount = def ? def.securityAmount : 0;
+            r.securityDate = r.securityDate || '';
+            r.advanceAmount = def ? def.advanceAmount : 0;
+            r.advanceDate = r.advanceDate || '';
+            r.securityAdvanceNote = def ? def.securityAdvanceNote : '';
+            migrated = true;
+          }
+        });
+        if (migrated) saveRooms();
       } catch {
         rooms = [];
       }
@@ -1824,6 +2261,9 @@ body {
     const elecAmount = Math.max(0, Number(r.elecAmount) || 0);
     const elecUnits = Math.max(0, Number(r.elecUnits) || 0);
     const elecRate = Math.max(0, Number(r.elecRate) || 0);
+    const securityAmount = Math.max(0, Number(r.securityAmount) || 0);
+    const advanceAmount = Math.max(0, Number(r.advanceAmount) || 0);
+    const securityStatus = r.securityStatus || (securityAmount > 0 ? 'Given' : 'Not Given');
 
     const totalBill = Math.round((roomRent + elecAmount + otherCharges) * 100) / 100;
     const paidAmount = r.paymentStatus === 'Paid'
@@ -1867,6 +2307,9 @@ body {
       elecAmount,
       elecUnits,
       elecRate,
+      securityAmount,
+      advanceAmount,
+      securityStatus,
       totalBill,
       paidAmount,
       balanceDue,
@@ -1889,19 +2332,24 @@ body {
     if (r.upiId) acctLines.push(`UPI: ${r.upiId}`);
     if (r.accountNumber) acctLines.push(`Bank: ${r.bankName || ''} A/C ${r.accountNumber} (IFSC: ${r.ifscCode || '-'})`);
 
-    return [
+    const showBill = canSeeBilling();
+    const showMaster = canSeeMaster();
+    const lines = [
       `🔔 *PAYMENT REMINDER — ${r.roomName}*`,
+      r.department ? `Department: ${r.department}` : null,
       `Site: ${r.siteName} (${r.location})`,
       `Month: ${formatMonthLabel(r.billingMonth)}`,
-      `Room Rent: ${formatINR(m.roomRent)}`,
-      elecInfo,
-      m.otherCharges > 0 ? `Other Charges: ${formatINR(m.otherCharges)}` : null,
-      `*Total Bill: ${formatINR(m.totalBill)}*`,
-      m.paidAmount > 0 && m.balanceDue > 0 ? `Paid: ${formatINR(m.paidAmount)} | *Balance Due: ${formatINR(m.balanceDue)}*` : null,
+      showBill ? `Room Rent: ${formatINR(m.roomRent)}` : null,
+      showBill ? elecInfo : null,
+      (showBill && m.otherCharges > 0) ? `Other Charges: ${formatINR(m.otherCharges)}` : null,
+      showBill ? `*Total Bill: ${formatINR(m.totalBill)}*` : null,
+      (showBill && m.paidAmount > 0 && m.balanceDue > 0) ? `Paid: ${formatINR(m.paidAmount)} | *Balance Due: ${formatINR(m.balanceDue)}*` : null,
       `Due Date: ${formatDisplayDate(r.dueDate)} (${m.dueLabel})`,
       `Owner: ${r.ownerName} (${r.ownerPhone})`,
-      acctLines.length ? `Payment Details: ${acctLines.join(' | ')}` : null
-    ].filter(Boolean).join('\n');
+      (showMaster && (m.securityAmount > 0 || m.advanceAmount > 0)) ? `Security Held: ${formatINR(m.securityAmount)} (${m.securityStatus}) | Advance Paid: ${formatINR(m.advanceAmount)}` : null,
+      (showMaster && acctLines.length) ? `Payment Details: ${acctLines.join(' | ')}` : null
+    ];
+    return lines.filter(Boolean).join('\n');
   }
 
   function buildWhatsAppUrl(r) {
@@ -1932,8 +2380,11 @@ body {
     kpiUnits: document.getElementById('kpiUnits'),
     kpiTotalBill: document.getElementById('kpiTotalBill'),
     kpiPendingBill: document.getElementById('kpiPendingBill'),
+    kpiSecurity: document.getElementById('kpiSecurity'),
+    kpiAdvance: document.getElementById('kpiAdvance'),
 
     searchInput: document.getElementById('searchInput'),
+    filterDepartment: document.getElementById('filterDepartment'),
     filterSite: document.getElementById('filterSite'),
     filterMonth: document.getElementById('filterMonth'),
     filterStatus: document.getElementById('filterStatus'),
@@ -1951,6 +2402,7 @@ body {
     roomForm: document.getElementById('roomForm'),
     roomId: document.getElementById('roomId'),
     roomName: document.getElementById('roomName'),
+    department: document.getElementById('department'),
     siteName: document.getElementById('siteName'),
     location: document.getElementById('location'),
     ownerName: document.getElementById('ownerName'),
@@ -1960,6 +2412,12 @@ body {
     accountHolder: document.getElementById('accountHolder'),
     accountNumber: document.getElementById('accountNumber'),
     ifscCode: document.getElementById('ifscCode'),
+    securityStatus: document.getElementById('securityStatus'),
+    securityAmount: document.getElementById('securityAmount'),
+    securityDate: document.getElementById('securityDate'),
+    advanceAmount: document.getElementById('advanceAmount'),
+    advanceDate: document.getElementById('advanceDate'),
+    securityAdvanceNote: document.getElementById('securityAdvanceNote'),
     totalSeats: document.getElementById('totalSeats'),
     occupiedSeats: document.getElementById('occupiedSeats'),
     vacantSeatsDisplay: document.getElementById('vacantSeatsDisplay'),
@@ -2006,6 +2464,21 @@ body {
     payModeInput: document.getElementById('payModeInput'),
     payNoteInput: document.getElementById('payNoteInput'),
 
+    loginScreen: document.getElementById('loginScreen'),
+    appShell: document.getElementById('appShell'),
+    loginForm: document.getElementById('loginForm'),
+    loginUsername: document.getElementById('loginUsername'),
+    loginPassword: document.getElementById('loginPassword'),
+    loginError: document.getElementById('loginError'),
+    btnToggleLoginPass: document.getElementById('btnToggleLoginPass'),
+    currentUserBadge: document.getElementById('currentUserBadge'),
+    btnManageUsers: document.getElementById('btnManageUsers'),
+    btnLogout: document.getElementById('btnLogout'),
+    usersModal: document.getElementById('usersModal'),
+    usersForm: document.getElementById('usersForm'),
+    usersListContainer: document.getElementById('usersListContainer'),
+    btnAddDeptUser: document.getElementById('btnAddDeptUser'),
+
     notifyBtnText: document.getElementById('notifyBtnText'),
     toast: document.getElementById('toast')
   };
@@ -2038,29 +2511,33 @@ body {
 
   // ---- Filtering ----
   function populateFilterOptions() {
+    const visible = getVisibleRooms();
     const curSite = el.filterSite.value;
     const curMonth = el.filterMonth.value;
 
-    const sites = [...new Set(rooms.map(r => r.siteName).filter(Boolean))].sort();
+    const sites = [...new Set(visible.map(r => r.siteName).filter(Boolean))].sort();
     el.filterSite.innerHTML = '<option value="all">All Sites</option>' +
       sites.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
     if (sites.includes(curSite)) el.filterSite.value = curSite;
 
-    const months = [...new Set(rooms.map(r => r.billingMonth).filter(Boolean))].sort().reverse();
+    const months = [...new Set(visible.map(r => r.billingMonth).filter(Boolean))].sort().reverse();
     el.filterMonth.innerHTML = '<option value="all">All Months</option>' +
       months.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(formatMonthLabel(m))}</option>`).join('');
     if (months.includes(curMonth)) el.filterMonth.value = curMonth;
   }
 
   function getFilteredRooms() {
+    const visible = getVisibleRooms();
     const q = el.searchInput.value.trim().toLowerCase();
+    const dept = el.filterDepartment.value;
     const site = el.filterSite.value;
     const month = el.filterMonth.value;
     const status = el.filterStatus.value;
     const vacancy = el.filterVacancy.value;
 
-    return rooms.filter(r => {
+    return visible.filter(r => {
       const m = computeRoomMetrics(r);
+      if (isAdmin() && dept !== 'all' && (r.department || 'Other') !== dept) return false;
       if (site !== 'all' && r.siteName !== site) return false;
       if (month !== 'all' && r.billingMonth !== month) return false;
       if (status === 'attention' && !['overdue', 'today', 'soon'].includes(m.urgency)) return false;
@@ -2070,15 +2547,54 @@ body {
 
       if (q) {
         const tenantHay = (r.tenants || []).map(t => `${t.name} ${t.phone} ${t.bed}`).join(' ');
-        const hay = `${r.roomName} ${r.siteName} ${r.location} ${r.ownerName} ${r.ownerPhone} ${r.upiId} ${r.bankName} ${tenantHay}`.toLowerCase();
+        const hay = `${r.roomName} ${r.department || ''} ${r.siteName} ${r.location} ${r.ownerName} ${r.ownerPhone} ${canSeeMaster() ? (r.upiId + ' ' + r.bankName) : ''} ${tenantHay}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
   }
 
+  function applyRolePermissionsUI() {
+    if (!currentUser) {
+      el.loginScreen.classList.remove('hidden');
+      el.appShell.classList.add('hidden');
+      return;
+    }
+
+    el.loginScreen.classList.add('hidden');
+    el.appShell.classList.remove('hidden');
+
+    const admin = isAdmin();
+    const showBill = canSeeBilling();
+    const showMaster = canSeeMaster();
+
+    el.currentUserBadge.textContent = admin
+      ? `👑 ${currentUser.displayName} (Master)`
+      : `🏢 ${currentUser.displayName} (${currentUser.department})`;
+
+    el.btnManageUsers.classList.toggle('hidden', !admin);
+    document.querySelectorAll('.admin-only').forEach(node => {
+      node.classList.toggle('hidden', !admin);
+    });
+    document.querySelectorAll('.billing-kpi').forEach(node => {
+      node.classList.toggle('hidden', !showBill);
+    });
+    document.querySelectorAll('.master-kpi').forEach(node => {
+      node.classList.toggle('hidden', !showMaster);
+    });
+
+    if (!admin) {
+      el.filterDepartment.value = currentUser.department;
+      el.filterDepartment.disabled = true;
+    } else {
+      el.filterDepartment.disabled = false;
+    }
+  }
+
   // ---- Rendering ----
   function render() {
+    applyRolePermissionsUI();
+    if (!currentUser) return;
     populateFilterOptions();
     renderKPIs();
     renderReminderBanner();
@@ -2087,7 +2603,8 @@ body {
   }
 
   function renderKPIs() {
-    const siteSet = new Set(rooms.map(r => (r.siteName || '').trim()).filter(Boolean));
+    const visible = getVisibleRooms();
+    const siteSet = new Set(visible.map(r => (r.siteName || '').trim()).filter(Boolean));
     let totalTenants = 0;
     let totalCapacity = 0;
     let totalVacant = 0;
@@ -2097,8 +2614,10 @@ body {
     let totalUnits = 0;
     let totalBill = 0;
     let totalPending = 0;
+    let totalSecurity = 0;
+    let totalAdvance = 0;
 
-    rooms.forEach(r => {
+    visible.forEach(r => {
       const m = computeRoomMetrics(r);
       totalTenants += m.occupiedSeats;
       totalCapacity += m.totalSeats;
@@ -2109,9 +2628,11 @@ body {
       totalUnits += m.elecUnits;
       totalBill += m.totalBill;
       totalPending += m.balanceDue;
+      if (m.securityStatus !== 'Refunded') totalSecurity += m.securityAmount;
+      totalAdvance += m.advanceAmount;
     });
 
-    el.kpiRooms.textContent = rooms.length;
+    el.kpiRooms.textContent = visible.length;
     el.kpiSites.textContent = `${siteSet.size} Site${siteSet.size === 1 ? '' : 's'}`;
     el.kpiTenants.textContent = totalTenants;
     el.kpiCapacity.textContent = `Out of ${totalCapacity} seats`;
@@ -2122,10 +2643,12 @@ body {
     el.kpiUnits.textContent = `${totalUnits} units consumed`;
     el.kpiTotalBill.textContent = formatINR(totalBill);
     el.kpiPendingBill.textContent = `Pending: ${formatINR(totalPending)}`;
+    el.kpiSecurity.textContent = formatINR(totalSecurity);
+    el.kpiAdvance.textContent = `Advance: ${formatINR(totalAdvance)} to Owners`;
   }
 
   function getUrgentRooms() {
-    return rooms
+    return getVisibleRooms()
       .map(r => ({ room: r, metrics: computeRoomMetrics(r) }))
       .filter(x => ['overdue', 'today', 'soon'].includes(x.metrics.urgency))
       .sort((a, b) => (a.metrics.diffDays ?? 999) - (b.metrics.diffDays ?? 999));
@@ -2133,6 +2656,8 @@ body {
 
   function renderReminderBanner() {
     const urgent = getUrgentRooms();
+    const showBill = canSeeBilling();
+    const admin = isAdmin();
     if (urgent.length > 0) {
       el.reminderCountBadge.textContent = urgent.length;
       el.reminderCountBadge.classList.remove('hidden');
@@ -2147,17 +2672,17 @@ body {
       el.reminderCardsRow.innerHTML = urgent.slice(0, 6).map(({ room: r, metrics: m }) => `
         <div class="reminder-mini-card">
           <div class="reminder-mini-top">
-            <div class="reminder-mini-room">${escapeHtml(r.roomName)} — ${escapeHtml(r.siteName)}</div>
+            <div class="reminder-mini-room">${escapeHtml(r.roomName)} ${r.department ? '[' + escapeHtml(r.department) + ']' : ''} — ${escapeHtml(r.siteName)}</div>
             <span class="reminder-mini-tag">${escapeHtml(m.dueLabel)}</span>
           </div>
           <div class="reminder-mini-meta">
-            Pay <strong>${formatINR(m.balanceDue)}</strong> on <strong>${escapeHtml(formatDisplayDate(r.dueDate))}</strong> (${escapeHtml(formatMonthLabel(r.billingMonth))})
+            ${showBill ? `Pay <strong>${formatINR(m.balanceDue)}</strong> on ` : 'Due on '}<strong>${escapeHtml(formatDisplayDate(r.dueDate))}</strong> (${escapeHtml(formatMonthLabel(r.billingMonth))})
           </div>
           <div class="reminder-mini-meta">
             Owner: ${escapeHtml(r.ownerName)} (${escapeHtml(r.ownerPhone)})
           </div>
           <div class="reminder-mini-actions">
-            <button class="btn btn-sm btn-outline-light" onclick="window.__rtPay('${escapeHtml(r.id)}')">Mark Paid</button>
+            ${admin ? `<button class="btn btn-sm btn-outline-light" onclick="window.__rtPay('${escapeHtml(r.id)}')">Mark Paid</button>` : ''}
             <a class="btn btn-sm btn-outline-light" href="${escapeHtml(buildWhatsAppUrl(r))}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
             <button class="btn btn-sm btn-outline-light" onclick="window.__rtCopy('${escapeHtml(r.id)}')">Copy Alert</button>
           </div>
@@ -2216,6 +2741,10 @@ body {
   }
 
   function renderTable(list) {
+    const admin = isAdmin();
+    const showBill = canSeeBilling();
+    const showMaster = canSeeMaster();
+
     el.roomsTableBody.innerHTML = list.map(r => {
       const m = computeRoomMetrics(r);
       const tenantChips = (r.tenants || []).map(t =>
@@ -2226,9 +2755,9 @@ body {
         ? `<span class="badge-pill badge-sky">${m.vacantSeats} Vacant</span>`
         : `<span class="badge-pill badge-neutral">Full (0 Vacant)</span>`;
 
-      const acctLine = r.upiId
-        ? `UPI: ${escapeHtml(r.upiId)}`
-        : (r.accountNumber ? `A/C: ...${escapeHtml(r.accountNumber.slice(-4))}` : 'No account added');
+      const acctLine = showMaster
+        ? (r.upiId ? `UPI: ${escapeHtml(r.upiId)}` : (r.accountNumber ? `A/C: ...${escapeHtml(r.accountNumber.slice(-4))}` : 'No account added'))
+        : '<span class="cell-sub">Account/Deposit: Master Admin Only</span>';
 
       const dueClass = m.urgency === 'overdue' ? 'badge-danger' : m.urgency === 'today' ? 'badge-warning' : m.urgency === 'soon' ? 'badge-sky' : 'badge-neutral';
 
@@ -2236,6 +2765,7 @@ body {
         <tr>
           <td>
             <div class="cell-title">${escapeHtml(r.roomName)}</div>
+            <div style="margin:3px 0;"><span class="badge-pill badge-dept">${escapeHtml(r.department || 'Other')}</span></div>
             <div class="cell-sub"><strong>${escapeHtml(r.siteName)}</strong></div>
             <div class="cell-sub">📍 ${escapeHtml(r.location)}</div>
           </td>
@@ -2243,6 +2773,12 @@ body {
             <div class="cell-title">${escapeHtml(r.ownerName)}</div>
             <div class="cell-sub"><a class="cell-link" href="tel:${escapeHtml(r.ownerPhone)}">📞 ${escapeHtml(r.ownerPhone)}</a></div>
             <div class="cell-sub">${acctLine}</div>
+            ${showMaster ? `
+              <div class="tenant-chips" style="margin-top:6px;">
+                <span class="badge-pill ${m.securityAmount > 0 && m.securityStatus !== 'Refunded' ? 'badge-warning' : 'badge-neutral'}">Security: ${formatINR(m.securityAmount)} (${escapeHtml(m.securityStatus)})</span>
+                <span class="badge-pill ${m.advanceAmount > 0 ? 'badge-sky' : 'badge-neutral'}">Advance: ${formatINR(m.advanceAmount)}</span>
+              </div>
+            ` : ''}
           </td>
           <td>
             <div><strong>${m.occupiedSeats}</strong> / ${m.totalSeats} Tenants &nbsp;${vacantBadge}</div>
@@ -2252,13 +2788,17 @@ body {
             <div class="cell-title">${escapeHtml(formatMonthLabel(r.billingMonth))}</div>
           </td>
           <td>
-            <div>Rent: <strong>${formatINR(m.roomRent)}</strong></div>
-            <div style="margin-top:4px">${elecSummaryHtml(r, m)}</div>
-            ${m.otherCharges > 0 ? `<div class="cell-sub">Other: ${formatINR(m.otherCharges)}</div>` : ''}
+            ${showBill ? `
+              <div>Rent: <strong>${formatINR(m.roomRent)}</strong></div>
+              <div style="margin-top:4px">${elecSummaryHtml(r, m)}</div>
+              ${m.otherCharges > 0 ? `<div class="cell-sub">Other: ${formatINR(m.otherCharges)}</div>` : ''}
+            ` : '<span class="cell-sub">Restricted</span>'}
           </td>
           <td>
-            <div class="amount-big">${formatINR(m.totalBill)}</div>
-            ${m.balanceDue > 0 && m.paidAmount > 0 ? `<div class="cell-sub">Paid: ${formatINR(m.paidAmount)}<br/>Bal: <strong>${formatINR(m.balanceDue)}</strong></div>` : ''}
+            ${showBill ? `
+              <div class="amount-big">${formatINR(m.totalBill)}</div>
+              ${m.balanceDue > 0 && m.paidAmount > 0 ? `<div class="cell-sub">Paid: ${formatINR(m.paidAmount)}<br/>Bal: <strong>${formatINR(m.balanceDue)}</strong></div>` : ''}
+            ` : '<span class="cell-sub">Restricted</span>'}
           </td>
           <td>
             <div><strong>${escapeHtml(formatDisplayDate(r.dueDate))}</strong></div>
@@ -2268,11 +2808,11 @@ body {
           <td class="text-right">
             <div class="action-stack">
               <button class="btn btn-sm btn-outline" onclick="window.__rtDetail('${escapeHtml(r.id)}')">View</button>
-              <button class="btn btn-sm btn-outline" onclick="window.__rtEdit('${escapeHtml(r.id)}')">Edit</button>
-              ${r.paymentStatus !== 'Paid'
+              ${admin ? `<button class="btn btn-sm btn-outline" onclick="window.__rtEdit('${escapeHtml(r.id)}')">Edit</button>` : ''}
+              ${admin ? (r.paymentStatus !== 'Paid'
                 ? `<button class="btn btn-sm btn-primary" onclick="window.__rtPay('${escapeHtml(r.id)}')">Pay</button>`
-                : `<button class="btn btn-sm btn-indigo" onclick="window.__rtNextMonth('${escapeHtml(r.id)}')">Next Mo</button>`}
-              <button class="btn btn-sm btn-danger-ghost" onclick="window.__rtDelete('${escapeHtml(r.id)}')">Del</button>
+                : `<button class="btn btn-sm btn-indigo" onclick="window.__rtNextMonth('${escapeHtml(r.id)}')">Next Mo</button>`) : ''}
+              ${admin ? `<button class="btn btn-sm btn-danger-ghost" onclick="window.__rtDelete('${escapeHtml(r.id)}')">Del</button>` : ''}
             </div>
           </td>
         </tr>
@@ -2281,6 +2821,10 @@ body {
   }
 
   function renderCards(list) {
+    const admin = isAdmin();
+    const showBill = canSeeBilling();
+    const showMaster = canSeeMaster();
+
     el.cardsContainer.innerHTML = list.map(r => {
       const m = computeRoomMetrics(r);
       const tenantList = (r.tenants || []).map(t =>
@@ -2292,6 +2836,7 @@ body {
           <div class="room-card-head">
             <div>
               <div class="cell-title">${escapeHtml(r.roomName)} — ${escapeHtml(r.siteName)}</div>
+              <div style="margin:4px 0;"><span class="badge-pill badge-dept">${escapeHtml(r.department || 'Other')}</span></div>
               <div class="cell-sub">📍 ${escapeHtml(r.location)}</div>
             </div>
             ${statusBadgeHtml(r, m)}
@@ -2310,20 +2855,37 @@ body {
               <div class="kv-label">Tenants &amp; Vacancy</div>
               <div class="kv-val">${m.occupiedSeats} / ${m.totalSeats} Occupied • <span style="color:var(--sky)">${m.vacantSeats} Vacant</span></div>
             </div>
-            <div>
-              <div class="kv-label">Account / UPI</div>
-              <div class="kv-val">${escapeHtml(r.upiId || (r.accountNumber ? r.bankName + ' ' + r.accountNumber : '—'))}</div>
-            </div>
+            ${showMaster ? `
+              <div>
+                <div class="kv-label">Account / UPI</div>
+                <div class="kv-val">${escapeHtml(r.upiId || (r.accountNumber ? r.bankName + ' ' + r.accountNumber : '—'))}</div>
+              </div>
+              <div>
+                <div class="kv-label">Security Money (to Owner)</div>
+                <div class="kv-val">${formatINR(m.securityAmount)} <span class="badge-pill badge-warning">${escapeHtml(m.securityStatus)}</span></div>
+              </div>
+              <div>
+                <div class="kv-label">Room Advance Paid</div>
+                <div class="kv-val" style="color:var(--sky)">${formatINR(m.advanceAmount)}</div>
+              </div>
+            ` : `
+              <div>
+                <div class="kv-label">Master Account / Deposit</div>
+                <div class="kv-val" style="color:var(--text-muted)">Admin Only</div>
+              </div>
+            `}
           </div>
 
-          <div class="room-card-section">
-            <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
-              <span>Room Rent: <strong>${formatINR(m.roomRent)}</strong></span>
-              <span>Total Bill: <strong style="color:var(--primary);font-size:14px;">${formatINR(m.totalBill)}</strong></span>
+          ${showBill ? `
+            <div class="room-card-section">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                <span>Room Rent: <strong>${formatINR(m.roomRent)}</strong></span>
+                <span>Total Bill: <strong style="color:var(--primary);font-size:14px;">${formatINR(m.totalBill)}</strong></span>
+              </div>
+              <div>${elecSummaryHtml(r, m)}</div>
+              ${m.balanceDue > 0 ? `<div style="margin-top:4px;color:var(--danger);font-weight:700;">Balance Due: ${formatINR(m.balanceDue)} (${escapeHtml(m.dueLabel)})</div>` : ''}
             </div>
-            <div>${elecSummaryHtml(r, m)}</div>
-            ${m.balanceDue > 0 ? `<div style="margin-top:4px;color:var(--danger);font-weight:700;">Balance Due: ${formatINR(m.balanceDue)} (${escapeHtml(m.dueLabel)})</div>` : ''}
-          </div>
+          ` : ''}
 
           <div>
             <div class="kv-label">Tenants</div>
@@ -2333,12 +2895,12 @@ body {
           <div class="room-card-footer">
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button class="btn btn-sm btn-outline" onclick="window.__rtDetail('${escapeHtml(r.id)}')">Full Details</button>
-              <button class="btn btn-sm btn-outline" onclick="window.__rtEdit('${escapeHtml(r.id)}')">Edit</button>
+              ${admin ? `<button class="btn btn-sm btn-outline" onclick="window.__rtEdit('${escapeHtml(r.id)}')">Edit</button>` : ''}
               <a class="btn btn-sm btn-success" href="${escapeHtml(buildWhatsAppUrl(r))}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
             </div>
-            ${r.paymentStatus !== 'Paid'
+            ${admin ? (r.paymentStatus !== 'Paid'
               ? `<button class="btn btn-sm btn-primary" onclick="window.__rtPay('${escapeHtml(r.id)}')">Mark Paid</button>`
-              : `<button class="btn btn-sm btn-indigo" onclick="window.__rtNextMonth('${escapeHtml(r.id)}')">Next Month</button>`}
+              : `<button class="btn btn-sm btn-indigo" onclick="window.__rtNextMonth('${escapeHtml(r.id)}')">Next Month</button>`) : ''}
           </div>
         </article>
       `;
@@ -2438,13 +3000,18 @@ body {
   }
 
   function openAddRoomModal() {
+    if (!isAdmin()) { showToast('Only Admin can add rooms.'); return; }
     el.roomModalTitle.textContent = 'Add New Room';
     el.roomForm.reset();
     el.roomId.value = '';
+    el.department.value = 'Tower Crane';
     el.billingMonth.value = toMonthStr(new Date());
     el.dueDate.value = toLocalDateStr(new Date());
     el.reminderDays.value = 3;
     el.elecRate.value = 8;
+    el.securityStatus.value = 'Given';
+    el.securityAmount.value = 0;
+    el.advanceAmount.value = 0;
     el.totalSeats.value = 2;
     el.occupiedSeats.value = 1;
     el.tenantRowsContainer.innerHTML = '';
@@ -2455,12 +3022,14 @@ body {
   }
 
   function openEditRoomModal(id) {
+    if (!isAdmin()) { showToast('Only Admin can edit rooms.'); return; }
     const r = rooms.find(x => x.id === id);
     if (!r) return;
 
     el.roomModalTitle.textContent = `Edit Room — ${r.roomName}`;
     el.roomId.value = r.id;
     el.roomName.value = r.roomName || '';
+    el.department.value = r.department || 'Tower Crane';
     el.siteName.value = r.siteName || '';
     el.location.value = r.location || '';
     el.ownerName.value = r.ownerName || '';
@@ -2470,6 +3039,12 @@ body {
     el.accountHolder.value = r.accountHolder || '';
     el.accountNumber.value = r.accountNumber || '';
     el.ifscCode.value = r.ifscCode || '';
+    el.securityStatus.value = r.securityStatus || (Number(r.securityAmount) > 0 ? 'Given' : 'Not Given');
+    el.securityAmount.value = r.securityAmount ?? 0;
+    el.securityDate.value = r.securityDate || '';
+    el.advanceAmount.value = r.advanceAmount ?? 0;
+    el.advanceDate.value = r.advanceDate || '';
+    el.securityAdvanceNote.value = r.securityAdvanceNote || '';
     el.totalSeats.value = r.totalSeats ?? 1;
     el.occupiedSeats.value = r.occupiedSeats ?? 0;
 
@@ -2500,6 +3075,7 @@ body {
 
   function handleRoomFormSubmit(e) {
     e.preventDefault();
+    if (!isAdmin()) return;
 
     const tenantList = [];
     el.tenantRowsContainer.querySelectorAll('.tenant-row').forEach(row => {
@@ -2517,6 +3093,7 @@ body {
     const roomData = {
       id: existingId || generateId(),
       roomName: el.roomName.value.trim(),
+      department: el.department.value,
       siteName: el.siteName.value.trim(),
       location: el.location.value.trim(),
       ownerName: el.ownerName.value.trim(),
@@ -2526,6 +3103,12 @@ body {
       accountHolder: el.accountHolder.value.trim(),
       accountNumber: el.accountNumber.value.trim(),
       ifscCode: el.ifscCode.value.trim().toUpperCase(),
+      securityStatus: el.securityStatus.value,
+      securityAmount: Math.max(0, Number(el.securityAmount.value) || 0),
+      securityDate: el.securityDate.value,
+      advanceAmount: Math.max(0, Number(el.advanceAmount.value) || 0),
+      advanceDate: el.advanceDate.value,
+      securityAdvanceNote: el.securityAdvanceNote.value.trim(),
       totalSeats: Math.max(1, Number(el.totalSeats.value) || 1),
       occupiedSeats: Math.max(0, Number(el.occupiedSeats.value) || 0),
       tenants: tenantList,
@@ -2569,14 +3152,18 @@ body {
 
   // ---- Detail / Receipt Modal ----
   function openDetailModal(id) {
-    const r = rooms.find(x => x.id === id);
-    if (!r) return;
+    const r = getVisibleRooms().find(x => x.id === id);
+    if (!r) { showToast('Access denied for this room.'); return; }
     activeDetailRoomId = id;
     const m = computeRoomMetrics(r);
+    const admin = isAdmin();
+    const showBill = canSeeBilling();
+    const showMaster = canSeeMaster();
 
-    el.detailModalTitle.textContent = `${r.roomName} — ${r.siteName}`;
+    el.detailModalTitle.textContent = `${r.roomName} (${r.department || 'Other'}) — ${r.siteName}`;
     el.btnDetailWhatsApp.href = buildWhatsAppUrl(r);
-    el.btnDetailMarkPaid.classList.toggle('hidden', r.paymentStatus === 'Paid');
+    el.btnDetailMarkPaid.classList.toggle('hidden', !admin || r.paymentStatus === 'Paid');
+    el.btnDetailNextMonth.classList.toggle('hidden', !admin);
 
     const tenantsHtml = (r.tenants || []).length
       ? r.tenants.map((t, i) => `
@@ -2601,6 +3188,7 @@ body {
         <div class="detail-box">
           <h4>Room &amp; Location</h4>
           <div class="detail-row"><span>Room Name / No.</span><strong>${escapeHtml(r.roomName)}</strong></div>
+          <div class="detail-row"><span>Department</span><strong><span class="badge-pill badge-dept">${escapeHtml(r.department || 'Other')}</span></strong></div>
           <div class="detail-row"><span>Site / Building</span><strong>${escapeHtml(r.siteName)}</strong></div>
           <div class="detail-row"><span>Location</span><strong>${escapeHtml(r.location)}</strong></div>
           <div class="detail-row"><span>Occupancy</span><strong>${m.occupiedSeats} / ${m.totalSeats} Tenants</strong></div>
@@ -2608,19 +3196,24 @@ body {
         </div>
 
         <div class="detail-box">
-          <h4>Owner &amp; Account Details</h4>
+          <h4>Owner &amp; Master Details</h4>
           <div class="detail-row"><span>Owner Name</span><strong>${escapeHtml(r.ownerName)}</strong></div>
           <div class="detail-row"><span>Contact No.</span><strong><a class="cell-link" href="tel:${escapeHtml(r.ownerPhone)}">${escapeHtml(r.ownerPhone)}</a></strong></div>
-          <div class="detail-row">
-            <span>UPI ID</span>
-            <strong>${escapeHtml(r.upiId || '—')} ${r.upiId ? `<button class="copy-inline-btn" onclick="window.__rtCopyVal('${escapeHtml(r.upiId)}','UPI ID copied!')">Copy</button>` : ''}</strong>
-          </div>
-          <div class="detail-row"><span>Bank &amp; Holder</span><strong>${escapeHtml(r.bankName || '—')} (${escapeHtml(r.accountHolder || r.ownerName)})</strong></div>
-          <div class="detail-row">
-            <span>Account No.</span>
-            <strong>${escapeHtml(r.accountNumber || '—')} ${r.accountNumber ? `<button class="copy-inline-btn" onclick="window.__rtCopyVal('${escapeHtml(r.accountNumber)}','Account number copied!')">Copy</button>` : ''}</strong>
-          </div>
-          <div class="detail-row"><span>IFSC Code</span><strong>${escapeHtml(r.ifscCode || '—')}</strong></div>
+          ${showMaster ? `
+            <div class="detail-row">
+              <span>UPI ID</span>
+              <strong>${escapeHtml(r.upiId || '—')} ${r.upiId ? `<button class="copy-inline-btn" onclick="window.__rtCopyVal('${escapeHtml(r.upiId)}','UPI ID copied!')">Copy</button>` : ''}</strong>
+            </div>
+            <div class="detail-row"><span>Bank &amp; Holder</span><strong>${escapeHtml(r.bankName || '—')} (${escapeHtml(r.accountHolder || r.ownerName)})</strong></div>
+            <div class="detail-row">
+              <span>Account No.</span>
+              <strong>${escapeHtml(r.accountNumber || '—')} ${r.accountNumber ? `<button class="copy-inline-btn" onclick="window.__rtCopyVal('${escapeHtml(r.accountNumber)}','Account number copied!')">Copy</button>` : ''}</strong>
+            </div>
+            <div class="detail-row"><span>IFSC Code</span><strong>${escapeHtml(r.ifscCode || '—')}</strong></div>
+            <div class="detail-row"><span>Security Given to ${escapeHtml(r.ownerName)}</span><strong style="color:#b45309">${formatINR(m.securityAmount)} (${escapeHtml(m.securityStatus)}${r.securityDate ? ', ' + escapeHtml(formatDisplayDate(r.securityDate)) : ''})</strong></div>
+            <div class="detail-row"><span>Room Advance Paid</span><strong style="color:var(--sky)">${formatINR(m.advanceAmount)}${r.advanceDate ? ' (' + escapeHtml(formatDisplayDate(r.advanceDate)) + ')' : ''}</strong></div>
+            ${r.securityAdvanceNote ? `<div class="detail-row"><span>Deposit / Advance Note</span><strong>${escapeHtml(r.securityAdvanceNote)}</strong></div>` : ''}
+          ` : '<div class="cell-sub" style="padding:8px 0;">Owner Bank Account, Security Money &amp; Advance details are restricted to Master Admin.</div>'}
         </div>
       </div>
 
@@ -2632,16 +3225,21 @@ body {
 
         <div class="detail-box">
           <h4>Rent, Electricity &amp; Total Bill (${escapeHtml(formatMonthLabel(r.billingMonth))})</h4>
-          <div class="detail-row"><span>Room Rent</span><strong>${formatINR(m.roomRent)}</strong></div>
-          <div class="detail-row">
-            <span>Electricity (${r.elecMode === 'meter' ? `${r.prevReading}&rarr;${r.currReading} = ${m.elecUnits}u @ ₹${m.elecRate}/u` : r.elecMode === 'units' ? `${m.elecUnits}u @ ₹${m.elecRate}/u` : 'Fixed'})</span>
-            <strong>${formatINR(m.elecAmount)}</strong>
-          </div>
-          ${m.otherCharges > 0 ? `<div class="detail-row"><span>Other Charges</span><strong>${formatINR(m.otherCharges)}</strong></div>` : ''}
-          <div class="detail-row" style="font-size:15px;"><span><strong>Total Bill</strong></span><strong style="color:var(--primary)">${formatINR(m.totalBill)}</strong></div>
-          <div class="detail-row"><span>Paid Amount</span><strong>${formatINR(m.paidAmount)}</strong></div>
-          <div class="detail-row"><span>Balance Due</span><strong style="color:${m.balanceDue > 0 ? 'var(--danger)' : 'var(--success)'}">${formatINR(m.balanceDue)}</strong></div>
-          <div class="detail-row"><span>Due Date</span><strong>${escapeHtml(formatDisplayDate(r.dueDate))} (${escapeHtml(m.dueLabel)})</strong></div>
+          ${showBill ? `
+            <div class="detail-row"><span>Room Rent</span><strong>${formatINR(m.roomRent)}</strong></div>
+            <div class="detail-row">
+              <span>Electricity (${r.elecMode === 'meter' ? `${r.prevReading}&rarr;${r.currReading} = ${m.elecUnits}u @ ₹${m.elecRate}/u` : r.elecMode === 'units' ? `${m.elecUnits}u @ ₹${m.elecRate}/u` : 'Fixed'})</span>
+              <strong>${formatINR(m.elecAmount)}</strong>
+            </div>
+            ${m.otherCharges > 0 ? `<div class="detail-row"><span>Other Charges</span><strong>${formatINR(m.otherCharges)}</strong></div>` : ''}
+            <div class="detail-row" style="font-size:15px;"><span><strong>Total Bill</strong></span><strong style="color:var(--primary)">${formatINR(m.totalBill)}</strong></div>
+            <div class="detail-row"><span>Paid Amount</span><strong>${formatINR(m.paidAmount)}</strong></div>
+            <div class="detail-row"><span>Balance Due</span><strong style="color:${m.balanceDue > 0 ? 'var(--danger)' : 'var(--success)'}">${formatINR(m.balanceDue)}</strong></div>
+            <div class="detail-row"><span>Due Date</span><strong>${escapeHtml(formatDisplayDate(r.dueDate))} (${escapeHtml(m.dueLabel)})</strong></div>
+          ` : `
+            <div class="detail-row"><span>Due Date</span><strong>${escapeHtml(formatDisplayDate(r.dueDate))} (${escapeHtml(m.dueLabel)})</strong></div>
+            <div class="cell-sub" style="padding:8px 0;">Billing amounts are restricted to Admin.</div>
+          `}
         </div>
       </div>
 
@@ -2657,6 +3255,7 @@ body {
 
   // ---- Payment Modal ----
   function openPayModal(id) {
+    if (!isAdmin()) { showToast('Only Admin can record payments.'); return; }
     const r = rooms.find(x => x.id === id);
     if (!r) return;
     const m = computeRoomMetrics(r);
@@ -2672,6 +3271,7 @@ body {
 
   function handlePayFormSubmit(e) {
     e.preventDefault();
+    if (!isAdmin()) return;
     const id = el.payRoomId.value;
     const r = rooms.find(x => x.id === id);
     if (!r) return;
@@ -2699,6 +3299,7 @@ body {
 
   // ---- Rollover to Next Month ----
   function rolloverNextMonth(id) {
+    if (!isAdmin()) { showToast('Only Admin can rollover months.'); return; }
     const r = rooms.find(x => x.id === id);
     if (!r) return;
 
@@ -2733,6 +3334,7 @@ body {
   }
 
   function deleteRoom(id) {
+    if (!isAdmin()) { showToast('Only Admin can delete rooms.'); return; }
     const r = rooms.find(x => x.id === id);
     if (!r) return;
     if (!confirm(`Delete "${r.roomName} (${r.siteName})"?`)) return;
@@ -2744,7 +3346,9 @@ body {
 
   // ---- Reminders Modal & Browser Notifications ----
   function openRemindersModal() {
-    const pendingList = rooms
+    const admin = isAdmin();
+    const showBill = canSeeBilling();
+    const pendingList = getVisibleRooms()
       .map(r => ({ room: r, metrics: computeRoomMetrics(r) }))
       .filter(x => x.room.paymentStatus !== 'Paid')
       .sort((a, b) => (a.metrics.diffDays ?? 999) - (b.metrics.diffDays ?? 999));
@@ -2757,18 +3361,18 @@ body {
         return `
           <div class="reminder-schedule-item ${cls}">
             <div>
-              <div style="font-weight:700;font-size:14px;">${escapeHtml(r.roomName)} — ${escapeHtml(r.siteName)}</div>
+              <div style="font-weight:700;font-size:14px;">${escapeHtml(r.roomName)} ${r.department ? '[' + escapeHtml(r.department) + ']' : ''} — ${escapeHtml(r.siteName)}</div>
               <div style="font-size:12px;color:var(--text-muted)">
                 Month: ${escapeHtml(formatMonthLabel(r.billingMonth))} | Due: <strong>${escapeHtml(formatDisplayDate(r.dueDate))}</strong> (${escapeHtml(m.dueLabel)})
               </div>
               <div style="font-size:12px;margin-top:2px;">
-                Amount to Pay: <strong style="color:var(--danger)">${formatINR(m.balanceDue)}</strong> | Owner: ${escapeHtml(r.ownerName)} (${escapeHtml(r.ownerPhone)})
+                ${showBill ? `Amount to Pay: <strong style="color:var(--danger)">${formatINR(m.balanceDue)}</strong> | ` : ''}Owner: ${escapeHtml(r.ownerName)} (${escapeHtml(r.ownerPhone)})
               </div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button class="btn btn-sm btn-outline" onclick="window.__rtCopy('${escapeHtml(r.id)}')">Copy</button>
               <a class="btn btn-sm btn-success" href="${escapeHtml(buildWhatsAppUrl(r))}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              <button class="btn btn-sm btn-primary" onclick="window.__rtPay('${escapeHtml(r.id)}')">Pay</button>
+              ${admin ? `<button class="btn btn-sm btn-primary" onclick="window.__rtPay('${escapeHtml(r.id)}')">Pay</button>` : ''}
             </div>
           </div>
         `;
@@ -2815,23 +3419,29 @@ body {
 
   // ---- Export / Import ----
   function exportCSV() {
+    const visible = getVisibleRooms();
+    const showBill = canSeeBilling();
+    const showMaster = canSeeMaster();
+
     const headers = [
-      'Room Name', 'Site', 'Location', 'Owner Name', 'Owner Phone', 'UPI ID', 'Bank Name', 'Account Holder', 'Account Number', 'IFSC',
-      'Total Seats', 'Occupied Tenants', 'Vacant Seats', 'Tenant Names', 'Billing Month', 'Room Rent', 'Elec Mode',
-      'Prev Reading', 'Curr Reading', 'Units', 'Rate/Unit', 'Electricity Bill', 'Other Charges', 'Total Bill',
-      'Paid Amount', 'Balance Due', 'Due Date', 'Status', 'Notes'
+      'Room Name', 'Department', 'Site', 'Location', 'Owner Name', 'Owner Phone',
+      ...(showMaster ? ['UPI ID', 'Bank Name', 'Account Holder', 'Account Number', 'IFSC', 'Security Status', 'Security Amount', 'Security Date', 'Advance Amount', 'Advance Date', 'Security/Advance Note'] : []),
+      'Total Seats', 'Occupied Tenants', 'Vacant Seats', 'Tenant Names', 'Billing Month',
+      ...(showBill ? ['Room Rent', 'Elec Mode', 'Prev Reading', 'Curr Reading', 'Units', 'Rate/Unit', 'Electricity Bill', 'Other Charges', 'Total Bill', 'Paid Amount', 'Balance Due'] : []),
+      'Due Date', 'Status', 'Notes'
     ];
 
     const csvEscape = val => '"' + String(val ?? '').replace(/"/g, '""') + '"';
 
-    const rowsCsv = rooms.map(r => {
+    const rowsCsv = visible.map(r => {
       const m = computeRoomMetrics(r);
       const tNames = (r.tenants || []).map(t => `${t.name}${t.phone ? ' (' + t.phone + ')' : ''}`).join('; ');
       return [
-        r.roomName, r.siteName, r.location, r.ownerName, r.ownerPhone, r.upiId, r.bankName, r.accountHolder, r.accountNumber, r.ifscCode,
-        m.totalSeats, m.occupiedSeats, m.vacantSeats, tNames, r.billingMonth, m.roomRent, r.elecMode,
-        r.prevReading, r.currReading, m.elecUnits, m.elecRate, m.elecAmount, m.otherCharges, m.totalBill,
-        m.paidAmount, m.balanceDue, r.dueDate, r.paymentStatus, r.notes
+        r.roomName, r.department || 'Other', r.siteName, r.location, r.ownerName, r.ownerPhone,
+        ...(showMaster ? [r.upiId, r.bankName, r.accountHolder, r.accountNumber, r.ifscCode, m.securityStatus, m.securityAmount, r.securityDate || '', m.advanceAmount, r.advanceDate || '', r.securityAdvanceNote || ''] : []),
+        m.totalSeats, m.occupiedSeats, m.vacantSeats, tNames, r.billingMonth,
+        ...(showBill ? [m.roomRent, r.elecMode, r.prevReading, r.currReading, m.elecUnits, m.elecRate, m.elecAmount, m.otherCharges, m.totalBill, m.paidAmount, m.balanceDue] : []),
+        r.dueDate, r.paymentStatus, r.notes
       ].map(csvEscape).join(',');
     });
 
@@ -2842,9 +3452,11 @@ body {
   }
 
   function exportJSON() {
-    const blob = new Blob([JSON.stringify(rooms, null, 2)], { type: 'application/json' });
+    if (!isAdmin()) { showToast('Only Admin can download full backup.'); return; }
+    const payload = { version: 2, exportedAt: new Date().toISOString(), rooms, users };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     downloadBlob(blob, `room-tracker-backup-${toLocalDateStr(new Date())}.json`);
-    showToast('Backup JSON downloaded!');
+    showToast('Full Backup JSON (Rooms + IDs) downloaded!');
   }
 
   function downloadBlob(blob, filename) {
@@ -2859,13 +3471,23 @@ body {
   }
 
   function importJSON(file) {
+    if (!isAdmin()) { showToast('Only Admin can restore backup.'); return; }
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
       try {
         const parsed = JSON.parse(reader.result);
-        if (!Array.isArray(parsed)) throw new Error('Invalid format');
-        rooms = parsed;
+        if (Array.isArray(parsed)) {
+          rooms = parsed;
+        } else if (parsed && Array.isArray(parsed.rooms)) {
+          rooms = parsed.rooms;
+          if (Array.isArray(parsed.users) && parsed.users.length) {
+            users = parsed.users;
+            saveUsers();
+          }
+        } else {
+          throw new Error('Invalid format');
+        }
         saveRooms();
         render();
         showToast(`Restored ${rooms.length} room(s) from backup!`);
@@ -2874,6 +3496,128 @@ body {
       }
     };
     reader.readAsText(file);
+  }
+
+  // ---- Auth & Admin User Manager ----
+  function handleLoginSubmit(e) {
+    e.preventDefault();
+    const uname = el.loginUsername.value.trim().toLowerCase();
+    const pass = el.loginPassword.value;
+    const matched = users.find(u => u.username.trim().toLowerCase() === uname && u.password === pass);
+    if (!matched) {
+      el.loginError.textContent = 'Invalid User ID or Password. Please check and try again.';
+      el.loginError.classList.remove('hidden');
+      return;
+    }
+    el.loginError.classList.add('hidden');
+    currentUser = matched;
+    localStorage.setItem(SESSION_KEY, matched.uid);
+    el.loginForm.reset();
+    render();
+    showToast(`Welcome, ${matched.displayName}!`);
+  }
+
+  function handleLogout() {
+    currentUser = null;
+    localStorage.removeItem(SESSION_KEY);
+    el.filterDepartment.value = 'all';
+    render();
+    showToast('Logged out.');
+  }
+
+  function addUserRowToModal(u) {
+    const isPrimaryAdmin = u.uid === 'u_admin';
+    const row = document.createElement('div');
+    row.className = 'user-card-row';
+    row.dataset.uid = u.uid;
+    row.dataset.role = u.role;
+    row.innerHTML = `
+      <div class="user-card-grid">
+        <div class="form-group">
+          <label>Display Name</label>
+          <input type="text" class="u-name" required value="${escapeHtml(u.displayName)}" />
+        </div>
+        <div class="form-group">
+          <label>Login ID (Username)</label>
+          <input type="text" class="u-username" required value="${escapeHtml(u.username)}" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="text" class="u-password" required value="${escapeHtml(u.password)}" />
+        </div>
+        <div class="form-group">
+          <label>Department</label>
+          ${isPrimaryAdmin
+            ? `<input type="text" class="u-dept readonly-input" value="ALL (Master Admin)" readonly />`
+            : `<select class="u-dept">
+                <option value="Tower Crane" ${u.department === 'Tower Crane' ? 'selected' : ''}>Tower Crane</option>
+                <option value="Passenger Hoist" ${u.department === 'Passenger Hoist' ? 'selected' : ''}>Passenger Hoist</option>
+                <option value="RSP" ${u.department === 'RSP' ? 'selected' : ''}>RSP</option>
+                <option value="DG Genset" ${u.department === 'DG Genset' ? 'selected' : ''}>DG Genset</option>
+                <option value="Other" ${u.department === 'Other' ? 'selected' : ''}>Other</option>
+              </select>`}
+        </div>
+      </div>
+      <div class="user-perms-row">
+        ${isPrimaryAdmin ? '<span class="badge-pill badge-success">Master Admin — Full Access</span>' : `
+          <div style="display:flex;gap:14px;flex-wrap:wrap;">
+            <label class="check-label"><input type="checkbox" class="u-bill" ${u.canViewBilling ? 'checked' : ''} /> Can View Rent &amp; Electricity Bill</label>
+            <label class="check-label"><input type="checkbox" class="u-master" ${u.canViewMaster ? 'checked' : ''} /> Can View Owner Bank, Security &amp; Advance</label>
+          </div>
+          <button type="button" class="btn btn-sm btn-danger-ghost btn-del-user">Remove ID</button>
+        `}
+      </div>
+    `;
+    const delBtn = row.querySelector('.btn-del-user');
+    if (delBtn) {
+      delBtn.addEventListener('click', () => row.remove());
+    }
+    el.usersListContainer.appendChild(row);
+  }
+
+  function openUsersModal() {
+    if (!isAdmin()) return;
+    el.usersListContainer.innerHTML = '';
+    users.forEach(u => addUserRowToModal(u));
+    openModal(el.usersModal);
+  }
+
+  function handleUsersFormSubmit(e) {
+    e.preventDefault();
+    if (!isAdmin()) return;
+
+    const updated = [];
+    const seenUsernames = new Set();
+    let duplicate = false;
+
+    el.usersListContainer.querySelectorAll('.user-card-row').forEach(row => {
+      const uid = row.dataset.uid;
+      const role = row.dataset.role;
+      const displayName = row.querySelector('.u-name').value.trim() || 'User';
+      const username = row.querySelector('.u-username').value.trim().toLowerCase();
+      const password = row.querySelector('.u-password').value;
+      const isAdm = uid === 'u_admin' || role === 'admin';
+      const department = isAdm ? 'ALL' : row.querySelector('.u-dept').value;
+      const canViewBilling = isAdm ? true : row.querySelector('.u-bill').checked;
+      const canViewMaster = isAdm ? true : row.querySelector('.u-master').checked;
+
+      if (seenUsernames.has(username)) duplicate = true;
+      seenUsernames.add(username);
+
+      updated.push({ uid, username, password, displayName, role: isAdm ? 'admin' : 'department', department, canViewBilling, canViewMaster });
+    });
+
+    if (duplicate) {
+      alert('Every User ID (username) must be unique!');
+      return;
+    }
+
+    users = updated;
+    saveUsers();
+    currentUser = users.find(u => u.uid === currentUser.uid) || users[0];
+    closeModal(el.usersModal);
+    render();
+    showToast('All User IDs & Passwords updated!');
   }
 
   // ---- Global Inline Action Bridges ----
@@ -2944,7 +3688,7 @@ body {
     });
 
     // Filters & View Toggle
-    [el.searchInput, el.filterSite, el.filterMonth, el.filterStatus, el.filterVacancy].forEach(ctrl => {
+    [el.searchInput, el.filterDepartment, el.filterSite, el.filterMonth, el.filterStatus, el.filterVacancy].forEach(ctrl => {
       ctrl.addEventListener('input', renderRoomsList);
       ctrl.addEventListener('change', renderRoomsList);
     });
@@ -2968,11 +3712,34 @@ body {
       });
     });
 
-    [el.roomModal, el.detailModal, el.remindersModal, el.payModal].forEach(modal => {
+    [el.roomModal, el.detailModal, el.remindersModal, el.payModal, el.usersModal].forEach(modal => {
       modal.addEventListener('click', e => {
         if (e.target === modal) closeModal(modal);
       });
     });
+
+    // Auth & Users Management
+    el.loginForm.addEventListener('submit', handleLoginSubmit);
+    el.btnLogout.addEventListener('click', handleLogout);
+    el.btnToggleLoginPass.addEventListener('click', () => {
+      const isPwd = el.loginPassword.type === 'password';
+      el.loginPassword.type = isPwd ? 'text' : 'password';
+      el.btnToggleLoginPass.textContent = isPwd ? 'Hide' : 'Show';
+    });
+    el.btnManageUsers.addEventListener('click', openUsersModal);
+    el.btnAddDeptUser.addEventListener('click', () => {
+      addUserRowToModal({
+        uid: 'u_' + Date.now().toString(36),
+        username: 'deptuser' + (el.usersListContainer.children.length + 1),
+        password: '123',
+        displayName: 'New Dept User',
+        role: 'department',
+        department: 'Tower Crane',
+        canViewBilling: true,
+        canViewMaster: false
+      });
+    });
+    el.usersForm.addEventListener('submit', handleUsersFormSubmit);
 
     // Form interactions
     document.getElementById('btnAddTenantRow').addEventListener('click', () => addTenantRow({ name: '', phone: '', bed: '' }, true));
@@ -3012,12 +3779,14 @@ body {
   }
 
   // ---- Init ----
+  loadUsers();
   loadRooms();
+  restoreSession();
   bindEvents();
   render();
 
-  // Auto-notify once on load if already granted
-  if ('Notification' in window && Notification.permission === 'granted') {
+  // Auto-notify once on load if logged in and already granted
+  if (currentUser && 'Notification' in window && Notification.permission === 'granted') {
     triggerBrowserNotifications(false);
   }
 })();
