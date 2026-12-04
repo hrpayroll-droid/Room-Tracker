@@ -7,7 +7,7 @@
   <meta name="description" content="Complete Room, Site, Owner, Tenant, Vacancy, Rent, Electricity Bill &amp; Payment Reminder Tracker." />
   <style>
 :root {
-  --bg: #f4f6fb;
+  --bg: #f1f5f9;
   --surface: #ffffff;
   --surface-alt: #f8fafc;
   --border: #e2e8f0;
@@ -17,6 +17,9 @@
   --primary: #4f46e5;
   --primary-hover: #4338ca;
   --primary-soft: #eef2ff;
+  --sidebar-bg: #0b1120;
+  --sidebar-hover: #1e293b;
+  --sidebar-border: #1e293b;
   --success: #059669;
   --success-soft: #ecfdf5;
   --warning: #d97706;
@@ -27,9 +30,9 @@
   --sky-soft: #f0f9ff;
   --radius: 12px;
   --radius-sm: 8px;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-  --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.16);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.16);
 }
 
 *,
@@ -40,11 +43,18 @@
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.5;
   font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.kpi-value,
+.amount-big,
+.data-table td {
+  font-variant-numeric: tabular-nums;
 }
 
 .hidden {
@@ -52,9 +62,184 @@ body {
 }
 
 .container {
-  max-width: 1400px;
+  max-width: 1520px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 22px;
+}
+
+/* Corporate Enterprise App Shell */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 258px;
+  background: linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
+  color: #e2e8f0;
+  border-right: 1px solid var(--sidebar-border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  flex-shrink: 0;
+  z-index: 50;
+  transition: transform 0.2s ease;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 18px 18px 16px;
+  border-bottom: 1px solid var(--sidebar-border);
+}
+
+.sidebar-brand h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.sidebar-brand span {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #93c5fd;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 14px 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  padding: 10px 10px 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.nav-item:hover {
+  background: var(--sidebar-hover);
+  color: #fff;
+}
+
+.nav-item.active {
+  background: linear-gradient(90deg, #4f46e5, #2563eb);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+}
+
+.nav-item-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.sidebar-footer {
+  padding: 12px 14px 16px;
+  border-top: 1px solid var(--sidebar-border);
+  background: rgba(2, 6, 23, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.storage-pill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+  background: rgba(30, 41, 59, 0.7);
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid #1e293b;
+}
+
+.storage-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+  flex-shrink: 0;
+}
+
+.app-main-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-menu-btn {
+  display: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 9px;
+  cursor: pointer;
+}
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 45;
+}
+
+@media (max-width: 980px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .sidebar-overlay.open {
+    display: block;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 /* Header */
@@ -62,7 +247,8 @@ body {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
 }
@@ -410,22 +596,66 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 14px 16px;
+  padding: 15px 16px;
   box-shadow: var(--shadow-sm);
+  border-top: 3px solid #cbd5e1;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+.kpi-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.kpi-icon-box {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  background: #f1f5f9;
+}
+
+.kpi-progress-track {
+  height: 5px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.kpi-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4f46e5, #0ea5e9);
+  transition: width 0.25s ease;
 }
 
 .kpi-highlight-sky {
   border-color: #bae6fd;
+  border-top-color: #0284c7;
   background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
 }
 
 .kpi-highlight-indigo {
   border-color: #c7d2fe;
+  border-top-color: #4f46e5;
   background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100%);
 }
 
 .kpi-highlight-amber {
   border-color: #fde68a;
+  border-top-color: #d97706;
   background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
 }
 
@@ -534,26 +764,61 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  overflow-x: auto;
+  overflow: auto;
+  max-height: 70vh;
   box-shadow: var(--shadow-sm);
 }
 
 .data-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 1120px;
+  min-width: 1150px;
 }
 
 .data-table th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   text-align: left;
   padding: 12px 14px;
   font-size: 11px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-  background: var(--surface-alt);
-  border-bottom: 1px solid var(--border);
+  letter-spacing: 0.05em;
+  color: #475569;
+  background: #f8fafc;
+  border-bottom: 2px solid var(--border);
   white-space: nowrap;
+}
+
+.analytics-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.analytics-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.analytics-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.analytics-head p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
 }
 
 .data-table td {
@@ -1095,24 +1360,98 @@ body {
   }
 }
 
-/* Login Screen */
+/* Corporate Split Login Screen */
 .login-screen {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 50%, #f8fafc 100%);
+  padding: 24px;
+  background: radial-gradient(circle at top left, #1e1b4b 0%, #0b1120 55%, #0f172a 100%);
+}
+
+.login-shell {
+  width: 100%;
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  background: var(--surface);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 28px 65px rgba(2, 6, 23, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 780px) {
+  .login-shell {
+    grid-template-columns: 1fr;
+  }
+  .login-hero {
+    display: none;
+  }
+}
+
+.login-hero {
+  background: linear-gradient(155deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%);
+  color: #fff;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.login-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+.login-hero h2 {
+  margin: 16px 0 8px;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.login-hero p {
+  margin: 0;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.login-feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  color: #e2e8f0;
+}
+
+.login-feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
 }
 
 .login-card {
   width: 100%;
-  max-width: 420px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 28px 26px;
-  box-shadow: var(--shadow-lg);
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .login-header {
@@ -1222,8 +1561,134 @@ body {
 
 .data-table tbody tr.is-closed,
 .room-card.is-closed {
-  opacity: 0.72;
-  background: #f8fafc;
+  opacity: 0.85;
+  background: #fff5f5;
+}
+
+.dept-quick-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.dept-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dept-pill-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.dept-pill-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.bulk-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #1e1b4b;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+
+.bulk-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pagination-controls select {
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  font-size: 12px;
+}
+
+.row-cb {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--primary);
+}
+
+.closed-rooms-section {
+  margin-top: 28px;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius);
+  background: #fffbfb;
+  padding: 16px;
+}
+
+.closed-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.closed-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.closed-section-title h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #991b1b;
+}
+
+.closed-section-title p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
 }
 
 .check-label {
@@ -1240,59 +1705,136 @@ body {
 <body>
   <!-- Login Screen -->
   <section id="loginScreen" class="login-screen no-print">
-    <div class="login-card">
-      <div class="login-header">
-        <div class="brand-logo" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-          </svg>
-        </div>
+    <div class="login-shell">
+      <div class="login-hero">
         <div>
-          <h1>RoomTrack Pro</h1>
-          <p>Department &amp; Admin Portal Login</p>
+          <span class="login-hero-badge">Enterprise Facility ERP</span>
+          <h2>RoomTrack Pro<br />Operations Suite</h2>
+          <p>Centralized accommodation, site rent, meter billing, security deposit &amp; payment reminder platform.</p>
+          <ul class="login-feature-list">
+            <li>✅ 400+ Room Capacity (IndexedDB High-Speed Engine)</li>
+            <li>🏢 4 Department Portals: Tower Crane, Hoist, RSP, DG Genset</li>
+            <li>⚡ Meter Unit Billing &amp; Compulsory Transaction Audit</li>
+            <li>🛡️ Owner Bank, Security Deposit &amp; Advance Ledger</li>
+          </ul>
+        </div>
+        <div style="font-size:11px;color:#94a3b8;">
+          Role-Based Access Control • Excel CSV Bulk Import &amp; Export
         </div>
       </div>
 
-      <div id="loginError" class="login-error hidden"></div>
-
-      <form id="loginForm">
-        <div class="form-group">
-          <label for="loginUsername">User ID</label>
-          <input type="text" id="loginUsername" required autocomplete="username" placeholder="Enter your Admin or Department ID" />
-        </div>
-        <div class="form-group">
-          <label for="loginPassword">Password</label>
-          <div class="pass-wrap">
-            <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Enter password" />
-            <button type="button" id="btnToggleLoginPass" class="pass-toggle">Show</button>
+      <div class="login-card">
+        <div class="login-header">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h1>Sign In</h1>
+            <p>Department &amp; Master Admin Portal</p>
           </div>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;padding:10px 14px;">Login to Dashboard</button>
-      </form>
 
-      <div class="login-foot-note">
-        4 Departments (Tower Crane, Passenger Hoist, RSP, DG Genset) &amp; Master Admin Access.<br />
-        Contact Admin if you need your Department ID or Password.
+        <div id="loginError" class="login-error hidden"></div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginUsername">User ID</label>
+            <input type="text" id="loginUsername" required autocomplete="username" placeholder="Enter your Admin or Department ID" />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="pass-wrap">
+              <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Enter password" />
+              <button type="button" id="btnToggleLoginPass" class="pass-toggle">Show</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;padding:11px 14px;">Sign In to Workspace</button>
+        </form>
+
+        <div class="login-foot-note">
+          4 Departments (Tower Crane, Passenger Hoist, RSP, DG Genset) &amp; Master Admin Access.<br />
+          Contact Admin if you need your Department ID or Password.
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Main App Shell (Visible After Login) -->
   <div id="appShell" class="hidden">
-  <!-- Top Header -->
-  <header class="app-header no-print">
-    <div class="container header-inner">
-      <div class="brand">
+  <div id="sidebarOverlay" class="sidebar-overlay no-print"></div>
+  <div class="app-layout">
+    <!-- Left Enterprise Sidebar -->
+    <aside id="appSidebar" class="sidebar no-print" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
         <div class="brand-logo" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
             <polyline points="9 22 9 12 15 12 15 22"></polyline>
           </svg>
         </div>
         <div>
-          <h1>RoomTrack Pro</h1>
-          <p class="brand-sub">Room, Site, Tenant, Rent &amp; Electricity Manager</p>
+          <h2>RoomTrack Pro</h2>
+          <span>Enterprise Suite</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Operations</div>
+        <button type="button" id="navDashboard" class="nav-item active" data-nav="dashboard">
+          <span class="nav-item-left">📊 <span>Executive Dashboard</span></span>
+        </button>
+        <button type="button" id="navAnalytics" class="nav-item" data-nav="analytics">
+          <span class="nav-item-left">🏢 <span>Dept Financial Matrix</span></span>
+        </button>
+        <button type="button" id="navClosed" class="nav-item" data-nav="closed">
+          <span class="nav-item-left">🔒 <span>Closed Rooms Archive</span></span>
+          <span id="navClosedBadge" class="badge-pill badge-neutral">0</span>
+        </button>
+        <button type="button" id="navReminders" class="nav-item">
+          <span class="nav-item-left">🔔 <span>Payment Reminders</span></span>
+          <span id="navReminderBadge" class="badge-pill badge-danger hidden">0</span>
+        </button>
+
+        <div class="nav-section-label">Data &amp; Administration</div>
+        <button type="button" id="navManageUsers" class="nav-item admin-only">
+          <span class="nav-item-left">👥 <span>Manage User IDs</span></span>
+        </button>
+        <button type="button" id="navExportCsv" class="nav-item">
+          <span class="nav-item-left">📥 <span>Export Excel (CSV)</span></span>
+        </button>
+        <button type="button" id="navCsvTemplate" class="nav-item manage-room-only">
+          <span class="nav-item-left">📄 <span>CSV Import Template</span></span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="storage-pill">
+          <span class="storage-dot"></span>
+          <span id="storageHealthText">IndexedDB • 0 Records</span>
+        </div>
+        <button type="button" id="navLogout" class="btn btn-sm btn-outline-light" style="width:100%;">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Right Workspace Column -->
+    <div class="app-main-col">
+  <!-- Top Command Bar -->
+  <header class="app-header no-print">
+    <div class="container header-inner">
+      <div class="brand">
+        <button type="button" id="btnMobileMenu" class="mobile-menu-btn" aria-label="Open Navigation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <div>
+          <h1 id="topbarTitle">Executive Room &amp; Rent Dashboard</h1>
+          <p class="brand-sub" id="topbarSub">Facility Operations • Multi-Department Rent, Meter &amp; Ledger Control</p>
         </div>
       </div>
 
@@ -1337,6 +1879,12 @@ body {
           </button>
           <div id="dataMenu" class="dropdown-menu hidden">
             <button id="btnExportCsv" class="dropdown-item">Export Excel (CSV)</button>
+            <label class="dropdown-item file-label manage-room-only">
+              Import Excel (CSV Bulk)
+              <input id="inputImportCsv" type="file" accept=".csv" hidden />
+            </label>
+            <button id="btnDownloadTemplate" class="dropdown-item manage-room-only">Download CSV Template</button>
+            <hr class="dropdown-divider admin-only" />
             <button id="btnExportJson" class="dropdown-item admin-only">Download Backup (JSON)</button>
             <label class="dropdown-item file-label admin-only">
               Restore Backup (JSON)
@@ -1344,6 +1892,7 @@ body {
             </label>
             <hr class="dropdown-divider admin-only" />
             <button id="btnLoadDemo" class="dropdown-item admin-only">Load Sample Demo Data</button>
+            <button id="btnStressTest400" class="dropdown-item admin-only">Test 400 Rooms Load</button>
             <button id="btnClearAll" class="dropdown-item text-danger admin-only">Clear All Data</button>
           </div>
         </div>
@@ -1380,47 +1929,102 @@ body {
     <!-- Summary KPI Dashboard -->
     <section class="kpi-grid" aria-label="Dashboard Summary">
       <div class="kpi-card">
-        <div class="kpi-label">Rooms &amp; Sites</div>
+        <div class="kpi-top-row">
+          <div class="kpi-label">Active Rooms</div>
+          <span class="kpi-icon-box">🏢</span>
+        </div>
         <div class="kpi-value" id="kpiRooms">0</div>
         <div class="kpi-sub" id="kpiSites">0 Sites</div>
       </div>
 
       <div class="kpi-card">
-        <div class="kpi-label">Total Tenants</div>
+        <div class="kpi-top-row">
+          <div class="kpi-label">Occupancy &amp; Tenants</div>
+          <span class="kpi-icon-box">👥</span>
+        </div>
         <div class="kpi-value" id="kpiTenants">0</div>
         <div class="kpi-sub" id="kpiCapacity">Out of 0 seats</div>
+        <div class="kpi-progress-track"><div id="kpiOccBar" class="kpi-progress-fill" style="width:0%"></div></div>
       </div>
 
       <div class="kpi-card kpi-highlight-sky">
-        <div class="kpi-label">Vacant Seats</div>
+        <div class="kpi-top-row">
+          <div class="kpi-label">Vacant Seats</div>
+          <span class="kpi-icon-box" style="background:#e0f2fe;">🛏️</span>
+        </div>
         <div class="kpi-value" id="kpiVacant">0</div>
         <div class="kpi-sub" id="kpiVacantRooms">0 rooms have space</div>
       </div>
 
       <div class="kpi-card billing-kpi">
-        <div class="kpi-label">Total Room Rent</div>
+        <div class="kpi-top-row">
+          <div class="kpi-label">Total Room Rent</div>
+          <span class="kpi-icon-box">💰</span>
+        </div>
         <div class="kpi-value" id="kpiRent">₹0</div>
         <div class="kpi-sub">Base rent total</div>
       </div>
 
       <div class="kpi-card billing-kpi">
-        <div class="kpi-label">Electricity Bill</div>
+        <div class="kpi-top-row">
+          <div class="kpi-label">Electricity Bill</div>
+          <span class="kpi-icon-box">⚡</span>
+        </div>
         <div class="kpi-value" id="kpiElec">₹0</div>
         <div class="kpi-sub" id="kpiUnits">0 units consumed</div>
       </div>
 
       <div class="kpi-card kpi-highlight-indigo billing-kpi">
-        <div class="kpi-label">Total Bill / Pending</div>
+        <div class="kpi-top-row">
+          <div class="kpi-label">Total Bill / Pending</div>
+          <span class="kpi-icon-box" style="background:#e0e7ff;">🧾</span>
+        </div>
         <div class="kpi-value" id="kpiTotalBill">₹0</div>
         <div class="kpi-sub" id="kpiPendingBill">Pending: ₹0</div>
+        <div class="kpi-progress-track"><div id="kpiPaidBar" class="kpi-progress-fill" style="width:0%;background:linear-gradient(90deg,#059669,#10b981);"></div></div>
       </div>
 
       <div class="kpi-card kpi-highlight-amber master-kpi">
-        <div class="kpi-label">Security &amp; Advance</div>
+        <div class="kpi-top-row">
+          <div class="kpi-label">Security &amp; Advance</div>
+          <span class="kpi-icon-box" style="background:#fef3c7;">🛡️</span>
+        </div>
         <div class="kpi-value" id="kpiSecurity">₹0</div>
         <div class="kpi-sub" id="kpiAdvance">Advance: ₹0 to Owners</div>
       </div>
     </section>
+
+    <!-- Corporate Department Financial & Occupancy Matrix -->
+    <section id="deptAnalyticsSection" class="analytics-panel hidden">
+      <div class="analytics-head">
+        <div>
+          <h3>Department-Wise Financial &amp; Occupancy Matrix</h3>
+          <p>Live operational summary across Tower Crane, Passenger Hoist, RSP &amp; DG Genset</p>
+        </div>
+        <button type="button" id="btnBackToRoomsFromMatrix" class="btn btn-sm btn-outline">Back to Room Register</button>
+      </div>
+      <div class="table-wrapper" style="max-height:none;">
+        <table class="data-table" style="min-width:860px;">
+          <thead>
+            <tr>
+              <th>Department</th>
+              <th>Active / Closed</th>
+              <th>Tenants / Capacity</th>
+              <th>Vacant Seats</th>
+              <th>Base Rent</th>
+              <th>Electricity</th>
+              <th>Total Bill</th>
+              <th>Pending Dues</th>
+              <th>Security &amp; Advance</th>
+            </tr>
+          </thead>
+          <tbody id="deptMatrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Department Quick Filter Bar -->
+    <section id="deptQuickBar" class="dept-quick-bar" aria-label="Department Quick Summary"></section>
 
     <!-- Search & Filter Toolbar -->
     <section class="toolbar">
@@ -1470,10 +2074,33 @@ body {
           <option value="Inactive">Closed / Inactive Only</option>
         </select>
 
+        <select id="sortBy" aria-label="Sort Rooms">
+          <option value="newest">Sort: Recently Added</option>
+          <option value="dueAsc">Sort: Due Date (Urgent First)</option>
+          <option value="roomAsc">Sort: Room Name (A-Z)</option>
+          <option value="siteAsc">Sort: Site Name (A-Z)</option>
+          <option value="billDesc">Sort: Total Bill (High-Low)</option>
+          <option value="vacantDesc">Sort: Most Vacant Seats</option>
+        </select>
+
         <div class="view-toggle" role="group" aria-label="View Mode">
           <button id="btnViewTable" class="view-btn active" title="Table View">Table</button>
           <button id="btnViewCards" class="view-btn" title="Card View">Cards</button>
         </div>
+      </div>
+    </section>
+
+    <!-- Bulk Actions Bar -->
+    <section id="bulkBar" class="bulk-bar hidden">
+      <div>
+        <strong id="bulkSelectedCount">0 rooms selected</strong>
+        <button id="btnBulkClear" class="btn btn-sm btn-outline-light" style="margin-left:8px;">Clear</button>
+      </div>
+      <div class="bulk-bar-actions">
+        <button id="btnBulkExportCsv" class="btn btn-sm btn-outline-light">Export Selected CSV</button>
+        <button id="btnBulkClose" class="btn btn-sm btn-outline-light">Close Selected</button>
+        <button id="btnBulkActivate" class="btn btn-sm btn-success">Activate Selected</button>
+        <button id="btnBulkRollover" class="btn btn-sm btn-primary admin-only">Rollover Next Month</button>
       </div>
     </section>
 
@@ -1490,6 +2117,7 @@ body {
       <table class="data-table">
         <thead>
           <tr>
+            <th style="width:36px;"><input type="checkbox" id="selectAllActive" class="row-cb" title="Select all on this page" /></th>
             <th>Room, Dept, Site &amp; Location</th>
             <th>Owner, Account, Security &amp; Advance</th>
             <th>Tenants &amp; Vacancy</th>
@@ -1505,8 +2133,68 @@ body {
       </table>
     </section>
 
-    <!-- Card View -->
+    <!-- Card View (Active Rooms) -->
     <section id="cardsContainer" class="cards-grid hidden"></section>
+
+    <!-- Active Rooms Pagination -->
+    <section id="activePaginationBar" class="pagination-bar hidden">
+      <div id="activePageInfo">Showing 0–0 of 0 Active Rooms</div>
+      <div class="pagination-controls">
+        <label for="pageSizeSelect" style="font-size:12px;color:var(--text-muted);">Per Page:</label>
+        <select id="pageSizeSelect">
+          <option value="25" selected>25</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+          <option value="all">All</option>
+        </select>
+        <button id="btnActivePrev" class="btn btn-sm btn-outline">&laquo; Prev</button>
+        <span id="activePageNum" style="font-weight:700;font-size:12px;">Page 1 / 1</span>
+        <button id="btnActiveNext" class="btn btn-sm btn-outline">Next &raquo;</button>
+      </div>
+    </section>
+
+    <!-- Separate Closed Rooms Section (Bottom) -->
+    <section id="closedRoomsSection" class="closed-rooms-section hidden">
+      <div class="closed-section-head">
+        <div class="closed-section-title">
+          <div>
+            <h3>🔒 Closed Rooms <span id="closedCountBadge" class="badge-pill badge-danger">0 Closed</span></h3>
+            <p>Ye rooms close ho chuke hain (Room Closed). Details dekh sakte hain ya wapas Activate kar sakte hain.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="closedTableContainer" class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:36px;"><input type="checkbox" id="selectAllClosed" class="row-cb" title="Select all closed on this page" /></th>
+              <th>Room, Dept, Site &amp; Location</th>
+              <th>Owner, Account, Security &amp; Advance</th>
+              <th>Tenants &amp; Vacancy</th>
+              <th>Month</th>
+              <th>Rent &amp; Electricity</th>
+              <th>Total Bill</th>
+              <th>Due Date &amp; Reminder</th>
+              <th>Status</th>
+              <th class="text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="closedRoomsTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="closedCardsContainer" class="cards-grid hidden"></div>
+
+      <div id="closedPaginationBar" class="pagination-bar hidden">
+        <div id="closedPageInfo">Showing 0–0 of 0 Closed Rooms</div>
+        <div class="pagination-controls">
+          <button id="btnClosedPrev" class="btn btn-sm btn-outline">&laquo; Prev</button>
+          <span id="closedPageNum" style="font-weight:700;font-size:12px;">Page 1 / 1</span>
+          <button id="btnClosedNext" class="btn btn-sm btn-outline">Next &raquo;</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Add / Edit Room Modal -->
@@ -1875,6 +2563,8 @@ body {
     </div>
   </div>
 
+  </div><!-- /.app-main-col -->
+  </div><!-- /.app-layout -->
   </div><!-- /#appShell -->
 
   <!-- Toast Notification -->
@@ -2142,6 +2832,68 @@ body {
   let currentUser = null;
   let viewMode = localStorage.getItem(VIEW_KEY) || 'table';
   let activeDetailRoomId = null;
+  let activePage = 1;
+  let pageSize = 25;
+  let closedPage = 1;
+  const closedPageSize = 25;
+  const selectedIds = new Set();
+  let searchDebounceTimer = null;
+  let activeNavView = 'dashboard';
+
+  // ---- IndexedDB High-Capacity Storage (Handles 400 to 5,000+ Rooms Safely) ----
+  const IDB_NAME = 'RoomTrackProDB';
+  const IDB_STORE = 'kv';
+  let idbInstance = null;
+
+  function openIDB() {
+    return new Promise(resolve => {
+      if (!('indexedDB' in window)) { resolve(null); return; }
+      if (idbInstance) { resolve(idbInstance); return; }
+      try {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => { idbInstance = req.result; resolve(idbInstance); };
+        req.onerror = () => resolve(null);
+      } catch {
+        resolve(null);
+      }
+    });
+  }
+
+  async function idbGet(key) {
+    const db = await openIDB();
+    if (!db) return null;
+    return new Promise(resolve => {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(key);
+        req.onsuccess = () => resolve(req.result ?? null);
+        req.onerror = () => resolve(null);
+      } catch {
+        resolve(null);
+      }
+    });
+  }
+
+  async function idbSet(key, val) {
+    const db = await openIDB();
+    if (!db) return false;
+    return new Promise(resolve => {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(val, key);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch {
+        resolve(false);
+      }
+    });
+  }
 
   function createDefaultUsers() {
     return [
@@ -2242,7 +2994,8 @@ body {
   }
 
   function saveUsers() {
-    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch {}
+    idbSet(USERS_KEY, users);
   }
 
   function restoreSession() {
@@ -2329,7 +3082,29 @@ body {
   }
 
   function saveRooms() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(rooms));
+    idbSet(STORAGE_KEY, rooms);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(rooms));
+    } catch {
+      // localStorage 5MB quota exceeded; IndexedDB remains authoritative for large datasets
+    }
+  }
+
+  async function hydrateFromIndexedDB() {
+    const idbUsers = await idbGet(USERS_KEY);
+    if (Array.isArray(idbUsers) && idbUsers.length) {
+      users = idbUsers;
+      restoreSession();
+    }
+    const idbRooms = await idbGet(STORAGE_KEY);
+    if (Array.isArray(idbRooms)) {
+      if (idbRooms.length > rooms.length || localStorage.getItem(STORAGE_KEY) === null) {
+        rooms = idbRooms;
+        render();
+      }
+    } else if (rooms.length > 0) {
+      idbSet(STORAGE_KEY, rooms);
+    }
   }
 
   // ---- Computation Helpers ----
@@ -2464,6 +3239,17 @@ body {
     kpiPendingBill: document.getElementById('kpiPendingBill'),
     kpiSecurity: document.getElementById('kpiSecurity'),
     kpiAdvance: document.getElementById('kpiAdvance'),
+    kpiOccBar: document.getElementById('kpiOccBar'),
+    kpiPaidBar: document.getElementById('kpiPaidBar'),
+    deptAnalyticsSection: document.getElementById('deptAnalyticsSection'),
+    deptMatrixBody: document.getElementById('deptMatrixBody'),
+    storageHealthText: document.getElementById('storageHealthText'),
+    navClosedBadge: document.getElementById('navClosedBadge'),
+    navReminderBadge: document.getElementById('navReminderBadge'),
+    topbarTitle: document.getElementById('topbarTitle'),
+    topbarSub: document.getElementById('topbarSub'),
+    appSidebar: document.getElementById('appSidebar'),
+    sidebarOverlay: document.getElementById('sidebarOverlay'),
 
     searchInput: document.getElementById('searchInput'),
     filterDepartment: document.getElementById('filterDepartment'),
@@ -2472,6 +3258,23 @@ body {
     filterStatus: document.getElementById('filterStatus'),
     filterVacancy: document.getElementById('filterVacancy'),
     filterRoomState: document.getElementById('filterRoomState'),
+    sortBy: document.getElementById('sortBy'),
+    deptQuickBar: document.getElementById('deptQuickBar'),
+    bulkBar: document.getElementById('bulkBar'),
+    bulkSelectedCount: document.getElementById('bulkSelectedCount'),
+    selectAllActive: document.getElementById('selectAllActive'),
+    selectAllClosed: document.getElementById('selectAllClosed'),
+    activePaginationBar: document.getElementById('activePaginationBar'),
+    activePageInfo: document.getElementById('activePageInfo'),
+    pageSizeSelect: document.getElementById('pageSizeSelect'),
+    btnActivePrev: document.getElementById('btnActivePrev'),
+    activePageNum: document.getElementById('activePageNum'),
+    btnActiveNext: document.getElementById('btnActiveNext'),
+    closedPaginationBar: document.getElementById('closedPaginationBar'),
+    closedPageInfo: document.getElementById('closedPageInfo'),
+    btnClosedPrev: document.getElementById('btnClosedPrev'),
+    closedPageNum: document.getElementById('closedPageNum'),
+    btnClosedNext: document.getElementById('btnClosedNext'),
     btnViewTable: document.getElementById('btnViewTable'),
     btnViewCards: document.getElementById('btnViewCards'),
 
@@ -2479,6 +3282,11 @@ body {
     tableContainer: document.getElementById('tableContainer'),
     roomsTableBody: document.getElementById('roomsTableBody'),
     cardsContainer: document.getElementById('cardsContainer'),
+    closedRoomsSection: document.getElementById('closedRoomsSection'),
+    closedCountBadge: document.getElementById('closedCountBadge'),
+    closedTableContainer: document.getElementById('closedTableContainer'),
+    closedRoomsTableBody: document.getElementById('closedRoomsTableBody'),
+    closedCardsContainer: document.getElementById('closedCardsContainer'),
 
     roomModal: document.getElementById('roomModal'),
     roomModalTitle: document.getElementById('roomModalTitle'),
@@ -2624,8 +3432,9 @@ body {
     const status = el.filterStatus.value;
     const vacancy = el.filterVacancy.value;
     const roomState = el.filterRoomState.value;
+    const sortVal = el.sortBy.value;
 
-    return visible.filter(r => {
+    const list = visible.filter(r => {
       const m = computeRoomMetrics(r);
       const rState = r.roomStatus || 'Active';
       if (isAdmin() && dept !== 'all' && (r.department || 'Other') !== dept) return false;
@@ -2639,11 +3448,24 @@ body {
 
       if (q) {
         const tenantHay = (r.tenants || []).map(t => `${t.name} ${t.phone} ${t.bed}`).join(' ');
-        const hay = `${r.roomName} ${r.department || ''} ${r.siteName} ${r.location} ${r.ownerName} ${r.ownerPhone} ${canSeeMaster() ? (r.upiId + ' ' + r.bankName) : ''} ${tenantHay}`.toLowerCase();
+        const hay = `${r.roomName} ${r.department || ''} ${r.siteName} ${r.location} ${r.ownerName} ${r.ownerPhone} ${canSeeMaster() ? (r.upiId + ' ' + r.bankName + ' ' + r.accountNumber) : ''} ${r.lastTransactionId || ''} ${tenantHay}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
+
+    if (sortVal === 'dueAsc') {
+      list.sort((a, b) => (computeRoomMetrics(a).diffDays ?? 9999) - (computeRoomMetrics(b).diffDays ?? 9999));
+    } else if (sortVal === 'roomAsc') {
+      list.sort((a, b) => (a.roomName || '').localeCompare(b.roomName || ''));
+    } else if (sortVal === 'siteAsc') {
+      list.sort((a, b) => (a.siteName || '').localeCompare(b.siteName || ''));
+    } else if (sortVal === 'billDesc') {
+      list.sort((a, b) => computeRoomMetrics(b).totalBill - computeRoomMetrics(a).totalBill);
+    } else if (sortVal === 'vacantDesc') {
+      list.sort((a, b) => computeRoomMetrics(b).vacantSeats - computeRoomMetrics(a).vacantSeats);
+    }
+    return list;
   }
 
   function applyRolePermissionsUI() {
@@ -2686,15 +3508,147 @@ body {
     }
   }
 
+  function renderDeptQuickBar() {
+    const visible = getVisibleRooms();
+    if (!isAdmin()) {
+      el.deptQuickBar.classList.add('hidden');
+      return;
+    }
+    el.deptQuickBar.classList.remove('hidden');
+    const counts = { all: visible.length, 'Tower Crane': 0, 'Passenger Hoist': 0, RSP: 0, 'DG Genset': 0, Other: 0 };
+    visible.forEach(r => {
+      const d = r.department || 'Other';
+      counts[d] = (counts[d] || 0) + 1;
+    });
+    const cur = el.filterDepartment.value;
+    const defs = [
+      { key: 'all', label: 'All Depts' },
+      { key: 'Tower Crane', label: 'Tower Crane' },
+      { key: 'Passenger Hoist', label: 'Passenger Hoist' },
+      { key: 'RSP', label: 'RSP' },
+      { key: 'DG Genset', label: 'DG Genset' },
+      ...(counts.Other > 0 ? [{ key: 'Other', label: 'Other' }] : [])
+    ];
+    el.deptQuickBar.innerHTML = defs.map(d => `
+      <button type="button" class="dept-pill-btn ${cur === d.key ? 'active' : ''}" data-dept="${escapeHtml(d.key)}">
+        <span>${escapeHtml(d.label)}</span>
+        <span class="badge-pill ${cur === d.key ? 'badge-sky' : 'badge-neutral'}">${counts[d.key] || 0}</span>
+      </button>
+    `).join('');
+    el.deptQuickBar.querySelectorAll('.dept-pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        el.filterDepartment.value = btn.dataset.dept;
+        activePage = 1;
+        closedPage = 1;
+        renderRoomsList();
+        renderDeptQuickBar();
+      });
+    });
+  }
+
+  function updateBulkBarUI() {
+    if (selectedIds.size === 0) {
+      el.bulkBar.classList.add('hidden');
+      return;
+    }
+    el.bulkBar.classList.remove('hidden');
+    el.bulkSelectedCount.textContent = `${selectedIds.size} room${selectedIds.size === 1 ? '' : 's'} selected`;
+  }
+
+  function renderDeptMatrix() {
+    const visible = getVisibleRooms();
+    const showBill = canSeeBilling();
+    const showMaster = canSeeMaster();
+    const deptNames = isAdmin()
+      ? ['Tower Crane', 'Passenger Hoist', 'RSP', 'DG Genset', 'Other']
+      : [currentUser.department];
+
+    const rowsHtml = deptNames.map(dName => {
+      const subset = visible.filter(r => (r.department || 'Other') === dName);
+      if (dName === 'Other' && subset.length === 0) return '';
+      let act = 0, cls = 0, occ = 0, cap = 0, vac = 0, rent = 0, elec = 0, tot = 0, pend = 0, sec = 0, adv = 0;
+      subset.forEach(r => {
+        const m = computeRoomMetrics(r);
+        const isAct = (r.roomStatus || 'Active') === 'Active';
+        if (isAct) { act++; vac += m.vacantSeats; } else cls++;
+        occ += m.occupiedSeats;
+        cap += m.totalSeats;
+        rent += m.roomRent;
+        elec += m.elecAmount;
+        tot += m.totalBill;
+        pend += m.balanceDue;
+        if (m.securityStatus !== 'Refunded') sec += m.securityAmount;
+        adv += m.advanceAmount;
+      });
+      const occPct = cap > 0 ? Math.min(100, Math.round((occ / cap) * 100)) : 0;
+      return `
+        <tr>
+          <td><span class="badge-pill badge-dept">${escapeHtml(dName)}</span></td>
+          <td><strong>${act}</strong> Active / <span style="color:var(--danger)">${cls}</span> Closed</td>
+          <td>
+            <div><strong>${occ}</strong> / ${cap} (${occPct}%)</div>
+            <div class="kpi-progress-track" style="width:110px;"><div class="kpi-progress-fill" style="width:${occPct}%"></div></div>
+          </td>
+          <td><span class="badge-pill ${vac > 0 ? 'badge-sky' : 'badge-neutral'}">${vac} Vacant</span></td>
+          <td>${showBill ? formatINR(rent) : '—'}</td>
+          <td>${showBill ? formatINR(elec) : '—'}</td>
+          <td><strong>${showBill ? formatINR(tot) : '—'}</strong></td>
+          <td><strong style="color:${pend > 0 ? 'var(--danger)' : 'var(--success)'}">${showBill ? formatINR(pend) : '—'}</strong></td>
+          <td>${showMaster ? `Sec: <strong>${formatINR(sec)}</strong><div class="cell-sub">Adv: ${formatINR(adv)}</div>` : '—'}</td>
+        </tr>
+      `;
+    }).join('');
+    el.deptMatrixBody.innerHTML = rowsHtml;
+  }
+
+  function switchNavView(view) {
+    activeNavView = view;
+    document.querySelectorAll('.sidebar-nav .nav-item[data-nav]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.nav === view);
+    });
+    el.appSidebar.classList.remove('open');
+    el.sidebarOverlay.classList.remove('open');
+
+    if (view === 'analytics') {
+      el.deptAnalyticsSection.classList.remove('hidden');
+      el.topbarTitle.textContent = 'Department Financial & Occupancy Matrix';
+      el.topbarSub.textContent = 'Consolidated department performance, rent, electricity, pending dues & deposits';
+      renderDeptMatrix();
+    } else if (view === 'closed') {
+      el.deptAnalyticsSection.classList.add('hidden');
+      el.filterRoomState.value = 'Inactive';
+      activePage = 1;
+      closedPage = 1;
+      el.topbarTitle.textContent = 'Closed Rooms Archive';
+      el.topbarSub.textContent = 'Historical record of closed rooms — view details or re-activate anytime';
+      renderRoomsList();
+      el.closedRoomsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      el.deptAnalyticsSection.classList.add('hidden');
+      if (el.filterRoomState.value === 'Inactive') el.filterRoomState.value = 'all';
+      el.topbarTitle.textContent = 'Executive Room & Rent Dashboard';
+      el.topbarSub.textContent = isAdmin()
+        ? 'Master Overview • All 4 Departments, Rent, Electricity, Security & Reminders'
+        : `${currentUser.department} Department • Room Operations & Rent Register`;
+      renderRoomsList();
+    }
+  }
+
   // ---- Rendering ----
   function render() {
     applyRolePermissionsUI();
     if (!currentUser) return;
     populateFilterOptions();
+    renderDeptQuickBar();
     renderKPIs();
+    if (activeNavView === 'analytics') renderDeptMatrix();
     renderReminderBanner();
     renderRoomsList();
     updateNotifyBtnState();
+    const vis = getVisibleRooms();
+    const closedTotal = vis.filter(r => (r.roomStatus || 'Active') !== 'Active').length;
+    el.navClosedBadge.textContent = closedTotal;
+    el.storageHealthText.textContent = `IndexedDB Safe • ${rooms.length} Total`;
   }
 
   function renderKPIs() {
@@ -2747,6 +3701,11 @@ body {
     el.kpiPendingBill.textContent = `Pending: ${formatINR(totalPending)}`;
     el.kpiSecurity.textContent = formatINR(totalSecurity);
     el.kpiAdvance.textContent = `Advance: ${formatINR(totalAdvance)} to Owners`;
+
+    const occPct = totalCapacity > 0 ? Math.min(100, Math.round((totalTenants / totalCapacity) * 100)) : 0;
+    const paidPct = totalBill > 0 ? Math.min(100, Math.round(((totalBill - totalPending) / totalBill) * 100)) : 100;
+    if (el.kpiOccBar) el.kpiOccBar.style.width = `${occPct}%`;
+    if (el.kpiPaidBar) el.kpiPaidBar.style.width = `${paidPct}%`;
   }
 
   function getUrgentRooms() {
@@ -2764,6 +3723,10 @@ body {
     if (urgent.length > 0) {
       el.reminderCountBadge.textContent = urgent.length;
       el.reminderCountBadge.classList.remove('hidden');
+      if (el.navReminderBadge) {
+        el.navReminderBadge.textContent = urgent.length;
+        el.navReminderBadge.classList.remove('hidden');
+      }
       el.reminderBanner.classList.remove('hidden');
 
       const overdueCount = urgent.filter(x => x.metrics.urgency === 'overdue').length;
@@ -2793,6 +3756,7 @@ body {
       `).join('');
     } else {
       el.reminderCountBadge.classList.add('hidden');
+      if (el.navReminderBadge) el.navReminderBadge.classList.add('hidden');
       el.reminderBanner.classList.add('hidden');
       el.reminderCardsRow.innerHTML = '';
     }
@@ -2818,32 +3782,93 @@ body {
 
   function renderRoomsList() {
     const filtered = getFilteredRooms();
+    const activeRooms = filtered.filter(r => (r.roomStatus || 'Active') === 'Active');
+    const closedRooms = filtered.filter(r => (r.roomStatus || 'Active') !== 'Active');
 
     if (filtered.length === 0) {
       el.emptyState.classList.remove('hidden');
       el.tableContainer.classList.add('hidden');
       el.cardsContainer.classList.add('hidden');
+      el.activePaginationBar.classList.add('hidden');
+      el.closedRoomsSection.classList.add('hidden');
+      updateBulkBarUI();
       return;
     }
 
     el.emptyState.classList.add('hidden');
 
-    if (viewMode === 'table') {
-      el.tableContainer.classList.remove('hidden');
-      el.cardsContainer.classList.add('hidden');
-      el.btnViewTable.classList.add('active');
-      el.btnViewCards.classList.remove('active');
-      renderTable(filtered);
+    const isTable = viewMode === 'table';
+    el.btnViewTable.classList.toggle('active', isTable);
+    el.btnViewCards.classList.toggle('active', !isTable);
+
+    // Active Rooms (Paginated for 400+ rooms speed)
+    if (activeRooms.length > 0) {
+      const effSize = pageSize === 'all' ? activeRooms.length : Number(pageSize) || 25;
+      const totalPages = Math.max(1, Math.ceil(activeRooms.length / effSize));
+      if (activePage > totalPages) activePage = totalPages;
+      const startIdx = (activePage - 1) * effSize;
+      const pageSlice = activeRooms.slice(startIdx, startIdx + effSize);
+
+      el.activePaginationBar.classList.remove('hidden');
+      el.activePageInfo.textContent = `Showing ${startIdx + 1}–${startIdx + pageSlice.length} of ${activeRooms.length} Active Room${activeRooms.length === 1 ? '' : 's'}`;
+      el.activePageNum.textContent = `Page ${activePage} / ${totalPages}`;
+      el.btnActivePrev.disabled = activePage <= 1;
+      el.btnActiveNext.disabled = activePage >= totalPages;
+
+      if (isTable) {
+        el.tableContainer.classList.remove('hidden');
+        el.cardsContainer.classList.add('hidden');
+        renderTable(pageSlice, el.roomsTableBody);
+        el.selectAllActive.checked = pageSlice.length > 0 && pageSlice.every(r => selectedIds.has(r.id));
+      } else {
+        el.tableContainer.classList.add('hidden');
+        el.cardsContainer.classList.remove('hidden');
+        renderCards(pageSlice, el.cardsContainer);
+      }
     } else {
       el.tableContainer.classList.add('hidden');
-      el.cardsContainer.classList.remove('hidden');
-      el.btnViewTable.classList.remove('active');
-      el.btnViewCards.classList.add('active');
-      renderCards(filtered);
+      el.cardsContainer.classList.add('hidden');
+      el.activePaginationBar.classList.add('hidden');
     }
+
+    // Closed Rooms (Separate Bottom Section, Paginated)
+    if (closedRooms.length > 0) {
+      el.closedRoomsSection.classList.remove('hidden');
+      el.closedCountBadge.textContent = `${closedRooms.length} Closed`;
+
+      const totalClosedPages = Math.max(1, Math.ceil(closedRooms.length / closedPageSize));
+      if (closedPage > totalClosedPages) closedPage = totalClosedPages;
+      const cStart = (closedPage - 1) * closedPageSize;
+      const closedSlice = closedRooms.slice(cStart, cStart + closedPageSize);
+
+      if (closedRooms.length > closedPageSize) {
+        el.closedPaginationBar.classList.remove('hidden');
+        el.closedPageInfo.textContent = `Showing ${cStart + 1}–${cStart + closedSlice.length} of ${closedRooms.length} Closed Rooms`;
+        el.closedPageNum.textContent = `Page ${closedPage} / ${totalClosedPages}`;
+        el.btnClosedPrev.disabled = closedPage <= 1;
+        el.btnClosedNext.disabled = closedPage >= totalClosedPages;
+      } else {
+        el.closedPaginationBar.classList.add('hidden');
+      }
+
+      if (isTable) {
+        el.closedTableContainer.classList.remove('hidden');
+        el.closedCardsContainer.classList.add('hidden');
+        renderTable(closedSlice, el.closedRoomsTableBody);
+        el.selectAllClosed.checked = closedSlice.length > 0 && closedSlice.every(r => selectedIds.has(r.id));
+      } else {
+        el.closedTableContainer.classList.add('hidden');
+        el.closedCardsContainer.classList.remove('hidden');
+        renderCards(closedSlice, el.closedCardsContainer);
+      }
+    } else {
+      el.closedRoomsSection.classList.add('hidden');
+    }
+
+    updateBulkBarUI();
   }
 
-  function renderTable(list) {
+  function renderTable(list, targetTbody = el.roomsTableBody) {
     const admin = isAdmin();
     const canEdit = canManageRooms();
     const canToggle = canToggleRoomState();
@@ -2851,12 +3876,12 @@ body {
     const showBill = canSeeBilling();
     const showMaster = canSeeMaster();
 
-    el.roomsTableBody.innerHTML = list.map(r => {
+    targetTbody.innerHTML = list.map(r => {
       const m = computeRoomMetrics(r);
       const isAct = (r.roomStatus || 'Active') === 'Active';
       const roomStateBadge = isAct
         ? '<span class="badge-pill badge-success">Active</span>'
-        : '<span class="badge-pill badge-danger">Closed / Inactive</span>';
+        : `<span class="badge-pill badge-danger">ROOM CLOSED${r.closedDate ? ' • ' + escapeHtml(formatDisplayDate(r.closedDate)) : ''}</span>`;
       const tenantChips = (r.tenants || []).map(t =>
         `<span class="tenant-chip">${escapeHtml(t.name)}${t.bed ? ' (' + escapeHtml(t.bed) + ')' : ''}</span>`
       ).join('');
@@ -2876,6 +3901,9 @@ body {
 
       return `
         <tr class="${isAct ? '' : 'is-closed'}">
+          <td>
+            <input type="checkbox" class="row-cb row-select-cb" data-id="${escapeHtml(r.id)}" ${selectedIds.has(r.id) ? 'checked' : ''} />
+          </td>
           <td>
             <div class="cell-title">${escapeHtml(r.roomName)}</div>
             <div style="margin:3px 0;display:flex;gap:4px;flex-wrap:wrap;">
@@ -2941,7 +3969,7 @@ body {
     }).join('');
   }
 
-  function renderCards(list) {
+  function renderCards(list, targetContainer = el.cardsContainer) {
     const admin = isAdmin();
     const canEdit = canManageRooms();
     const canToggle = canToggleRoomState();
@@ -2949,12 +3977,12 @@ body {
     const showBill = canSeeBilling();
     const showMaster = canSeeMaster();
 
-    el.cardsContainer.innerHTML = list.map(r => {
+    targetContainer.innerHTML = list.map(r => {
       const m = computeRoomMetrics(r);
       const isAct = (r.roomStatus || 'Active') === 'Active';
       const roomStateBadge = isAct
         ? '<span class="badge-pill badge-success">Active</span>'
-        : '<span class="badge-pill badge-danger">Closed / Inactive</span>';
+        : `<span class="badge-pill badge-danger">ROOM CLOSED${r.closedDate ? ' • ' + escapeHtml(formatDisplayDate(r.closedDate)) : ''}</span>`;
       const tenantList = (r.tenants || []).map(t =>
         `<span class="tenant-chip">${escapeHtml(t.name)}${t.phone ? ' • ' + escapeHtml(t.phone) : ''}</span>`
       ).join('');
@@ -3569,7 +4597,11 @@ body {
     if (pendingList.length === 0) {
       el.remindersModalBody.innerHTML = '<p style="text-align:center;padding:24px;color:var(--text-muted)">All rooms are Paid! No pending payment reminders.</p>';
     } else {
-      el.remindersModalBody.innerHTML = pendingList.map(({ room: r, metrics: m }) => {
+      const cap = 60;
+      const headNote = pendingList.length > cap
+        ? `<p style="margin:0 0 10px;font-size:12px;color:var(--warning);font-weight:700;">Showing top ${cap} most urgent of ${pendingList.length} pending reminders. Use table filters for the full list.</p>`
+        : '';
+      el.remindersModalBody.innerHTML = headNote + pendingList.slice(0, cap).map(({ room: r, metrics: m }) => {
         const cls = m.urgency === 'overdue' ? 'is-overdue' : m.urgency === 'today' ? 'is-today' : m.urgency === 'soon' ? 'is-soon' : '';
         return `
           <div class="reminder-schedule-item ${cls}">
@@ -3630,9 +4662,9 @@ body {
     new Notification('RoomTrack Pro — Payment Reminder', { body: bodyText });
   }
 
-  // ---- Export / Import ----
-  function exportCSV() {
-    const visible = getVisibleRooms();
+  // ---- Export / Import (CSV + JSON + Template + Bulk) ----
+  function exportCSV(sourceList = null) {
+    const visible = sourceList || getVisibleRooms();
     const showBill = canSeeBilling();
     const showMaster = canSeeMaster();
 
@@ -3661,7 +4693,314 @@ body {
     const csvContent = '\uFEFF' + [headers.map(csvEscape).join(','), ...rowsCsv].join('\r\n');
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     downloadBlob(blob, `room-tracker-${toLocalDateStr(new Date())}.csv`);
-    showToast('Exported Excel CSV!');
+    showToast(`Exported ${visible.length} room(s) to Excel CSV!`);
+  }
+
+  function downloadCsvTemplate() {
+    const headers = [
+      'Room Name', 'Department', 'Room Status', 'Site', 'Location', 'Owner Name', 'Owner Phone',
+      'UPI ID', 'Bank Name', 'Account Holder', 'Account Number', 'IFSC',
+      'Security Status', 'Security Amount', 'Security Date', 'Advance Amount', 'Advance Date', 'Security/Advance Note',
+      'Total Seats', 'Occupied Tenants', 'Tenant Names', 'Billing Month', 'Room Rent', 'Elec Mode',
+      'Prev Reading', 'Curr Reading', 'Units', 'Rate/Unit', 'Electricity Bill', 'Other Charges',
+      'Due Date', 'Status', 'Last Transaction ID', 'Notes'
+    ];
+    const sampleRow = [
+      'Room 305', 'Tower Crane', 'Active', 'Metro Site A', 'Sector 62, Noida', 'Suresh Kumar', '9876543210',
+      'suresh@okicici', 'HDFC Bank', 'Suresh Kumar', '501001234567', 'HDFC0001234',
+      'Given', '15000', toLocalDateStr(new Date()), '5000', toLocalDateStr(new Date()), '2 months deposit',
+      '4', '3', 'Ramesh (9811111111); Mahesh (9822222222); Dinesh (9833333333)', toMonthStr(new Date()), '10000', 'meter',
+      '1000', '1150', '150', '8', '1200', '0',
+      toLocalDateStr(new Date()), 'Pending', '', 'Bulk import sample row'
+    ];
+    const csvEscape = val => '"' + String(val ?? '').replace(/"/g, '""') + '"';
+    const content = '\uFEFF' + [headers.map(csvEscape).join(','), sampleRow.map(csvEscape).join(',')].join('\r\n');
+    downloadBlob(new Blob([content], { type: 'text/csv;charset=utf-8;' }), 'room-tracker-import-template.csv');
+    showToast('Sample CSV Template downloaded!');
+  }
+
+  function parseCsvRows(text) {
+    const clean = text.replace(/^\uFEFF/, '');
+    const rowsOut = [];
+    let row = [];
+    let cur = '';
+    let inQuotes = false;
+    for (let i = 0; i < clean.length; i++) {
+      const ch = clean[i];
+      if (inQuotes) {
+        if (ch === '"' && clean[i + 1] === '"') { cur += '"'; i++; }
+        else if (ch === '"') { inQuotes = false; }
+        else { cur += ch; }
+      } else {
+        if (ch === '"') { inQuotes = true; }
+        else if (ch === ',') { row.push(cur); cur = ''; }
+        else if (ch === '\r') {
+          if (clean[i + 1] === '\n') i++;
+          row.push(cur); rowsOut.push(row); row = []; cur = '';
+        } else if (ch === '\n') {
+          row.push(cur); rowsOut.push(row); row = []; cur = '';
+        } else { cur += ch; }
+      }
+    }
+    if (cur.length > 0 || row.length > 0) { row.push(cur); rowsOut.push(row); }
+    return rowsOut.filter(r => r.some(cell => cell.trim() !== ''));
+  }
+
+  function importCSV(file) {
+    if (!canManageRooms()) { showToast('You do not have permission to import rooms.'); return; }
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const matrix = parseCsvRows(String(reader.result || ''));
+        if (matrix.length < 2) { alert('CSV file has no data rows.'); return; }
+
+        const headerMap = {};
+        matrix[0].forEach((h, idx) => {
+          headerMap[h.trim().toLowerCase().replace(/[^a-z0-9]/g, '')] = idx;
+        });
+        const getVal = (row, ...keys) => {
+          for (const k of keys) {
+            const idx = headerMap[k];
+            if (idx !== undefined && row[idx] !== undefined) return row[idx].trim();
+          }
+          return '';
+        };
+
+        const imported = [];
+        const now = new Date();
+        const defMonth = toMonthStr(now);
+        const defDate = toLocalDateStr(now);
+
+        for (let i = 1; i < matrix.length; i++) {
+          const row = matrix[i];
+          const roomName = getVal(row, 'roomname', 'room', 'roomno');
+          if (!roomName) continue;
+
+          const rawDept = getVal(row, 'department', 'dept');
+          const validDepts = ['Tower Crane', 'Passenger Hoist', 'RSP', 'DG Genset', 'Other'];
+          const dept = isAdmin()
+            ? (validDepts.find(d => d.toLowerCase() === rawDept.toLowerCase()) || 'Other')
+            : currentUser.department;
+
+          const rawMode = (getVal(row, 'elecmode', 'electricitymode') || 'meter').toLowerCase();
+          const elecMode = ['meter', 'units', 'fixed'].includes(rawMode) ? rawMode : 'meter';
+          const prevR = Math.max(0, Number(getVal(row, 'prevreading', 'previousreading')) || 0);
+          const currR = Math.max(0, Number(getVal(row, 'currreading', 'currentreading')) || 0);
+          let units = Math.max(0, Number(getVal(row, 'units', 'elecunits')) || 0);
+          const rate = Math.max(0, Number(getVal(row, 'rateunit', 'rateperunit', 'elecrate', 'rate')) || 8);
+          let elecAmt = Math.max(0, Number(getVal(row, 'electricitybill', 'elecamount')) || 0);
+
+          if (elecMode === 'meter' && currR >= prevR && (units === 0 || elecAmt === 0)) {
+            units = Math.round((currR - prevR) * 100) / 100;
+            elecAmt = Math.round(units * rate * 100) / 100;
+          } else if (elecMode === 'units' && elecAmt === 0) {
+            elecAmt = Math.round(units * rate * 100) / 100;
+          }
+
+          const tenantsRaw = getVal(row, 'tenantnames', 'tenants');
+          const tenants = tenantsRaw
+            ? tenantsRaw.split(/[;|]/).map(s => s.trim()).filter(Boolean).map(item => {
+                const m = item.match(/^(.+?)\s*\(([^)]+)\)$/);
+                return m ? { name: m[1].trim(), phone: m[2].trim(), bed: '' } : { name: item, phone: '', bed: '' };
+              })
+            : [];
+
+          const totalSeats = Math.max(1, Number(getVal(row, 'totalseats', 'capacity')) || Math.max(1, tenants.length || 2));
+          const occupiedSeats = Math.max(0, Number(getVal(row, 'occupiedtenants', 'occupied')) || tenants.length);
+          const secAmt = Math.max(0, Number(getVal(row, 'securityamount', 'security')) || 0);
+          const secStatus = getVal(row, 'securitystatus') || (secAmt > 0 ? 'Given' : 'Not Given');
+          const advAmt = Math.max(0, Number(getVal(row, 'advanceamount', 'advance')) || 0);
+          const payStatusRaw = getVal(row, 'status', 'paymentstatus') || 'Pending';
+          const payStatus = ['Paid', 'Partial', 'Pending'].includes(payStatusRaw) ? payStatusRaw : 'Pending';
+          const txnId = getVal(row, 'lasttransactionid', 'transactionid', 'txnid');
+
+          const roomObj = {
+            id: generateId() + '_' + i,
+            roomName,
+            department: dept,
+            roomStatus: (getVal(row, 'roomstatus').toLowerCase() === 'inactive' || getVal(row, 'roomstatus').toLowerCase() === 'closed') ? 'Inactive' : 'Active',
+            closedDate: getVal(row, 'closeddate'),
+            siteName: getVal(row, 'site', 'sitename') || 'Main Site',
+            location: getVal(row, 'location', 'address') || 'Site Location',
+            ownerName: getVal(row, 'ownername', 'owner') || 'Owner',
+            ownerPhone: getVal(row, 'ownerphone', 'phone', 'contact') || '',
+            upiId: getVal(row, 'upiid', 'upi'),
+            bankName: getVal(row, 'bankname', 'bank'),
+            accountHolder: getVal(row, 'accountholder'),
+            accountNumber: getVal(row, 'accountnumber', 'accountno'),
+            ifscCode: getVal(row, 'ifsc', 'ifsccode').toUpperCase(),
+            securityStatus: secStatus,
+            securityAmount: secAmt,
+            securityDate: getVal(row, 'securitydate'),
+            advanceAmount: advAmt,
+            advanceDate: getVal(row, 'advancedate'),
+            securityAdvanceNote: getVal(row, 'securityadvancenote'),
+            totalSeats,
+            occupiedSeats,
+            tenants,
+            billingMonth: getVal(row, 'billingmonth', 'month') || defMonth,
+            roomRent: Math.max(0, Number(getVal(row, 'roomrent', 'rent')) || 0),
+            otherCharges: Math.max(0, Number(getVal(row, 'othercharges', 'other')) || 0),
+            elecMode,
+            prevReading: prevR,
+            currReading: currR,
+            elecUnits: units,
+            elecRate: rate,
+            elecAmount: elecAmt,
+            dueDate: getVal(row, 'duedate') || defDate,
+            reminderDays: 3,
+            paymentStatus: payStatus,
+            paidAmount: Number(getVal(row, 'paidamount')) || 0,
+            paidDate: '',
+            lastTransactionId: txnId,
+            notes: getVal(row, 'notes'),
+            paymentHistory: txnId ? [{ date: defDate, amount: Number(getVal(row, 'paidamount')) || 0, mode: 'Imported', txnId, note: 'CSV Import' }] : []
+          };
+          if (roomObj.paymentStatus === 'Paid' && roomObj.paidAmount === 0) {
+            roomObj.paidAmount = computeRoomMetrics(roomObj).totalBill;
+          }
+          imported.push(roomObj);
+        }
+
+        if (imported.length === 0) {
+          alert('No valid rooms found in CSV. Check column headers using "Download CSV Template".');
+          return;
+        }
+
+        rooms = [...imported, ...rooms];
+        saveRooms();
+        activePage = 1;
+        render();
+        showToast(`Imported ${imported.length} room(s) from CSV!`);
+      } catch {
+        alert('Failed to read CSV file. Please use UTF-8 CSV format.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function generate400StressRooms() {
+    if (!isAdmin()) return;
+    if (!confirm('Generate 400 sample rooms (100 per department) to test speed & capacity? Current list will be replaced.')) return;
+    const now = new Date();
+    const curMonth = toMonthStr(now);
+    const depts = ['Tower Crane', 'Passenger Hoist', 'RSP', 'DG Genset'];
+    const sites = ['North Tower Site', 'Metro Phase 3', 'Highway Hub', 'Central Depot', 'Tech Park Zone B', 'Green Residency'];
+    const generated = [];
+
+    for (let i = 1; i <= 400; i++) {
+      const dept = depts[(i - 1) % 4];
+      const site = sites[(i - 1) % sites.length];
+      const offsetDays = (i % 15) - 5;
+      const isPaid = i % 3 === 0;
+      const isClosed = i % 25 === 0;
+      const rent = 7000 + ((i % 8) * 1000);
+      const units = 80 + (i % 140);
+      const rate = 8;
+      const elec = units * rate;
+      generated.push({
+        id: 'st_' + i + '_' + Date.now().toString(36),
+        roomName: `Room ${100 + i}`,
+        department: dept,
+        roomStatus: isClosed ? 'Inactive' : 'Active',
+        closedDate: isClosed ? addDaysStr(now, -3) : '',
+        siteName: site,
+        location: `Sector ${10 + (i % 60)}, Site Block ${String.fromCharCode(65 + (i % 6))}`,
+        ownerName: `Owner ${i}`,
+        ownerPhone: `98${String(10000000 + i * 123).slice(0, 8)}`,
+        upiId: `owner${i}@okicici`,
+        bankName: 'HDFC Bank',
+        accountHolder: `Owner ${i}`,
+        accountNumber: `501000${100000 + i}`,
+        ifscCode: 'HDFC0001234',
+        securityStatus: 'Given',
+        securityAmount: 15000 + ((i % 4) * 5000),
+        securityDate: addDaysStr(now, -60),
+        advanceAmount: (i % 2 === 0) ? 3000 : 0,
+        advanceDate: (i % 2 === 0) ? addDaysStr(now, -15) : '',
+        securityAdvanceNote: 'Verified deposit',
+        totalSeats: 4,
+        occupiedSeats: (i % 4) + 1,
+        tenants: [{ name: `Worker ${i}A`, phone: '9811000001', bed: 'Bed 1' }],
+        billingMonth: curMonth,
+        roomRent: rent,
+        otherCharges: 0,
+        elecMode: 'meter',
+        prevReading: 1000 + i * 10,
+        currReading: 1000 + i * 10 + units,
+        elecUnits: units,
+        elecRate: rate,
+        elecAmount: elec,
+        dueDate: addDaysStr(now, offsetDays),
+        reminderDays: 3,
+        paymentStatus: isPaid ? 'Paid' : 'Pending',
+        paidAmount: isPaid ? (rent + elec) : 0,
+        paidDate: isPaid ? addDaysStr(now, -1) : '',
+        lastTransactionId: isPaid ? `UTR${900000 + i}` : '',
+        notes: '',
+        paymentHistory: isPaid ? [{ date: addDaysStr(now, -1), amount: rent + elec, mode: 'UPI', txnId: `UTR${900000 + i}`, note: 'Auto' }] : []
+      });
+    }
+
+    rooms = generated;
+    selectedIds.clear();
+    activePage = 1;
+    closedPage = 1;
+    saveRooms();
+    render();
+    showToast('400 rooms generated & saved to IndexedDB!');
+  }
+
+  function runBulkClose(targetState) {
+    if (!canToggleRoomState() || selectedIds.size === 0) return;
+    const label = targetState === 'Inactive' ? 'Close (Inactive)' : 'Activate';
+    if (!confirm(`${label} ${selectedIds.size} selected room(s)?`)) return;
+    const today = toLocalDateStr(new Date());
+    const visibleSet = new Set(getVisibleRooms().map(r => r.id));
+    let count = 0;
+    rooms.forEach(r => {
+      if (selectedIds.has(r.id) && visibleSet.has(r.id)) {
+        r.roomStatus = targetState;
+        r.closedDate = targetState === 'Inactive' ? today : '';
+        count++;
+      }
+    });
+    selectedIds.clear();
+    saveRooms();
+    render();
+    showToast(`${count} room(s) updated to ${targetState}!`);
+  }
+
+  function runBulkRollover() {
+    if (!isAdmin() || selectedIds.size === 0) return;
+    if (!confirm(`Rollover ${selectedIds.size} selected room(s) to Next Month? Current readings become Previous readings and status resets to Pending.`)) return;
+    let count = 0;
+    rooms.forEach(r => {
+      if (selectedIds.has(r.id)) {
+        const [by, bm] = (r.billingMonth || toMonthStr(new Date())).split('-').map(Number);
+        const nextMonthStr = toMonthStr(new Date(by, bm, 1));
+        const due = parseLocalDate(r.dueDate) || new Date();
+        const nextDueStr = toLocalDateStr(new Date(due.getFullYear(), due.getMonth() + 1, due.getDate()));
+        r.billingMonth = nextMonthStr;
+        r.dueDate = nextDueStr;
+        if (r.elecMode === 'meter') {
+          r.prevReading = r.currReading;
+          r.elecUnits = 0;
+          r.elecAmount = 0;
+        }
+        r.paymentStatus = 'Pending';
+        r.paidAmount = 0;
+        r.paidDate = '';
+        r.lastTransactionId = '';
+        r.paymentHistory = [];
+        count++;
+      }
+    });
+    selectedIds.clear();
+    saveRooms();
+    render();
+    showToast(`Rolled over ${count} room(s) to next month!`);
   }
 
   function exportJSON() {
@@ -3883,7 +5222,12 @@ body {
     });
     document.addEventListener('click', () => dataMenu.classList.add('hidden'));
 
-    document.getElementById('btnExportCsv').addEventListener('click', exportCSV);
+    document.getElementById('btnExportCsv').addEventListener('click', () => exportCSV());
+    document.getElementById('btnDownloadTemplate').addEventListener('click', downloadCsvTemplate);
+    document.getElementById('inputImportCsv').addEventListener('change', e => {
+      importCSV(e.target.files[0]);
+      e.target.value = '';
+    });
     document.getElementById('btnExportJson').addEventListener('click', exportJSON);
     document.getElementById('inputImportJson').addEventListener('change', e => {
       importJSON(e.target.files[0]);
@@ -3892,25 +5236,101 @@ body {
     document.getElementById('btnLoadDemo').addEventListener('click', () => {
       if (confirm('Replace current list with sample demo rooms?')) {
         rooms = createSampleRooms();
+        selectedIds.clear();
+        activePage = 1;
+        closedPage = 1;
         saveRooms();
         render();
         showToast('Sample demo data loaded!');
       }
     });
+    document.getElementById('btnStressTest400').addEventListener('click', generate400StressRooms);
     document.getElementById('btnClearAll').addEventListener('click', () => {
       if (confirm('Are you sure you want to delete ALL rooms?')) {
         rooms = [];
+        selectedIds.clear();
+        activePage = 1;
+        closedPage = 1;
         saveRooms();
         render();
         showToast('All data cleared.');
       }
     });
 
-    // Filters & View Toggle
-    [el.searchInput, el.filterDepartment, el.filterSite, el.filterMonth, el.filterStatus, el.filterVacancy, el.filterRoomState].forEach(ctrl => {
-      ctrl.addEventListener('input', renderRoomsList);
-      ctrl.addEventListener('change', renderRoomsList);
+    // Debounced Search + Instant Filter & Sort
+    el.searchInput.addEventListener('input', () => {
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        activePage = 1;
+        closedPage = 1;
+        renderRoomsList();
+      }, 160);
     });
+
+    [el.filterDepartment, el.filterSite, el.filterMonth, el.filterStatus, el.filterVacancy, el.filterRoomState, el.sortBy].forEach(ctrl => {
+      ctrl.addEventListener('change', () => {
+        activePage = 1;
+        closedPage = 1;
+        renderRoomsList();
+        if (ctrl === el.filterDepartment) renderDeptQuickBar();
+      });
+    });
+
+    // Pagination controls
+    el.pageSizeSelect.addEventListener('change', () => {
+      pageSize = el.pageSizeSelect.value;
+      activePage = 1;
+      renderRoomsList();
+    });
+    el.btnActivePrev.addEventListener('click', () => {
+      if (activePage > 1) { activePage--; renderRoomsList(); }
+    });
+    el.btnActiveNext.addEventListener('click', () => {
+      activePage++; renderRoomsList();
+    });
+    el.btnClosedPrev.addEventListener('click', () => {
+      if (closedPage > 1) { closedPage--; renderRoomsList(); }
+    });
+    el.btnClosedNext.addEventListener('click', () => {
+      closedPage++; renderRoomsList();
+    });
+
+    // Row checkboxes & Bulk actions
+    document.addEventListener('change', e => {
+      if (e.target.classList.contains('row-select-cb')) {
+        const id = e.target.dataset.id;
+        if (e.target.checked) selectedIds.add(id); else selectedIds.delete(id);
+        updateBulkBarUI();
+      }
+    });
+
+    el.selectAllActive.addEventListener('change', () => {
+      el.roomsTableBody.querySelectorAll('.row-select-cb').forEach(cb => {
+        cb.checked = el.selectAllActive.checked;
+        if (cb.checked) selectedIds.add(cb.dataset.id); else selectedIds.delete(cb.dataset.id);
+      });
+      updateBulkBarUI();
+    });
+
+    el.selectAllClosed.addEventListener('change', () => {
+      el.closedRoomsTableBody.querySelectorAll('.row-select-cb').forEach(cb => {
+        cb.checked = el.selectAllClosed.checked;
+        if (cb.checked) selectedIds.add(cb.dataset.id); else selectedIds.delete(cb.dataset.id);
+      });
+      updateBulkBarUI();
+    });
+
+    document.getElementById('btnBulkClear').addEventListener('click', () => {
+      selectedIds.clear();
+      renderRoomsList();
+    });
+    document.getElementById('btnBulkExportCsv').addEventListener('click', () => {
+      const list = getVisibleRooms().filter(r => selectedIds.has(r.id));
+      if (list.length) exportCSV(list);
+    });
+    document.getElementById('btnBulkClose').addEventListener('click', () => runBulkClose('Inactive'));
+    document.getElementById('btnBulkActivate').addEventListener('click', () => runBulkClose('Active'));
+    document.getElementById('btnBulkRollover').addEventListener('click', runBulkRollover);
 
     el.btnViewTable.addEventListener('click', () => {
       viewMode = 'table';
@@ -3935,6 +5355,33 @@ body {
       modal.addEventListener('click', e => {
         if (e.target === modal) closeModal(modal);
       });
+    });
+
+    // Sidebar Navigation & Mobile Drawer
+    document.querySelectorAll('.sidebar-nav .nav-item[data-nav]').forEach(btn => {
+      btn.addEventListener('click', () => switchNavView(btn.dataset.nav));
+    });
+    document.getElementById('btnBackToRoomsFromMatrix').addEventListener('click', () => switchNavView('dashboard'));
+    document.getElementById('navReminders').addEventListener('click', () => {
+      el.appSidebar.classList.remove('open');
+      el.sidebarOverlay.classList.remove('open');
+      openRemindersModal();
+    });
+    document.getElementById('navManageUsers').addEventListener('click', () => {
+      el.appSidebar.classList.remove('open');
+      el.sidebarOverlay.classList.remove('open');
+      openUsersModal();
+    });
+    document.getElementById('navExportCsv').addEventListener('click', () => exportCSV());
+    document.getElementById('navCsvTemplate').addEventListener('click', downloadCsvTemplate);
+    document.getElementById('navLogout').addEventListener('click', handleLogout);
+    document.getElementById('btnMobileMenu').addEventListener('click', () => {
+      el.appSidebar.classList.toggle('open');
+      el.sidebarOverlay.classList.toggle('open');
+    });
+    el.sidebarOverlay.addEventListener('click', () => {
+      el.appSidebar.classList.remove('open');
+      el.sidebarOverlay.classList.remove('open');
     });
 
     // Auth & Users Management
@@ -4011,6 +5458,7 @@ body {
   restoreSession();
   bindEvents();
   render();
+  hydrateFromIndexedDB();
 
   // Auto-notify once on load if logged in and already granted
   if (currentUser && 'Notification' in window && Notification.permission === 'granted') {
