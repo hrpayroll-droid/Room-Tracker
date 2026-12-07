@@ -1700,6 +1700,272 @@ body {
   color: #334155;
 }
 
+/* ---- Analytics Visual Charts ---- */
+.analytics-charts-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.chart-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.chart-card-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chart-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  margin-right: 4px;
+}
+
+.rings-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.ring-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.ring-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ---- Audit Log List ---- */
+.audit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 430px;
+  overflow-y: auto;
+}
+
+.audit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 12.5px;
+}
+
+.audit-row-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* ---- Executive Dark Theme ---- */
+body.dark-theme {
+  --bg: #0b1220;
+  --surface: #111b2e;
+  --surface-2: #172338;
+  --border: #25344f;
+  --border-strong: #334766;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --primary-light: rgba(20, 184, 166, 0.16);
+  --danger-light: rgba(239, 68, 68, 0.16);
+  --warning-light: rgba(245, 158, 11, 0.16);
+  --success-light: rgba(34, 197, 94, 0.16);
+  --sky-light: rgba(56, 189, 248, 0.16);
+}
+
+body.dark-theme .app-header,
+body.dark-theme .kpi-card,
+body.dark-theme .toolbar,
+body.dark-theme .table-wrapper,
+body.dark-theme .analytics-panel,
+body.dark-theme .room-card,
+body.dark-theme .modal,
+body.dark-theme .dropdown-menu,
+body.dark-theme .pagination-bar,
+body.dark-theme .empty-state {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+body.dark-theme .chart-card,
+body.dark-theme .ring-box,
+body.dark-theme .detail-box,
+body.dark-theme .audit-row,
+body.dark-theme .tenant-row {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+
+body.dark-theme .data-table thead th {
+  background: #0f172a;
+  color: #cbd5e1;
+  border-bottom-color: var(--border);
+}
+
+body.dark-theme .data-table td {
+  border-bottom-color: var(--border);
+}
+
+body.dark-theme .data-table tbody tr:hover {
+  background: rgba(56, 189, 248, 0.06);
+}
+
+body.dark-theme .search-box input,
+body.dark-theme .filters-group select,
+body.dark-theme .form-group input,
+body.dark-theme .form-group select,
+body.dark-theme .page-size-select,
+body.dark-theme .btn-outline,
+body.dark-theme .dept-pill-btn {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-color: var(--border-strong);
+}
+
+body.dark-theme .btn-outline:hover,
+body.dark-theme .dept-pill-btn:hover {
+  background: #1e293b;
+}
+
+body.dark-theme .dept-pill-btn.active {
+  background: #0f766e;
+  border-color: #14b8a6;
+  color: #ffffff;
+}
+
+body.dark-theme .readonly-input {
+  background: #09101d;
+  color: #94a3b8;
+}
+
+body.dark-theme .closed-rooms-section {
+  background: rgba(127, 29, 29, 0.14);
+  border-color: rgba(248, 113, 113, 0.3);
+}
+
+body.dark-theme .elec-box {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: var(--border-strong);
+}
+
+body.dark-theme .check-label {
+  color: #cbd5e1;
+}
+
+body.dark-theme .modal-header,
+body.dark-theme .modal-footer {
+  border-color: var(--border);
+}
+
+@media (max-width: 960px) {
+  .analytics-charts-grid { grid-template-columns: 1fr; }
+}
+
+.storage-pill {
+  width: 100%;
+  cursor: pointer;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  font-family: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.storage-pill:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(45, 212, 191, 0.55);
+}
+
+.storage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.storage-stat-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.storage-stat-card .s-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.storage-stat-card .s-val {
+  font-size: 16px;
+  font-weight: 800;
+  margin-top: 3px;
+}
+
+.storage-stat-card .s-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.gas-guide-box {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  font-size: 12px;
+}
+
+.gas-guide-box summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+@media (max-width: 720px) {
+  .storage-grid { grid-template-columns: 1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -1802,6 +2068,14 @@ body {
         <button type="button" id="navManageUsers" class="nav-item admin-only">
           <span class="nav-item-left">👥 <span>Manage User IDs</span></span>
         </button>
+        <button type="button" id="navAuditLog" class="nav-item">
+          <span class="nav-item-left">📜 <span>Activity Audit Log</span></span>
+          <span id="navAuditBadge" class="nav-badge">0</span>
+        </button>
+        <button type="button" id="navStorage" class="nav-item">
+          <span class="nav-item-left">🗄️ <span>Data Storage &amp; Sync</span></span>
+          <span id="navSyncBadge" class="nav-badge">Local</span>
+        </button>
         <button type="button" id="navExportCsv" class="nav-item">
           <span class="nav-item-left">📥 <span>Export Excel (CSV)</span></span>
         </button>
@@ -1811,10 +2085,10 @@ body {
       </nav>
 
       <div class="sidebar-footer">
-        <div class="storage-pill">
+        <button type="button" id="btnSidebarStorage" class="storage-pill" title="Check Where Data Is Stored &amp; Configure Cloud/Folder Sync">
           <span class="storage-dot"></span>
           <span id="storageHealthText">IndexedDB • 0 Records</span>
-        </div>
+        </button>
         <button type="button" id="navLogout" class="btn btn-sm btn-outline-light" style="width:100%;">Sign Out</button>
       </div>
     </aside>
@@ -1851,6 +2125,11 @@ body {
           <span>Manage IDs</span>
         </button>
 
+        <button id="btnThemeToggle" class="btn btn-outline btn-icon-text" title="Switch Dark / Light Theme">
+          <span id="themeToggleIcon">🌙</span>
+          <span id="themeToggleLabel">Dark</span>
+        </button>
+
         <button id="btnReminders" class="btn btn-outline btn-icon-text" title="View Payment Reminders">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
@@ -1878,6 +2157,8 @@ body {
             <span>Backup</span>
           </button>
           <div id="dataMenu" class="dropdown-menu hidden">
+            <button id="btnOpenStorageModal" class="dropdown-item">🗄️ Storage Location &amp; Cloud Sync</button>
+            <hr class="dropdown-divider" />
             <button id="btnExportCsv" class="dropdown-item">Export Excel (CSV)</button>
             <label class="dropdown-item file-label manage-room-only">
               Import Excel (CSV Bulk)
@@ -2003,6 +2284,22 @@ body {
         </div>
         <button type="button" id="btnBackToRoomsFromMatrix" class="btn btn-sm btn-outline">Back to Room Register</button>
       </div>
+      <div class="analytics-charts-grid">
+        <div class="chart-card">
+          <div class="chart-card-title">
+            <span>Department Billing vs Pending Dues</span>
+            <span class="chart-legend">
+              <span><i class="legend-dot" style="background:#0f766e;"></i>Total Bill</span>
+              <span><i class="legend-dot" style="background:#dc2626;"></i>Pending</span>
+            </span>
+          </div>
+          <div id="deptBarChart"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-title"><span>Collection &amp; Occupancy Health</span></div>
+          <div id="collectionDonutSvg"></div>
+        </div>
+      </div>
       <div class="table-wrapper" style="max-height:none;">
         <table class="data-table" style="min-width:860px;">
           <thead>
@@ -2033,7 +2330,7 @@ body {
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input type="text" id="searchInput" placeholder="Search room, department, site, location, owner, tenant, phone..." />
+        <input type="text" id="searchInput" placeholder="Search room, dept, site, owner, tenant... (Ctrl+K)" />
       </div>
 
       <div class="filters-group">
@@ -2082,6 +2379,8 @@ body {
           <option value="billDesc">Sort: Total Bill (High-Low)</option>
           <option value="vacantDesc">Sort: Most Vacant Seats</option>
         </select>
+
+        <button type="button" id="btnResetFilters" class="btn btn-sm btn-outline" title="Clear Search &amp; Filters">↺ Reset</button>
 
         <div class="view-toggle" role="group" aria-label="View Mode">
           <button id="btnViewTable" class="view-btn active" title="Table View">Table</button>
@@ -2491,6 +2790,7 @@ body {
       </div>
       <div id="remindersModalBody" class="modal-body"></div>
       <div class="modal-footer">
+        <button type="button" id="btnCopyAllReminders" class="btn btn-outline">Copy All Pending Summary</button>
         <button type="button" id="btnTestNotification" class="btn btn-outline">Send Browser Alert Now</button>
         <button type="button" class="btn btn-primary" data-close="remindersModal">Done</button>
       </div>
@@ -2563,6 +2863,126 @@ body {
     </div>
   </div>
 
+  <!-- Activity Audit Log Modal -->
+  <div id="auditModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="auditModalTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2 id="auditModalTitle">Activity Audit Log</h2>
+        <button class="modal-close" data-close="auditModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 12px;font-size:12px;color:var(--text-muted);">
+          Tracks room additions, updates, payments (with Transaction IDs), room closures/activations, rollovers &amp; bulk imports.
+        </p>
+        <div id="auditModalBody" class="audit-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btnClearAudit" class="btn btn-danger-ghost admin-only">Clear Audit Log</button>
+        <button type="button" class="btn btn-primary" data-close="auditModal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Storage, Folder Auto-Save & Cloud Sync Modal -->
+  <div id="storageModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="storageModalTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2 id="storageModalTitle">🗄️ Data Storage Location &amp; Cloud Sync Center</h2>
+        <button class="modal-close" data-close="storageModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="storage-grid">
+          <div class="storage-stat-card">
+            <div class="s-label">Active Storage Engine</div>
+            <div class="s-val" id="stEngineVal">IndexedDB + Cache</div>
+            <div class="s-sub" id="stLocationSub">RoomTrackProDB (Offline-First)</div>
+          </div>
+          <div class="storage-stat-card">
+            <div class="s-label">Saved Records Size</div>
+            <div class="s-val" id="stRecordsVal">0 Rooms</div>
+            <div class="s-sub" id="stSizeSub">0 KB used • 0 Users • 0 Logs</div>
+          </div>
+          <div class="storage-stat-card">
+            <div class="s-label">Multi-Device Sync Status</div>
+            <div class="s-val" id="stSyncVal">Local Browser Only</div>
+            <div class="s-sub" id="stLastSyncSub">Not synced to cloud yet</div>
+          </div>
+        </div>
+
+        <div class="detail-box" style="margin-bottom:14px;">
+          <h4>1. Abhi Data Kaha Store Ho Raha Hai?</h4>
+          <p style="margin:6px 0;font-size:12.5px;line-height:1.5;color:var(--text-muted);">
+            Abhi aapka saara data isi computer/mobile ke <strong>Browser IndexedDB (<code>RoomTrackProDB</code>)</strong> me safe store hota hai (500 MB+ capacity, 400–5,000+ rooms asaani se handle karta hai).
+            Lekin <strong>alag-alag laptop/mobile</strong> (jaise Tower Crane, Hoist, RSP, DG Genset aur Admin) par <strong>ek hi shared live data</strong> chalane ke liye neeche <strong>PC/Drive Folder Link</strong> ya <strong>Google Sheet Cloud Sync</strong> connect karein.
+          </p>
+        </div>
+
+        <div class="detail-box" style="margin-bottom:14px;">
+          <h4>2. PC / Google Drive / OneDrive Folder Auto-Save</h4>
+          <p style="margin:4px 0 10px;font-size:12px;color:var(--text-muted);">
+            Apne computer par kisi folder (ya OneDrive/Google Drive Desktop synced folder) me ek <code>.json</code> file link karein — har change par data wahan bhi auto-save hoga.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="button" id="btnLinkLocalFile" class="btn btn-sm btn-outline">📁 Link Save File on PC / Drive</button>
+            <button type="button" id="btnSaveLinkedFile" class="btn btn-sm btn-primary hidden">💾 Save to Linked File Now</button>
+            <button type="button" id="btnStorageExportJson" class="btn btn-sm btn-outline admin-only">⬇️ Download Backup JSON</button>
+            <span id="localFileStatus" style="font-size:12px;color:var(--text-muted);font-weight:600;">No PC file linked in this session</span>
+          </div>
+        </div>
+
+        <div class="elec-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong style="font-size:13px;">3. Free Cloud Database Sync (All 4 Departments + Admin Same Data on Vercel)</strong>
+            <span id="cloudStatusBadge" class="badge-pill badge-neutral">Off (Local Only)</span>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="cloudModeSelect">Cloud Sync Mode</label>
+              <select id="cloudModeSelect">
+                <option value="local">Off — Local Browser Only</option>
+                <option value="gas">Google Sheets Web App (Free Cloud)</option>
+                <option value="json">Custom JSON REST Endpoint</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cloudSecretInput">Sync Passkey / Secret (Optional)</label>
+              <input type="text" id="cloudSecretInput" placeholder="e.g. mycompany2026" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cloudUrlInput">Google Apps Script Web App URL / Cloud Endpoint</label>
+            <input type="url" id="cloudUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px;">
+            <label class="check-label">
+              <input type="checkbox" id="cloudAutoSyncCheck" checked />
+              <span>Auto-Push on every change &amp; Auto-Pull on Login</span>
+            </label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="btnSaveCloudConfig" class="btn btn-sm btn-primary">Save Settings</button>
+              <button type="button" id="btnCloudPush" class="btn btn-sm btn-success">☁️ Push Local &rarr; Cloud</button>
+              <button type="button" id="btnCloudPull" class="btn btn-sm btn-outline">⬇️ Pull Cloud &rarr; Device</button>
+            </div>
+          </div>
+          <div id="cloudSyncStatusText" style="margin-top:8px;font-size:12px;color:var(--text-muted);"></div>
+
+          <details class="gas-guide-box">
+            <summary>📋 Free Google Sheet ko Cloud Database kaise banayein? (3 Easy Steps)</summary>
+            <ol style="margin:8px 0 10px 18px;padding:0;line-height:1.55;">
+              <li>Google Drive me ek naya <strong>Google Sheet</strong> banayein (naam: <code>RoomTrack Database</code>).</li>
+              <li>Menu me <strong>Extensions &rarr; Apps Script</strong> kholein, neeche button se code copy karke paste karein aur Save karein.</li>
+              <li><strong>Deploy &rarr; New deployment &rarr; Web app</strong> chunein (Execute as: <em>Me</em>, Who has access: <em>Anyone</em>) &rarr; URL copy karke upar box me paste karein aur <strong>Save Settings</strong> dabayein.</li>
+            </ol>
+            <button type="button" id="btnCopyGasCode" class="btn btn-sm btn-outline">📋 Copy Google Apps Script Code</button>
+          </details>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close="storageModal">Done</button>
+      </div>
+    </div>
+  </div>
+
   </div><!-- /.app-main-col -->
   </div><!-- /.app-layout -->
   </div><!-- /#appShell -->
@@ -2578,6 +2998,9 @@ body {
   const VIEW_KEY = 'roomtrack_pro_view_v1';
   const USERS_KEY = 'roomtrack_users_v1';
   const SESSION_KEY = 'roomtrack_session_v1';
+  const THEME_KEY = 'roomtrack_theme_v1';
+  const AUDIT_KEY = 'roomtrack_audit_v1';
+  const CLOUD_KEY = 'roomtrack_cloud_v1';
 
   // ---- Date Helpers (Local Timezone Safe) ----
   function toLocalDateStr(date) {
@@ -2829,7 +3252,13 @@ body {
   // ---- State ----
   let rooms = [];
   let users = [];
+  let auditLogs = [];
   let currentUser = null;
+  let linkedFileHandle = null;
+  let lastSavedAt = '';
+  let cloudConfig = { mode: 'local', url: '', secret: '', autoSync: true, lastSyncAt: '', lastSyncStatus: '' };
+  let autoCloudTimer = null;
+  let localFileTimer = null;
   let viewMode = localStorage.getItem(VIEW_KEY) || 'table';
   let activeDetailRoomId = null;
   let activePage = 1;
@@ -2996,6 +3425,9 @@ body {
   function saveUsers() {
     try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch {}
     idbSet(USERS_KEY, users);
+    lastSavedAt = new Date().toLocaleTimeString('en-IN');
+    scheduleLocalFileSave();
+    scheduleAutoCloudPush();
   }
 
   function restoreSession() {
@@ -3088,6 +3520,9 @@ body {
     } catch {
       // localStorage 5MB quota exceeded; IndexedDB remains authoritative for large datasets
     }
+    lastSavedAt = new Date().toLocaleTimeString('en-IN');
+    scheduleLocalFileSave();
+    scheduleAutoCloudPush();
   }
 
   async function hydrateFromIndexedDB() {
@@ -3104,6 +3539,14 @@ body {
       }
     } else if (rooms.length > 0) {
       idbSet(STORAGE_KEY, rooms);
+    }
+    const idbAudit = await idbGet(AUDIT_KEY);
+    if (Array.isArray(idbAudit) && idbAudit.length > auditLogs.length) {
+      auditLogs = idbAudit;
+      updateAuditBadge();
+    }
+    if (cloudConfig.mode !== 'local' && cloudConfig.url && cloudConfig.autoSync) {
+      syncFromCloud(true);
     }
   }
 
@@ -3243,9 +3686,38 @@ body {
     kpiPaidBar: document.getElementById('kpiPaidBar'),
     deptAnalyticsSection: document.getElementById('deptAnalyticsSection'),
     deptMatrixBody: document.getElementById('deptMatrixBody'),
+    deptBarChart: document.getElementById('deptBarChart'),
+    collectionDonutSvg: document.getElementById('collectionDonutSvg'),
     storageHealthText: document.getElementById('storageHealthText'),
     navClosedBadge: document.getElementById('navClosedBadge'),
     navReminderBadge: document.getElementById('navReminderBadge'),
+    navAuditBadge: document.getElementById('navAuditBadge'),
+    navSyncBadge: document.getElementById('navSyncBadge'),
+    btnSidebarStorage: document.getElementById('btnSidebarStorage'),
+    storageModal: document.getElementById('storageModal'),
+    stEngineVal: document.getElementById('stEngineVal'),
+    stLocationSub: document.getElementById('stLocationSub'),
+    stRecordsVal: document.getElementById('stRecordsVal'),
+    stSizeSub: document.getElementById('stSizeSub'),
+    stSyncVal: document.getElementById('stSyncVal'),
+    stLastSyncSub: document.getElementById('stLastSyncSub'),
+    btnLinkLocalFile: document.getElementById('btnLinkLocalFile'),
+    btnSaveLinkedFile: document.getElementById('btnSaveLinkedFile'),
+    btnStorageExportJson: document.getElementById('btnStorageExportJson'),
+    localFileStatus: document.getElementById('localFileStatus'),
+    cloudStatusBadge: document.getElementById('cloudStatusBadge'),
+    cloudModeSelect: document.getElementById('cloudModeSelect'),
+    cloudSecretInput: document.getElementById('cloudSecretInput'),
+    cloudUrlInput: document.getElementById('cloudUrlInput'),
+    cloudAutoSyncCheck: document.getElementById('cloudAutoSyncCheck'),
+    cloudSyncStatusText: document.getElementById('cloudSyncStatusText'),
+    btnCopyGasCode: document.getElementById('btnCopyGasCode'),
+    auditModal: document.getElementById('auditModal'),
+    auditModalBody: document.getElementById('auditModalBody'),
+    btnThemeToggle: document.getElementById('btnThemeToggle'),
+    themeToggleIcon: document.getElementById('themeToggleIcon'),
+    themeToggleLabel: document.getElementById('themeToggleLabel'),
+    btnResetFilters: document.getElementById('btnResetFilters'),
     topbarTitle: document.getElementById('topbarTitle'),
     topbarSub: document.getElementById('topbarSub'),
     appSidebar: document.getElementById('appSidebar'),
@@ -3379,6 +3851,368 @@ body {
     notifyBtnText: document.getElementById('notifyBtnText'),
     toast: document.getElementById('toast')
   };
+
+  // ---- Theme & Audit Log Helpers ----
+  function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    document.body.classList.toggle('dark-theme', isDark);
+    if (el.themeToggleIcon) el.themeToggleIcon.textContent = isDark ? '☀️' : '🌙';
+    if (el.themeToggleLabel) el.themeToggleLabel.textContent = isDark ? 'Light' : 'Dark';
+    try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch {}
+  }
+
+  function loadAuditLogs() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(AUDIT_KEY) || '[]');
+      auditLogs = Array.isArray(parsed) ? parsed : [];
+    } catch {
+      auditLogs = [];
+    }
+    updateAuditBadge();
+  }
+
+  function saveAuditLogs() {
+    idbSet(AUDIT_KEY, auditLogs);
+    try { localStorage.setItem(AUDIT_KEY, JSON.stringify(auditLogs)); } catch {}
+    scheduleAutoCloudPush();
+  }
+
+  // ---- Data Storage Diagnostics, Linked Folder File & Cloud Sync ----
+  const GAS_SCRIPT_SNIPPET = `function doGet(e) {
+  var sheet = getDbSheet_();
+  var secret = sheet.getRange('B1').getValue();
+  if (secret && (!e || !e.parameter || e.parameter.secret !== String(secret))) {
+    return jsonOut_({ ok: false, error: 'Invalid sync passkey' });
+  }
+  var lastRow = sheet.getLastRow();
+  if (lastRow < 3) return jsonOut_({ ok: true, empty: true });
+  var chunks = sheet.getRange(3, 1, lastRow - 2, 1).getValues().map(function(r){ return r[0]; }).join('');
+  if (!chunks) return jsonOut_({ ok: true, empty: true });
+  return jsonOut_({ ok: true, data: JSON.parse(chunks) });
+}
+
+function doPost(e) {
+  var body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+  var sheet = getDbSheet_();
+  var existingSecret = sheet.getRange('B1').getValue();
+  if (existingSecret && body.secret !== String(existingSecret)) {
+    return jsonOut_({ ok: false, error: 'Invalid sync passkey' });
+  }
+  if (body.secret && !existingSecret) sheet.getRange('B1').setValue(String(body.secret));
+  var payloadStr = JSON.stringify(body.data || {});
+  var chunkSize = 40000;
+  var rows = [];
+  for (var i = 0; i < payloadStr.length; i += chunkSize) {
+    rows.push([payloadStr.slice(i, i + chunkSize)]);
+  }
+  if (sheet.getLastRow() >= 3) sheet.getRange(3, 1, sheet.getLastRow() - 2, 1).clearContent();
+  if (rows.length) sheet.getRange(3, 1, rows.length, 1).setValues(rows);
+  sheet.getRange('A2').setValue('Updated: ' + new Date().toISOString());
+  return jsonOut_({ ok: true, chunks: rows.length });
+}
+
+function getDbSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName('RoomTrackDB') || ss.insertSheet('RoomTrackDB');
+  sh.getRange('A1').setValue('SECRET_KEY');
+  return sh;
+}
+
+function jsonOut_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}`;
+
+  function loadCloudConfig() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(CLOUD_KEY) || '{}');
+      if (parsed && typeof parsed === 'object') {
+        cloudConfig = {
+          mode: parsed.mode || 'local',
+          url: parsed.url || '',
+          secret: parsed.secret || '',
+          autoSync: parsed.autoSync !== false,
+          lastSyncAt: parsed.lastSyncAt || '',
+          lastSyncStatus: parsed.lastSyncStatus || ''
+        };
+      }
+    } catch {}
+    updateStorageIndicators();
+  }
+
+  function saveCloudConfig() {
+    try { localStorage.setItem(CLOUD_KEY, JSON.stringify(cloudConfig)); } catch {}
+    updateStorageIndicators();
+  }
+
+  function updateStorageIndicators() {
+    const cloudOn = cloudConfig.mode !== 'local' && !!cloudConfig.url;
+    if (el.navSyncBadge) {
+      el.navSyncBadge.textContent = cloudOn ? 'Cloud' : linkedFileHandle ? 'File' : 'Local';
+    }
+    if (el.storageHealthText) {
+      const modeLabel = cloudOn ? 'Cloud + IDB' : linkedFileHandle ? 'PC File + IDB' : 'IndexedDB Safe';
+      el.storageHealthText.textContent = `${modeLabel} • ${rooms.length} Total`;
+    }
+  }
+
+  function refreshStorageModalUI() {
+    const payloadStr = JSON.stringify({ rooms, users, auditLogs });
+    const kb = Math.max(1, Math.round(payloadStr.length / 1024));
+    const sizeText = kb >= 1024 ? `${(kb / 1024).toFixed(2)} MB` : `${kb} KB`;
+    const cloudOn = cloudConfig.mode !== 'local' && !!cloudConfig.url;
+
+    if (el.stEngineVal) {
+      el.stEngineVal.textContent = cloudOn ? 'IndexedDB + Cloud Sync' : 'IndexedDB + Cache';
+    }
+    if (el.stLocationSub) {
+      el.stLocationSub.textContent = `RoomTrackProDB${lastSavedAt ? ' • Saved ' + lastSavedAt : ''}`;
+    }
+    if (el.stRecordsVal) {
+      el.stRecordsVal.textContent = `${rooms.length} Rooms`;
+    }
+    if (el.stSizeSub) {
+      el.stSizeSub.textContent = `${sizeText} used • ${users.length} IDs • ${auditLogs.length} Logs`;
+    }
+    if (el.stSyncVal) {
+      el.stSyncVal.textContent = cloudOn
+        ? (cloudConfig.mode === 'gas' ? 'Google Sheet Cloud' : 'Custom Cloud Endpoint')
+        : (linkedFileHandle ? 'PC File Auto-Save' : 'Local Browser Only');
+    }
+    if (el.stLastSyncSub) {
+      el.stLastSyncSub.textContent = cloudConfig.lastSyncAt
+        ? `Last sync: ${cloudConfig.lastSyncAt}`
+        : 'Data stays on this device until synced';
+    }
+    if (el.localFileStatus) {
+      el.localFileStatus.textContent = linkedFileHandle
+        ? `Auto-saving to: ${linkedFileHandle.name}`
+        : 'No PC file linked in this session';
+    }
+    if (el.btnSaveLinkedFile) {
+      el.btnSaveLinkedFile.classList.toggle('hidden', !linkedFileHandle);
+    }
+    if (el.cloudModeSelect) el.cloudModeSelect.value = cloudConfig.mode;
+    if (el.cloudUrlInput) el.cloudUrlInput.value = cloudConfig.url;
+    if (el.cloudSecretInput) el.cloudSecretInput.value = cloudConfig.secret;
+    if (el.cloudAutoSyncCheck) el.cloudAutoSyncCheck.checked = cloudConfig.autoSync !== false;
+    if (el.cloudStatusBadge) {
+      el.cloudStatusBadge.textContent = cloudOn ? 'Connected' : 'Off (Local Only)';
+      el.cloudStatusBadge.className = `badge-pill ${cloudOn ? 'badge-success' : 'badge-neutral'}`;
+    }
+    if (el.cloudSyncStatusText) {
+      el.cloudSyncStatusText.textContent = cloudConfig.lastSyncStatus || '';
+    }
+  }
+
+  function openStorageModal() {
+    refreshStorageModalUI();
+    openModal(el.storageModal);
+  }
+
+  async function writeLinkedFileNow(silent = false) {
+    if (!linkedFileHandle) return false;
+    try {
+      const writable = await linkedFileHandle.createWritable();
+      const payload = { version: 2, exportedAt: new Date().toISOString(), rooms, users, auditLogs };
+      await writable.write(JSON.stringify(payload, null, 2));
+      await writable.close();
+      if (!silent) showToast(`Saved snapshot to ${linkedFileHandle.name}!`);
+      return true;
+    } catch {
+      if (!silent) showToast('Could not write to linked file. Re-link file or download JSON.');
+      return false;
+    }
+  }
+
+  function scheduleLocalFileSave() {
+    if (!linkedFileHandle) return;
+    clearTimeout(localFileTimer);
+    localFileTimer = setTimeout(() => writeLinkedFileNow(true), 500);
+  }
+
+  async function linkLocalBackupFile() {
+    if (!window.showSaveFilePicker) {
+      showToast('Use Chrome or Edge on desktop for PC folder auto-save, or use Download Backup JSON.');
+      return;
+    }
+    try {
+      linkedFileHandle = await window.showSaveFilePicker({
+        suggestedName: 'RoomTrack-Database.json',
+        types: [{ description: 'RoomTrack JSON Database', accept: { 'application/json': ['.json'] } }]
+      });
+      await writeLinkedFileNow(false);
+      updateStorageIndicators();
+      refreshStorageModalUI();
+    } catch (err) {
+      if (err && err.name !== 'AbortError') {
+        showToast('File linking cancelled or blocked by browser.');
+      }
+    }
+  }
+
+  function scheduleAutoCloudPush() {
+    if (cloudConfig.mode === 'local' || !cloudConfig.url || !cloudConfig.autoSync) return;
+    clearTimeout(autoCloudTimer);
+    autoCloudTimer = setTimeout(() => syncToCloud(true), 1200);
+  }
+
+  async function syncToCloud(silent = false) {
+    if (cloudConfig.mode === 'local' || !cloudConfig.url) {
+      if (!silent) showToast('Enter Cloud Sync URL first and choose a Cloud Mode.');
+      return false;
+    }
+    try {
+      if (!silent) showToast('Syncing data to Cloud...');
+      const body = JSON.stringify({
+        secret: cloudConfig.secret || '',
+        data: { version: 2, updatedAt: new Date().toISOString(), rooms, users, auditLogs }
+      });
+      const res = await fetch(cloudConfig.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body
+      });
+      const json = await res.json();
+      if (!json || json.ok === false) throw new Error((json && json.error) || 'Cloud rejected upload');
+      cloudConfig.lastSyncAt = new Date().toLocaleTimeString('en-IN');
+      cloudConfig.lastSyncStatus = `Push successful at ${cloudConfig.lastSyncAt} (${rooms.length} rooms)`;
+      saveCloudConfig();
+      refreshStorageModalUI();
+      if (!silent) showToast(`Cloud synced (${rooms.length} rooms)!`);
+      return true;
+    } catch (err) {
+      cloudConfig.lastSyncStatus = `Push failed: ${err.message || 'Network/CORS error'}`;
+      saveCloudConfig();
+      refreshStorageModalUI();
+      if (!silent) showToast(cloudConfig.lastSyncStatus);
+      return false;
+    }
+  }
+
+  async function syncFromCloud(silent = false) {
+    if (cloudConfig.mode === 'local' || !cloudConfig.url) {
+      if (!silent) showToast('Enter Cloud Sync URL first.');
+      return false;
+    }
+    try {
+      if (!silent) showToast('Pulling latest data from Cloud...');
+      const sep = cloudConfig.url.includes('?') ? '&' : '?';
+      const pullUrl = cloudConfig.secret
+        ? `${cloudConfig.url}${sep}secret=${encodeURIComponent(cloudConfig.secret)}&_t=${Date.now()}`
+        : `${cloudConfig.url}${sep}_t=${Date.now()}`;
+      const res = await fetch(pullUrl);
+      const json = await res.json();
+      if (!json || json.ok === false) throw new Error((json && json.error) || 'Cloud pull failed');
+      const payload = json.data || json;
+      if (json.empty) {
+        cloudConfig.lastSyncStatus = 'Cloud sheet is empty right now. Use "Push Local -> Cloud" first.';
+        saveCloudConfig();
+        refreshStorageModalUI();
+        if (!silent) showToast(cloudConfig.lastSyncStatus);
+        return false;
+      }
+      if (!Array.isArray(payload.rooms)) throw new Error('Invalid cloud payload format');
+
+      rooms = payload.rooms;
+      if (Array.isArray(payload.users) && payload.users.length) {
+        users = payload.users;
+        idbSet(USERS_KEY, users);
+        try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch {}
+        restoreSession();
+      }
+      if (Array.isArray(payload.auditLogs)) {
+        auditLogs = payload.auditLogs;
+        idbSet(AUDIT_KEY, auditLogs);
+        try { localStorage.setItem(AUDIT_KEY, JSON.stringify(auditLogs)); } catch {}
+        updateAuditBadge();
+      }
+      idbSet(STORAGE_KEY, rooms);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(rooms)); } catch {}
+
+      cloudConfig.lastSyncAt = new Date().toLocaleTimeString('en-IN');
+      cloudConfig.lastSyncStatus = `Pulled ${rooms.length} rooms from Cloud at ${cloudConfig.lastSyncAt}`;
+      saveCloudConfig();
+      render();
+      refreshStorageModalUI();
+      if (!silent) showToast(`Synced ${rooms.length} rooms from Cloud!`);
+      return true;
+    } catch (err) {
+      cloudConfig.lastSyncStatus = `Pull failed: ${err.message || 'Network/URL error'}`;
+      saveCloudConfig();
+      refreshStorageModalUI();
+      if (!silent) showToast(cloudConfig.lastSyncStatus);
+      return false;
+    }
+  }
+
+  function updateAuditBadge() {
+    if (!el.navAuditBadge) return;
+    const count = getVisibleAuditLogs().length;
+    el.navAuditBadge.textContent = count > 99 ? '99+' : count;
+  }
+
+  function getVisibleAuditLogs() {
+    if (!currentUser) return [];
+    if (isAdmin()) return auditLogs;
+    return auditLogs.filter(a => a.dept === currentUser.department);
+  }
+
+  function logAudit(action, target, details = '', deptOverride = '') {
+    const entry = {
+      id: 'aud_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+      ts: new Date().toISOString(),
+      user: currentUser ? currentUser.username : 'system',
+      dept: deptOverride || (currentUser ? currentUser.department : 'ALL'),
+      action,
+      target,
+      details
+    };
+    auditLogs.unshift(entry);
+    if (auditLogs.length > 500) auditLogs = auditLogs.slice(0, 500);
+    saveAuditLogs();
+    updateAuditBadge();
+  }
+
+  function openAuditModal() {
+    const list = getVisibleAuditLogs();
+    if (!list.length) {
+      el.auditModalBody.innerHTML = '<p style="text-align:center;padding:24px;color:var(--text-muted)">No activity recorded yet. Actions like adding rooms, marking payments, closing rooms, or importing CSV appear here.</p>';
+    } else {
+      el.auditModalBody.innerHTML = list.slice(0, 150).map(item => {
+        const dt = new Date(item.ts);
+        const dtStr = Number.isNaN(dt.getTime()) ? item.ts : dt.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+        return `
+          <div class="audit-row">
+            <div>
+              <div><strong>${escapeHtml(item.action)}</strong> — ${escapeHtml(item.target)}</div>
+              ${item.details ? `<div class="cell-sub" style="margin-top:2px;">${escapeHtml(item.details)}</div>` : ''}
+            </div>
+            <div class="audit-row-meta">
+              <div><span class="badge-pill badge-dept">${escapeHtml(item.dept)}</span></div>
+              <div style="margin-top:3px;">by <strong>${escapeHtml(item.user)}</strong> • ${escapeHtml(dtStr)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    openModal(el.auditModal);
+  }
+
+  function resetAllFilters() {
+    el.searchInput.value = '';
+    if (isAdmin()) el.filterDepartment.value = 'all';
+    el.filterSite.value = 'all';
+    el.filterMonth.value = 'all';
+    el.filterStatus.value = 'all';
+    el.filterVacancy.value = 'all';
+    el.filterRoomState.value = 'all';
+    el.sortBy.value = 'newest';
+    activePage = 1;
+    closedPage = 1;
+    renderRoomsList();
+    renderDeptQuickBar();
+    showToast('Search & filters reset.');
+  }
 
   let toastTimer = null;
   function showToast(msg) {
@@ -3563,10 +4397,13 @@ body {
       ? ['Tower Crane', 'Passenger Hoist', 'RSP', 'DG Genset', 'Other']
       : [currentUser.department];
 
+    const chartSeries = [];
+    let grandBill = 0, grandPaid = 0, grandOcc = 0, grandCap = 0;
+
     const rowsHtml = deptNames.map(dName => {
       const subset = visible.filter(r => (r.department || 'Other') === dName);
       if (dName === 'Other' && subset.length === 0) return '';
-      let act = 0, cls = 0, occ = 0, cap = 0, vac = 0, rent = 0, elec = 0, tot = 0, pend = 0, sec = 0, adv = 0;
+      let act = 0, cls = 0, occ = 0, cap = 0, vac = 0, rent = 0, elec = 0, tot = 0, pend = 0, sec = 0, adv = 0, paidSum = 0;
       subset.forEach(r => {
         const m = computeRoomMetrics(r);
         const isAct = (r.roomStatus || 'Active') === 'Active';
@@ -3577,9 +4414,15 @@ body {
         elec += m.elecAmount;
         tot += m.totalBill;
         pend += m.balanceDue;
+        paidSum += Math.min(m.totalBill, m.paidAmount);
         if (m.securityStatus !== 'Refunded') sec += m.securityAmount;
         adv += m.advanceAmount;
       });
+      grandBill += tot;
+      grandPaid += paidSum;
+      grandOcc += occ;
+      grandCap += cap;
+      chartSeries.push({ name: dName, tot, pend, act, cls });
       const occPct = cap > 0 ? Math.min(100, Math.round((occ / cap) * 100)) : 0;
       return `
         <tr>
@@ -3599,6 +4442,72 @@ body {
       `;
     }).join('');
     el.deptMatrixBody.innerHTML = rowsHtml;
+
+    // Render Pure SVG Department Bar Chart
+    if (el.deptBarChart) {
+      if (!showBill) {
+        const maxRooms = Math.max(1, ...chartSeries.map(s => s.act + s.cls));
+        el.deptBarChart.innerHTML = chartSeries.map(s => {
+          const w = Math.round(((s.act + s.cls) / maxRooms) * 100);
+          return `<div style="margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><strong>${escapeHtml(s.name)}</strong><span>${s.act} Active / ${s.cls} Closed</span></div>
+            <div class="kpi-progress-track" style="height:10px;"><div class="kpi-progress-fill" style="width:${w}%"></div></div>
+          </div>`;
+        }).join('');
+      } else {
+        const maxVal = Math.max(1, ...chartSeries.map(s => s.tot));
+        const rowH = 38;
+        const svgH = Math.max(120, chartSeries.length * rowH + 14);
+        const barsSvg = chartSeries.map((s, idx) => {
+          const y = 10 + idx * rowH;
+          const billW = Math.max(2, Math.round((s.tot / maxVal) * 210));
+          const pendW = Math.round((s.pend / maxVal) * 210);
+          const shortName = s.name.length > 15 ? s.name.slice(0, 14) + '..' : s.name;
+          return `
+            <text x="0" y="${y + 12}" fill="currentColor" font-size="11" font-weight="700">${escapeHtml(shortName)}</text>
+            <rect x="115" y="${y + 2}" width="${billW}" height="10" rx="4" fill="#0f766e"></rect>
+            <rect x="115" y="${y + 15}" width="${Math.max(pendW, s.pend > 0 ? 3 : 0)}" height="8" rx="4" fill="#dc2626"></rect>
+            <text x="${122 + billW}" y="${y + 12}" fill="currentColor" font-size="10.5" font-weight="700">${escapeHtml(formatINR(s.tot))}</text>
+            <text x="${122 + pendW}" y="${y + 23}" fill="#dc2626" font-size="10">${s.pend > 0 ? 'Due ' + escapeHtml(formatINR(s.pend)) : 'Cleared'}</text>
+          `;
+        }).join('');
+        el.deptBarChart.innerHTML = `<svg viewBox="0 0 430 ${svgH}" width="100%" height="${svgH}" style="display:block;color:var(--text);">${barsSvg}</svg>`;
+      }
+    }
+
+    // Render Pure SVG Collection & Occupancy Rings
+    if (el.collectionDonutSvg) {
+      const colPct = grandBill > 0 ? Math.min(100, Math.round((grandPaid / grandBill) * 100)) : 100;
+      const occPctAll = grandCap > 0 ? Math.min(100, Math.round((grandOcc / grandCap) * 100)) : 0;
+      const r = 34;
+      const c = 2 * Math.PI * r;
+      const colDash = ((colPct / 100) * c).toFixed(1);
+      const occDash = ((occPctAll / 100) * c).toFixed(1);
+      el.collectionDonutSvg.innerHTML = `
+        <div class="rings-row">
+          <div class="ring-box">
+            <svg width="88" height="88" viewBox="0 0 88 88">
+              <circle cx="44" cy="44" r="${r}" fill="none" stroke="var(--border)" stroke-width="8"></circle>
+              <circle cx="44" cy="44" r="${r}" fill="none" stroke="#16a34a" stroke-width="8" stroke-linecap="round"
+                stroke-dasharray="${colDash} ${c.toFixed(1)}" transform="rotate(-90 44 44)"></circle>
+              <text x="44" y="48" text-anchor="middle" fill="var(--text)" font-size="15" font-weight="800">${showBill ? colPct + '%' : '—'}</text>
+            </svg>
+            <div style="font-size:12px;font-weight:700;">Rent Collected</div>
+            <div class="ring-sub">${showBill ? `${formatINR(grandPaid)} / ${formatINR(grandBill)}` : 'Restricted'}</div>
+          </div>
+          <div class="ring-box">
+            <svg width="88" height="88" viewBox="0 0 88 88">
+              <circle cx="44" cy="44" r="${r}" fill="none" stroke="var(--border)" stroke-width="8"></circle>
+              <circle cx="44" cy="44" r="${r}" fill="none" stroke="#0284c7" stroke-width="8" stroke-linecap="round"
+                stroke-dasharray="${occDash} ${c.toFixed(1)}" transform="rotate(-90 44 44)"></circle>
+              <text x="44" y="48" text-anchor="middle" fill="var(--text)" font-size="15" font-weight="800">${occPctAll}%</text>
+            </svg>
+            <div style="font-size:12px;font-weight:700;">Seat Occupancy</div>
+            <div class="ring-sub">${grandOcc} / ${grandCap} Beds Occupied</div>
+          </div>
+        </div>
+      `;
+    }
   }
 
   function switchNavView(view) {
@@ -3648,7 +4557,8 @@ body {
     const vis = getVisibleRooms();
     const closedTotal = vis.filter(r => (r.roomStatus || 'Active') !== 'Active').length;
     el.navClosedBadge.textContent = closedTotal;
-    el.storageHealthText.textContent = `IndexedDB Safe • ${rooms.length} Total`;
+    updateStorageIndicators();
+    updateAuditBadge();
   }
 
   function renderKPIs() {
@@ -4357,9 +5267,11 @@ body {
     if (existingId) {
       const idx = rooms.findIndex(x => x.id === existingId);
       if (idx !== -1) rooms[idx] = roomData;
+      logAudit('Room Updated', `${roomData.roomName} (${roomData.siteName})`, `Status: ${roomData.paymentStatus}${txnId ? ', Txn: ' + txnId : ''}`, roomData.department);
       showToast('Room updated successfully!');
     } else {
       rooms.unshift(roomData);
+      logAudit('Room Added', `${roomData.roomName} (${roomData.siteName})`, `Owner: ${roomData.ownerName}, Rent: ${formatINR(roomData.roomRent)}`, roomData.department);
       showToast('New room added successfully!');
     }
 
@@ -4524,6 +5436,7 @@ body {
     r.paymentHistory.push({ date: dt, amount: amt, mode, txnId, note });
 
     saveRooms();
+    logAudit('Payment Recorded', `${r.roomName} (${r.siteName})`, `Paid ${formatINR(amt)} via ${mode} | Txn: ${txnId} (${r.paymentStatus})`, r.department);
     closeModal(el.payModal);
     closeModal(el.detailModal);
     render();
@@ -4562,6 +5475,7 @@ body {
     r.paymentHistory = [];
 
     saveRooms();
+    logAudit('Month Rollover', `${r.roomName} (${r.siteName})`, `Rolled over to ${formatMonthLabel(nextMonthStr)}`, r.department);
     closeModal(el.detailModal);
     render();
     showToast(`Rolled over to ${formatMonthLabel(nextMonthStr)}! Update current meter reading when ready.`);
@@ -4579,9 +5493,37 @@ body {
     r.roomStatus = isAct ? 'Inactive' : 'Active';
     r.closedDate = isAct ? toLocalDateStr(new Date()) : '';
     saveRooms();
+    logAudit(isAct ? 'Room Closed' : 'Room Activated', `${r.roomName} (${r.siteName})`, `Marked ${r.roomStatus}`, r.department);
     closeModal(el.detailModal);
     render();
     showToast(isAct ? `Room "${r.roomName}" closed (Inactive).` : `Room "${r.roomName}" is now Active!`);
+  }
+
+  function copyAllPendingReminders() {
+    const showBill = canSeeBilling();
+    const showMaster = canSeeMaster();
+    const pendingList = getVisibleRooms()
+      .filter(r => (r.roomStatus || 'Active') === 'Active')
+      .map(r => ({ room: r, metrics: computeRoomMetrics(r) }))
+      .filter(x => x.room.paymentStatus !== 'Paid')
+      .sort((a, b) => (a.metrics.diffDays ?? 999) - (b.metrics.diffDays ?? 999));
+
+    if (!pendingList.length) {
+      showToast('No pending payments to copy!');
+      return;
+    }
+
+    const lines = [
+      `*RoomTrack Pro — Pending Payment Summary (${pendingList.length} Rooms)*`,
+      `Generated: ${new Date().toLocaleDateString('en-IN')}`,
+      ''
+    ];
+    pendingList.forEach(({ room: r, metrics: m }, idx) => {
+      const amtPart = showBill ? ` | Bal: ${formatINR(m.balanceDue)}` : '';
+      const upiPart = showMaster && r.upiId ? ` | UPI: ${r.upiId}` : '';
+      lines.push(`${idx + 1}. *${r.roomName}* [${r.department || 'Other'}] — ${r.siteName} | Due: ${formatDisplayDate(r.dueDate)} (${m.dueLabel})${amtPart} | Owner: ${r.ownerName} (${r.ownerPhone})${upiPart}`);
+    });
+    copyText(lines.join('\n'), `Copied summary of ${pendingList.length} pending room(s)!`);
   }
 
   // ---- Reminders Modal & Browser Notifications ----
@@ -4870,6 +5812,7 @@ body {
 
         rooms = [...imported, ...rooms];
         saveRooms();
+        logAudit('CSV Bulk Import', `${imported.length} Room(s)`, 'Imported via Excel CSV');
         activePage = 1;
         render();
         showToast(`Imported ${imported.length} room(s) from CSV!`);
@@ -4968,6 +5911,7 @@ body {
     });
     selectedIds.clear();
     saveRooms();
+    logAudit(`Bulk Room ${targetState === 'Inactive' ? 'Close' : 'Activate'}`, `${count} Room(s)`, `Set status to ${targetState}`);
     render();
     showToast(`${count} room(s) updated to ${targetState}!`);
   }
@@ -4999,6 +5943,7 @@ body {
     });
     selectedIds.clear();
     saveRooms();
+    logAudit('Bulk Rollover', `${count} Room(s)`, 'Rolled over to next billing month');
     render();
     showToast(`Rolled over ${count} room(s) to next month!`);
   }
@@ -5067,6 +6012,9 @@ body {
     el.loginForm.reset();
     render();
     showToast(`Welcome, ${matched.displayName}!`);
+    if (cloudConfig.mode !== 'local' && cloudConfig.url && cloudConfig.autoSync) {
+      syncFromCloud(true);
+    }
   }
 
   function handleLogout() {
@@ -5213,6 +6161,30 @@ body {
     });
 
     document.getElementById('btnTestNotification').addEventListener('click', () => triggerBrowserNotifications(true));
+    document.getElementById('btnCopyAllReminders').addEventListener('click', copyAllPendingReminders);
+    el.btnThemeToggle.addEventListener('click', () => {
+      const next = document.body.classList.contains('dark-theme') ? 'light' : 'dark';
+      applyTheme(next);
+    });
+    el.btnResetFilters.addEventListener('click', resetAllFilters);
+
+    // Keyboard Shortcuts: Ctrl+K or / focuses search, Esc closes modals
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        if (currentUser) {
+          e.preventDefault();
+          el.searchInput.focus();
+          el.searchInput.select();
+        }
+      } else if (e.key === '/' && currentUser && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        el.searchInput.focus();
+      } else if (e.key === 'Escape') {
+        [el.roomModal, el.detailModal, el.remindersModal, el.payModal, el.usersModal, el.auditModal, el.storageModal].forEach(m => {
+          if (m && !m.classList.contains('hidden')) closeModal(m);
+        });
+      }
+    });
 
     // Backup Dropdown
     const dataMenu = document.getElementById('dataMenu');
@@ -5351,11 +6323,45 @@ body {
       });
     });
 
-    [el.roomModal, el.detailModal, el.remindersModal, el.payModal, el.usersModal].forEach(modal => {
+    [el.roomModal, el.detailModal, el.remindersModal, el.payModal, el.usersModal, el.auditModal, el.storageModal].forEach(modal => {
       modal.addEventListener('click', e => {
         if (e.target === modal) closeModal(modal);
       });
     });
+
+    // Storage & Cloud Sync Modal Listeners
+    document.getElementById('navStorage').addEventListener('click', () => {
+      el.appSidebar.classList.remove('open');
+      el.sidebarOverlay.classList.remove('open');
+      openStorageModal();
+    });
+    el.btnSidebarStorage.addEventListener('click', openStorageModal);
+    document.getElementById('btnOpenStorageModal').addEventListener('click', openStorageModal);
+    el.btnLinkLocalFile.addEventListener('click', linkLocalBackupFile);
+    el.btnSaveLinkedFile.addEventListener('click', () => writeLinkedFileNow(false));
+    el.btnStorageExportJson.addEventListener('click', exportJSON);
+    el.btnCopyGasCode.addEventListener('click', () => copyText(GAS_SCRIPT_SNIPPET, 'Google Apps Script code copied!'));
+    document.getElementById('btnSaveCloudConfig').addEventListener('click', () => {
+      const mode = el.cloudModeSelect.value;
+      const url = el.cloudUrlInput.value.trim();
+      const secret = el.cloudSecretInput.value.trim();
+      const autoSync = el.cloudAutoSyncCheck.checked;
+      if (mode !== 'local' && !url) {
+        showToast('Please paste your Google Apps Script Web App URL or endpoint.');
+        el.cloudUrlInput.focus();
+        return;
+      }
+      cloudConfig.mode = mode;
+      cloudConfig.url = url;
+      cloudConfig.secret = secret;
+      cloudConfig.autoSync = autoSync;
+      cloudConfig.lastSyncStatus = mode === 'local' ? 'Switched to Local Browser Only mode.' : 'Settings saved! Now click Push or Pull to sync.';
+      saveCloudConfig();
+      refreshStorageModalUI();
+      showToast('Storage & Cloud settings saved!');
+    });
+    document.getElementById('btnCloudPush').addEventListener('click', () => syncToCloud(false));
+    document.getElementById('btnCloudPull').addEventListener('click', () => syncFromCloud(false));
 
     // Sidebar Navigation & Mobile Drawer
     document.querySelectorAll('.sidebar-nav .nav-item[data-nav]').forEach(btn => {
@@ -5366,6 +6372,21 @@ body {
       el.appSidebar.classList.remove('open');
       el.sidebarOverlay.classList.remove('open');
       openRemindersModal();
+    });
+    document.getElementById('navAuditLog').addEventListener('click', () => {
+      el.appSidebar.classList.remove('open');
+      el.sidebarOverlay.classList.remove('open');
+      openAuditModal();
+    });
+    document.getElementById('btnClearAudit').addEventListener('click', () => {
+      if (!isAdmin()) return;
+      if (confirm('Clear all Activity Audit Log entries?')) {
+        auditLogs = [];
+        saveAuditLogs();
+        updateAuditBadge();
+        openAuditModal();
+        showToast('Audit log cleared.');
+      }
     });
     document.getElementById('navManageUsers').addEventListener('click', () => {
       el.appSidebar.classList.remove('open');
@@ -5453,8 +6474,11 @@ body {
   }
 
   // ---- Init ----
+  applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+  loadCloudConfig();
   loadUsers();
   loadRooms();
+  loadAuditLogs();
   restoreSession();
   bindEvents();
   render();
