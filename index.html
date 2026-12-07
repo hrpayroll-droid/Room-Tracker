@@ -2913,11 +2913,11 @@ body.dark-theme .modal-footer {
           <h4>1. Abhi Data Kaha Store Ho Raha Hai?</h4>
           <p style="margin:6px 0;font-size:12.5px;line-height:1.5;color:var(--text-muted);">
             Default mode me data is browser ke <strong>IndexedDB (<code>RoomTrackProDB</code>)</strong> me save hota hai.
-            <strong>Google Drive par apna Master Data rakhne ke liye</strong> neeche <strong>Google Drive Cloud Sync</strong> connect karein — aapke Drive me <code>My Drive / RoomTrack Pro Database / RoomTrack-Master-Data.json</code> file automatically banegi aur <strong>Admin + 4 Departments</strong> sabhi devices par wahi live data share karenge.
+            Aapka target Google Drive Folder already configured hai (Folder ID: <code>1XXbjPTppXg6cOfs5sFlW8gARtFBT5X_k</code>) — Web App connect karte hi saara data (<code>RoomTrack-Master-Data.json</code> + <code>Backups/</code>) seedhe isi Google Drive folder me save hoga.
           </p>
-          <div id="driveLinksRow" class="hidden" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-            <a id="btnOpenDriveFolder" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">📂 Open Google Drive Folder</a>
-            <a id="btnOpenDriveFile" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">📄 View RoomTrack-Master-Data.json</a>
+          <div id="driveLinksRow" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <a id="btnOpenDriveFolder" href="https://drive.google.com/drive/folders/1XXbjPTppXg6cOfs5sFlW8gARtFBT5X_k?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">📂 Open Target Google Drive Folder</a>
+            <a id="btnOpenDriveFile" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline hidden">📄 View RoomTrack-Master-Data.json</a>
           </div>
         </div>
 
@@ -2966,9 +2966,12 @@ body.dark-theme .modal-footer {
               <button type="button" id="btnSaveCloudConfig" class="btn btn-sm btn-primary">Save Settings</button>
               <button type="button" id="btnCloudPush" class="btn btn-sm btn-success">☁️ Save to Google Drive</button>
               <button type="button" id="btnCloudPull" class="btn btn-sm btn-outline">⬇️ Load from Google Drive</button>
+              <button type="button" id="btnDriveBackupNow" class="btn btn-sm btn-indigo">🛡️ Snapshot Backup</button>
+              <button type="button" id="btnDriveListBackups" class="btn btn-sm btn-outline">📜 Drive Backups</button>
             </div>
           </div>
           <div id="cloudSyncStatusText" style="margin-top:8px;font-size:12px;color:var(--text-muted);"></div>
+          <div id="driveBackupsList" class="hidden" style="margin-top:10px;border-top:1px dashed var(--border);padding-top:10px;"></div>
 
           <details class="gas-guide-box" open>
             <summary>📁 Data Google Drive Par Kaise Save Karein? (2-Minute Setup — 1 Baar)</summary>
@@ -3720,6 +3723,7 @@ body.dark-theme .modal-footer {
     cloudUrlInput: document.getElementById('cloudUrlInput'),
     cloudAutoSyncCheck: document.getElementById('cloudAutoSyncCheck'),
     cloudSyncStatusText: document.getElementById('cloudSyncStatusText'),
+    driveBackupsList: document.getElementById('driveBackupsList'),
     driveLinksRow: document.getElementById('driveLinksRow'),
     btnOpenDriveFolder: document.getElementById('btnOpenDriveFolder'),
     btnOpenDriveFile: document.getElementById('btnOpenDriveFile'),
@@ -3890,12 +3894,46 @@ body.dark-theme .modal-footer {
   }
 
   // ---- Data Storage Diagnostics, Linked Folder File & Google Drive Sync ----
-  const GAS_SCRIPT_SNIPPET = `function doGet(e) {
+  const DEFAULT_DRIVE_FOLDER_ID = '1XXbjPTppXg6cOfs5sFlW8gARtFBT5X_k';
+  const DEFAULT_DRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1XXbjPTppXg6cOfs5sFlW8gARtFBT5X_k?usp=sharing';
+  const GAS_SCRIPT_SNIPPET = `var TARGET_FOLDER_ID = '1XXbjPTppXg6cOfs5sFlW8gARtFBT5X_k';
+
+function doGet(e) {
   var cfg = getDriveFile_();
   var secretFile = getSecretFile_(cfg.folder);
   var savedSecret = secretFile ? secretFile.getBlob().getDataAsString() : '';
   if (savedSecret && (!e || !e.parameter || e.parameter.secret !== savedSecret)) {
     return jsonOut_({ ok: false, error: 'Invalid sync passkey' });
+  }
+  var action = (e && e.parameter && e.parameter.action) || '';
+  if (action === 'listBackups') {
+    var bFolder = getBackupsFolder_(cfg.folder);
+    var it = bFolder.getFiles();
+    var list = [];
+    while (it.hasNext()) {
+      var f = it.next();
+      list.push({
+        id: f.getId(),
+        name: f.getName(),
+        updatedAt: f.getLastUpdated().toISOString(),
+        sizeKB: Math.max(1, Math.round(f.getSize() / 1024)),
+        url: f.getUrl()
+      });
+    }
+    list.sort(function(a, b) { return a.updatedAt < b.updatedAt ? 1 : -1; });
+    return jsonOut_({ ok: true, backups: list.slice(0, 30), backupsFolderUrl: bFolder.getUrl(), folderUrl: cfg.folder.getUrl() });
+  }
+  if (action === 'getBackup') {
+    var fileId = (e && e.parameter && e.parameter.fileId) || '';
+    if (!fileId) return jsonOut_({ ok: false, error: 'Missing fileId' });
+    var bf = DriveApp.getFileById(fileId);
+    return jsonOut_({
+      ok: true,
+      data: JSON.parse(bf.getBlob().getDataAsString()),
+      fileName: bf.getName(),
+      fileUrl: bf.getUrl(),
+      folderUrl: cfg.folder.getUrl()
+    });
   }
   if (!cfg.file) return jsonOut_({ ok: true, empty: true, folderUrl: cfg.folder.getUrl() });
   var raw = cfg.file.getBlob().getDataAsString();
@@ -3926,21 +3964,64 @@ function doPost(e) {
   } else {
     cfg.file = cfg.folder.createFile('RoomTrack-Master-Data.json', jsonStr, 'application/json');
   }
+  var bFolder = getBackupsFolder_(cfg.folder);
+  var tz = Session.getScriptTimeZone() || 'Asia/Kolkata';
+  var now = new Date();
+  var backupName = '';
+  if (body.action === 'backup') {
+    backupName = 'RoomTrack-Snapshot-' + Utilities.formatDate(now, tz, 'yyyy-MM-dd_HH-mm-ss') + '.json';
+    bFolder.createFile(backupName, jsonStr, 'application/json');
+  } else {
+    backupName = 'RoomTrack-Daily-' + Utilities.formatDate(now, tz, 'yyyy-MM-dd') + '.json';
+    var existing = bFolder.getFilesByName(backupName);
+    if (existing.hasNext()) {
+      existing.next().setContent(jsonStr);
+    } else {
+      bFolder.createFile(backupName, jsonStr, 'application/json');
+    }
+  }
+  pruneOldBackups_(bFolder, 30);
   return jsonOut_({
     ok: true,
     fileUrl: cfg.file.getUrl(),
     folderUrl: cfg.folder.getUrl(),
-    fileName: cfg.file.getName()
+    backupsFolderUrl: bFolder.getUrl(),
+    fileName: cfg.file.getName(),
+    backupName: backupName
   });
 }
 
 function getDriveFile_() {
-  var folderName = 'RoomTrack Pro Database';
-  var folders = DriveApp.getFoldersByName(folderName);
-  var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
+  var folder;
+  try {
+    folder = DriveApp.getFolderById(TARGET_FOLDER_ID);
+  } catch (err) {
+    var folderName = 'RoomTrack Pro Database';
+    var folders = DriveApp.getFoldersByName(folderName);
+    folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
+  }
   var files = folder.getFilesByName('RoomTrack-Master-Data.json');
   var file = files.hasNext() ? files.next() : null;
   return { folder: folder, file: file };
+}
+
+function getBackupsFolder_(parentFolder) {
+  var sub = parentFolder.getFoldersByName('Backups');
+  return sub.hasNext() ? sub.next() : parentFolder.createFolder('Backups');
+}
+
+function pruneOldBackups_(bFolder, keepCount) {
+  var it = bFolder.getFiles();
+  var arr = [];
+  while (it.hasNext()) {
+    var f = it.next();
+    arr.push({ file: f, ts: f.getLastUpdated().getTime() });
+  }
+  if (arr.length <= keepCount) return;
+  arr.sort(function(a, b) { return b.ts - a.ts; });
+  for (var i = keepCount; i < arr.length; i++) {
+    arr[i].file.setTrashed(true);
+  }
 }
 
 function getSecretFile_(folder) {
@@ -3963,7 +4044,7 @@ function jsonOut_(obj) {
           autoSync: parsed.autoSync !== false,
           lastSyncAt: parsed.lastSyncAt || '',
           lastSyncStatus: parsed.lastSyncStatus || '',
-          driveFolderUrl: parsed.driveFolderUrl || '',
+          driveFolderUrl: parsed.driveFolderUrl || DEFAULT_DRIVE_FOLDER_URL,
           driveFileUrl: parsed.driveFileUrl || ''
         };
       }
@@ -4018,11 +4099,10 @@ function jsonOut_(obj) {
         : 'Data stays on this device until synced';
     }
     if (el.driveLinksRow) {
-      const hasLinks = !!(cloudConfig.driveFolderUrl || cloudConfig.driveFileUrl);
-      el.driveLinksRow.classList.toggle('hidden', !hasLinks);
+      el.driveLinksRow.classList.remove('hidden');
       if (el.btnOpenDriveFolder) {
-        el.btnOpenDriveFolder.href = cloudConfig.driveFolderUrl || '#';
-        el.btnOpenDriveFolder.classList.toggle('hidden', !cloudConfig.driveFolderUrl);
+        el.btnOpenDriveFolder.href = cloudConfig.driveFolderUrl || DEFAULT_DRIVE_FOLDER_URL;
+        el.btnOpenDriveFolder.classList.remove('hidden');
       }
       if (el.btnOpenDriveFile) {
         el.btnOpenDriveFile.href = cloudConfig.driveFileUrl || '#';
@@ -4102,14 +4182,15 @@ function jsonOut_(obj) {
     autoCloudTimer = setTimeout(() => syncToCloud(true), 1200);
   }
 
-  async function syncToCloud(silent = false) {
+  async function syncToCloud(silent = false, action = 'sync') {
     if (cloudConfig.mode === 'local' || !cloudConfig.url) {
-      if (!silent) showToast('Enter Cloud Sync URL first and choose a Cloud Mode.');
+      if (!silent) showToast('Enter Google Drive Web App URL first.');
       return false;
     }
     try {
-      if (!silent) showToast('Syncing data to Cloud...');
+      if (!silent) showToast(action === 'backup' ? 'Creating Google Drive snapshot backup...' : 'Saving data to Google Drive...');
       const body = JSON.stringify({
+        action,
         secret: cloudConfig.secret || '',
         data: { version: 2, updatedAt: new Date().toISOString(), rooms, users, auditLogs }
       });
@@ -4123,10 +4204,13 @@ function jsonOut_(obj) {
       if (json.folderUrl) cloudConfig.driveFolderUrl = json.folderUrl;
       if (json.fileUrl) cloudConfig.driveFileUrl = json.fileUrl;
       cloudConfig.lastSyncAt = new Date().toLocaleTimeString('en-IN');
-      cloudConfig.lastSyncStatus = `Saved to Google Drive (${json.fileName || 'RoomTrack-Master-Data.json'}) at ${cloudConfig.lastSyncAt} — ${rooms.length} rooms`;
+      cloudConfig.lastSyncStatus = action === 'backup'
+        ? `Snapshot created: ${json.backupName || 'Backup JSON'} at ${cloudConfig.lastSyncAt}`
+        : `Saved to Google Drive (${json.fileName || 'RoomTrack-Master-Data.json'}) at ${cloudConfig.lastSyncAt} — ${rooms.length} rooms`;
       saveCloudConfig();
       refreshStorageModalUI();
-      if (!silent) showToast(`Saved to Google Drive (${rooms.length} rooms)!`);
+      if (!silent) showToast(action === 'backup' ? `Snapshot saved: ${json.backupName || 'Google Drive'}!` : `Saved to Google Drive (${rooms.length} rooms)!`);
+      if (action === 'backup') listDriveBackups(true);
       return true;
     } catch (err) {
       cloudConfig.lastSyncStatus = `Push failed: ${err.message || 'Network/CORS error'}`;
@@ -4136,6 +4220,82 @@ function jsonOut_(obj) {
       return false;
     }
   }
+
+  async function listDriveBackups(silent = false) {
+    if (cloudConfig.mode !== 'gas' || !cloudConfig.url) {
+      if (!silent) showToast('Connect Google Drive Web App URL first.');
+      return;
+    }
+    if (!el.driveBackupsList) return;
+    el.driveBackupsList.classList.remove('hidden');
+    el.driveBackupsList.innerHTML = '<div style="font-size:12px;color:var(--text-muted);">Loading backups from Google Drive...</div>';
+    try {
+      const sep = cloudConfig.url.includes('?') ? '&' : '?';
+      const url = `${cloudConfig.url}${sep}action=listBackups${cloudConfig.secret ? '&secret=' + encodeURIComponent(cloudConfig.secret) : ''}&_t=${Date.now()}`;
+      const res = await fetch(url);
+      const json = await res.json();
+      if (!json || json.ok === false) throw new Error((json && json.error) || 'Failed to fetch backups');
+      const backups = Array.isArray(json.backups) ? json.backups : [];
+      if (!backups.length) {
+        el.driveBackupsList.innerHTML = '<div style="font-size:12px;color:var(--text-muted);">No dated backups found yet in <code>RoomTrack Pro Database / Backups</code>. Click <strong>Snapshot Backup</strong> to create one.</div>';
+        return;
+      }
+      el.driveBackupsList.innerHTML = `
+        <div style="font-size:12px;font-weight:700;margin-bottom:6px;">Google Drive Backups (${backups.length}):</div>
+        <div style="max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;">
+          ${backups.map(b => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:12px;">
+              <div>
+                <strong>${escapeHtml(b.name)}</strong>
+                <div class="cell-sub">${escapeHtml(new Date(b.updatedAt).toLocaleString('en-IN'))} • ${b.sizeKB} KB</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <a href="${escapeHtml(b.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">Open</a>
+                <button type="button" class="btn btn-sm btn-primary" onclick="window.__rtRestoreDriveBackup('${escapeHtml(b.id)}','${escapeHtml(b.name)}')">Restore</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } catch (err) {
+      el.driveBackupsList.innerHTML = `<div style="font-size:12px;color:var(--danger);">${escapeHtml(err.message || 'Could not load Drive backups (make sure latest Apps Script is deployed).')}</div>`;
+    }
+  }
+
+  async function restoreDriveBackupById(fileId, fileName) {
+    if (!confirm(`Restore "${fileName}" from Google Drive? Current device data will be replaced with this backup.`)) return;
+    try {
+      showToast('Restoring backup from Google Drive...');
+      const sep = cloudConfig.url.includes('?') ? '&' : '?';
+      const url = `${cloudConfig.url}${sep}action=getBackup&fileId=${encodeURIComponent(fileId)}${cloudConfig.secret ? '&secret=' + encodeURIComponent(cloudConfig.secret) : ''}&_t=${Date.now()}`;
+      const res = await fetch(url);
+      const json = await res.json();
+      if (!json || json.ok === false || !json.data || !Array.isArray(json.data.rooms)) {
+        throw new Error((json && json.error) || 'Invalid backup data');
+      }
+      rooms = json.data.rooms;
+      if (Array.isArray(json.data.users) && json.data.users.length) {
+        users = json.data.users;
+        idbSet(USERS_KEY, users);
+        try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch {}
+        restoreSession();
+      }
+      if (Array.isArray(json.data.auditLogs)) {
+        auditLogs = json.data.auditLogs;
+        idbSet(AUDIT_KEY, auditLogs);
+        try { localStorage.setItem(AUDIT_KEY, JSON.stringify(auditLogs)); } catch {}
+      }
+      idbSet(STORAGE_KEY, rooms);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(rooms)); } catch {}
+      logAudit('Drive Backup Restored', fileName, `Restored ${rooms.length} room(s)`);
+      render();
+      refreshStorageModalUI();
+      showToast(`Restored ${rooms.length} rooms from ${fileName}!`);
+    } catch (err) {
+      showToast(`Restore failed: ${err.message || 'Error'}`);
+    }
+  }
+  window.__rtRestoreDriveBackup = restoreDriveBackupById;
 
   async function syncFromCloud(silent = false) {
     if (cloudConfig.mode === 'local' || !cloudConfig.url) {
@@ -6406,6 +6566,11 @@ function jsonOut_(obj) {
         mode = url.includes('script.google.com') ? 'gas' : 'json';
         el.cloudModeSelect.value = mode;
       }
+      if (url && url.includes('drive.google.com')) {
+        showToast('Yahan drive.google.com link nahi, script.google.com Web App URL daalna hai (neeche guide dekhein).');
+        el.cloudUrlInput.focus();
+        return false;
+      }
       if (mode !== 'local' && !url) {
         showToast('Please paste your Google Drive Web App URL.');
         el.cloudUrlInput.focus();
@@ -6426,10 +6591,16 @@ function jsonOut_(obj) {
       showToast('Google Drive settings saved!');
     });
     document.getElementById('btnCloudPush').addEventListener('click', () => {
-      if (applyCloudInputsFromUI()) syncToCloud(false);
+      if (applyCloudInputsFromUI()) syncToCloud(false, 'sync');
     });
     document.getElementById('btnCloudPull').addEventListener('click', () => {
       if (applyCloudInputsFromUI()) syncFromCloud(false);
+    });
+    document.getElementById('btnDriveBackupNow').addEventListener('click', () => {
+      if (applyCloudInputsFromUI()) syncToCloud(false, 'backup');
+    });
+    document.getElementById('btnDriveListBackups').addEventListener('click', () => {
+      if (applyCloudInputsFromUI()) listDriveBackups(false);
     });
 
     // Sidebar Navigation & Mobile Drawer
