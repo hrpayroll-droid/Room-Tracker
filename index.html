@@ -2912,15 +2912,19 @@ body.dark-theme .modal-footer {
         <div class="detail-box" style="margin-bottom:14px;">
           <h4>1. Abhi Data Kaha Store Ho Raha Hai?</h4>
           <p style="margin:6px 0;font-size:12.5px;line-height:1.5;color:var(--text-muted);">
-            Abhi aapka saara data isi computer/mobile ke <strong>Browser IndexedDB (<code>RoomTrackProDB</code>)</strong> me safe store hota hai (500 MB+ capacity, 400–5,000+ rooms asaani se handle karta hai).
-            Lekin <strong>alag-alag laptop/mobile</strong> (jaise Tower Crane, Hoist, RSP, DG Genset aur Admin) par <strong>ek hi shared live data</strong> chalane ke liye neeche <strong>PC/Drive Folder Link</strong> ya <strong>Google Sheet Cloud Sync</strong> connect karein.
+            Default mode me data is browser ke <strong>IndexedDB (<code>RoomTrackProDB</code>)</strong> me save hota hai.
+            <strong>Google Drive par apna Master Data rakhne ke liye</strong> neeche <strong>Google Drive Cloud Sync</strong> connect karein — aapke Drive me <code>My Drive / RoomTrack Pro Database / RoomTrack-Master-Data.json</code> file automatically banegi aur <strong>Admin + 4 Departments</strong> sabhi devices par wahi live data share karenge.
           </p>
+          <div id="driveLinksRow" class="hidden" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <a id="btnOpenDriveFolder" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">📂 Open Google Drive Folder</a>
+            <a id="btnOpenDriveFile" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">📄 View RoomTrack-Master-Data.json</a>
+          </div>
         </div>
 
         <div class="detail-box" style="margin-bottom:14px;">
-          <h4>2. PC / Google Drive / OneDrive Folder Auto-Save</h4>
+          <h4>2. Windows PC / Google Drive Desktop App Folder Link (Optional)</h4>
           <p style="margin:4px 0 10px;font-size:12px;color:var(--text-muted);">
-            Apne computer par kisi folder (ya OneDrive/Google Drive Desktop synced folder) me ek <code>.json</code> file link karein — har change par data wahan bhi auto-save hoga.
+            Agar aapke PC par <strong>Google Drive for Desktop (G:\My Drive)</strong> ya OneDrive install hai, to seedhe us folder me <code>RoomTrack-Database.json</code> link karke offline auto-save kar sakte hain.
           </p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <button type="button" id="btnLinkLocalFile" class="btn btn-sm btn-outline">📁 Link Save File on PC / Drive</button>
@@ -2932,15 +2936,15 @@ body.dark-theme .modal-footer {
 
         <div class="elec-box">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-            <strong style="font-size:13px;">3. Free Cloud Database Sync (All 4 Departments + Admin Same Data on Vercel)</strong>
+            <strong style="font-size:13px;">3. Google Drive Cloud Sync (Admin + 4 Departments Live Database)</strong>
             <span id="cloudStatusBadge" class="badge-pill badge-neutral">Off (Local Only)</span>
           </div>
           <div class="form-grid-2">
             <div class="form-group">
-              <label for="cloudModeSelect">Cloud Sync Mode</label>
+              <label for="cloudModeSelect">Google Drive / Cloud Mode</label>
               <select id="cloudModeSelect">
                 <option value="local">Off — Local Browser Only</option>
-                <option value="gas">Google Sheets Web App (Free Cloud)</option>
+                <option value="gas">Google Drive Folder (Apps Script — Free)</option>
                 <option value="json">Custom JSON REST Endpoint</option>
               </select>
             </div>
@@ -2950,30 +2954,35 @@ body.dark-theme .modal-footer {
             </div>
           </div>
           <div class="form-group">
-            <label for="cloudUrlInput">Google Apps Script Web App URL / Cloud Endpoint</label>
+            <label for="cloudUrlInput">Google Drive Web App URL (script.google.com/.../exec)</label>
             <input type="url" id="cloudUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px;">
             <label class="check-label">
               <input type="checkbox" id="cloudAutoSyncCheck" checked />
-              <span>Auto-Push on every change &amp; Auto-Pull on Login</span>
+              <span>Auto-Save to Google Drive on change &amp; Pull on Login</span>
             </label>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" id="btnSaveCloudConfig" class="btn btn-sm btn-primary">Save Settings</button>
-              <button type="button" id="btnCloudPush" class="btn btn-sm btn-success">☁️ Push Local &rarr; Cloud</button>
-              <button type="button" id="btnCloudPull" class="btn btn-sm btn-outline">⬇️ Pull Cloud &rarr; Device</button>
+              <button type="button" id="btnCloudPush" class="btn btn-sm btn-success">☁️ Save to Google Drive</button>
+              <button type="button" id="btnCloudPull" class="btn btn-sm btn-outline">⬇️ Load from Google Drive</button>
             </div>
           </div>
           <div id="cloudSyncStatusText" style="margin-top:8px;font-size:12px;color:var(--text-muted);"></div>
 
-          <details class="gas-guide-box">
-            <summary>📋 Free Google Sheet ko Cloud Database kaise banayein? (3 Easy Steps)</summary>
-            <ol style="margin:8px 0 10px 18px;padding:0;line-height:1.55;">
-              <li>Google Drive me ek naya <strong>Google Sheet</strong> banayein (naam: <code>RoomTrack Database</code>).</li>
-              <li>Menu me <strong>Extensions &rarr; Apps Script</strong> kholein, neeche button se code copy karke paste karein aur Save karein.</li>
-              <li><strong>Deploy &rarr; New deployment &rarr; Web app</strong> chunein (Execute as: <em>Me</em>, Who has access: <em>Anyone</em>) &rarr; URL copy karke upar box me paste karein aur <strong>Save Settings</strong> dabayein.</li>
+          <details class="gas-guide-box" open>
+            <summary>📁 Data Google Drive Par Kaise Save Karein? (2-Minute Setup — 1 Baar)</summary>
+            <ol style="margin:8px 0 10px 18px;padding:0;line-height:1.6;">
+              <li>Neeche <strong>📋 Copy Google Drive Script</strong> button par click karein, aur <strong>🚀 Open Google Apps Script</strong> kholein (apne Gmail/Google account se).</li>
+              <li>Purana code hata kar copied code paste karein aur <strong>Save (Ctrl+S)</strong> karein. (Ye aapke Google Drive me <code>RoomTrack Pro Database</code> folder aur <code>RoomTrack-Master-Data.json</code> file banayega.)</li>
+              <li>Upar right me <strong>Deploy &rarr; New deployment &rarr; Select type: Web app</strong> chunein:
+                <br />• Execute as: <strong>Me</strong> &nbsp;|&nbsp; Who has access: <strong>Anyone</strong> &rarr; <strong>Deploy</strong> &rarr; Permission <strong>Allow</strong> karein.</li>
+              <li>Mila hua <strong>Web app URL</strong> copy karke upar box me paste karein, Mode me <strong>Google Drive Folder</strong> chunein, <strong>Save Settings</strong> dabayein, aur <strong>☁️ Save to Google Drive</strong> par click karein!</li>
             </ol>
-            <button type="button" id="btnCopyGasCode" class="btn btn-sm btn-outline">📋 Copy Google Apps Script Code</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="btnCopyGasCode" class="btn btn-sm btn-primary">📋 Copy Google Drive Script Code</button>
+              <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">🚀 Open Google Apps Script</a>
+            </div>
           </details>
         </div>
       </div>
@@ -3711,6 +3720,9 @@ body.dark-theme .modal-footer {
     cloudUrlInput: document.getElementById('cloudUrlInput'),
     cloudAutoSyncCheck: document.getElementById('cloudAutoSyncCheck'),
     cloudSyncStatusText: document.getElementById('cloudSyncStatusText'),
+    driveLinksRow: document.getElementById('driveLinksRow'),
+    btnOpenDriveFolder: document.getElementById('btnOpenDriveFolder'),
+    btnOpenDriveFile: document.getElementById('btnOpenDriveFile'),
     btnCopyGasCode: document.getElementById('btnCopyGasCode'),
     auditModal: document.getElementById('auditModal'),
     auditModalBody: document.getElementById('auditModalBody'),
@@ -3877,45 +3889,63 @@ body.dark-theme .modal-footer {
     scheduleAutoCloudPush();
   }
 
-  // ---- Data Storage Diagnostics, Linked Folder File & Cloud Sync ----
+  // ---- Data Storage Diagnostics, Linked Folder File & Google Drive Sync ----
   const GAS_SCRIPT_SNIPPET = `function doGet(e) {
-  var sheet = getDbSheet_();
-  var secret = sheet.getRange('B1').getValue();
-  if (secret && (!e || !e.parameter || e.parameter.secret !== String(secret))) {
+  var cfg = getDriveFile_();
+  var secretFile = getSecretFile_(cfg.folder);
+  var savedSecret = secretFile ? secretFile.getBlob().getDataAsString() : '';
+  if (savedSecret && (!e || !e.parameter || e.parameter.secret !== savedSecret)) {
     return jsonOut_({ ok: false, error: 'Invalid sync passkey' });
   }
-  var lastRow = sheet.getLastRow();
-  if (lastRow < 3) return jsonOut_({ ok: true, empty: true });
-  var chunks = sheet.getRange(3, 1, lastRow - 2, 1).getValues().map(function(r){ return r[0]; }).join('');
-  if (!chunks) return jsonOut_({ ok: true, empty: true });
-  return jsonOut_({ ok: true, data: JSON.parse(chunks) });
+  if (!cfg.file) return jsonOut_({ ok: true, empty: true, folderUrl: cfg.folder.getUrl() });
+  var raw = cfg.file.getBlob().getDataAsString();
+  if (!raw) return jsonOut_({ ok: true, empty: true, folderUrl: cfg.folder.getUrl() });
+  return jsonOut_({
+    ok: true,
+    data: JSON.parse(raw),
+    fileUrl: cfg.file.getUrl(),
+    folderUrl: cfg.folder.getUrl(),
+    fileName: cfg.file.getName()
+  });
 }
 
 function doPost(e) {
   var body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
-  var sheet = getDbSheet_();
-  var existingSecret = sheet.getRange('B1').getValue();
-  if (existingSecret && body.secret !== String(existingSecret)) {
+  var cfg = getDriveFile_();
+  var secretFile = getSecretFile_(cfg.folder);
+  var savedSecret = secretFile ? secretFile.getBlob().getDataAsString() : '';
+  if (savedSecret && body.secret !== savedSecret) {
     return jsonOut_({ ok: false, error: 'Invalid sync passkey' });
   }
-  if (body.secret && !existingSecret) sheet.getRange('B1').setValue(String(body.secret));
-  var payloadStr = JSON.stringify(body.data || {});
-  var chunkSize = 40000;
-  var rows = [];
-  for (var i = 0; i < payloadStr.length; i += chunkSize) {
-    rows.push([payloadStr.slice(i, i + chunkSize)]);
+  if (body.secret && !savedSecret) {
+    cfg.folder.createFile('.roomtrack_passkey.txt', String(body.secret), MimeType.PLAIN_TEXT);
   }
-  if (sheet.getLastRow() >= 3) sheet.getRange(3, 1, sheet.getLastRow() - 2, 1).clearContent();
-  if (rows.length) sheet.getRange(3, 1, rows.length, 1).setValues(rows);
-  sheet.getRange('A2').setValue('Updated: ' + new Date().toISOString());
-  return jsonOut_({ ok: true, chunks: rows.length });
+  var jsonStr = JSON.stringify(body.data || {});
+  if (cfg.file) {
+    cfg.file.setContent(jsonStr);
+  } else {
+    cfg.file = cfg.folder.createFile('RoomTrack-Master-Data.json', jsonStr, 'application/json');
+  }
+  return jsonOut_({
+    ok: true,
+    fileUrl: cfg.file.getUrl(),
+    folderUrl: cfg.folder.getUrl(),
+    fileName: cfg.file.getName()
+  });
 }
 
-function getDbSheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sh = ss.getSheetByName('RoomTrackDB') || ss.insertSheet('RoomTrackDB');
-  sh.getRange('A1').setValue('SECRET_KEY');
-  return sh;
+function getDriveFile_() {
+  var folderName = 'RoomTrack Pro Database';
+  var folders = DriveApp.getFoldersByName(folderName);
+  var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
+  var files = folder.getFilesByName('RoomTrack-Master-Data.json');
+  var file = files.hasNext() ? files.next() : null;
+  return { folder: folder, file: file };
+}
+
+function getSecretFile_(folder) {
+  var files = folder.getFilesByName('.roomtrack_passkey.txt');
+  return files.hasNext() ? files.next() : null;
 }
 
 function jsonOut_(obj) {
@@ -3932,7 +3962,9 @@ function jsonOut_(obj) {
           secret: parsed.secret || '',
           autoSync: parsed.autoSync !== false,
           lastSyncAt: parsed.lastSyncAt || '',
-          lastSyncStatus: parsed.lastSyncStatus || ''
+          lastSyncStatus: parsed.lastSyncStatus || '',
+          driveFolderUrl: parsed.driveFolderUrl || '',
+          driveFileUrl: parsed.driveFileUrl || ''
         };
       }
     } catch {}
@@ -3947,10 +3979,10 @@ function jsonOut_(obj) {
   function updateStorageIndicators() {
     const cloudOn = cloudConfig.mode !== 'local' && !!cloudConfig.url;
     if (el.navSyncBadge) {
-      el.navSyncBadge.textContent = cloudOn ? 'Cloud' : linkedFileHandle ? 'File' : 'Local';
+      el.navSyncBadge.textContent = cloudOn ? (cloudConfig.mode === 'gas' ? 'G-Drive' : 'Cloud') : linkedFileHandle ? 'File' : 'Local';
     }
     if (el.storageHealthText) {
-      const modeLabel = cloudOn ? 'Cloud + IDB' : linkedFileHandle ? 'PC File + IDB' : 'IndexedDB Safe';
+      const modeLabel = cloudOn ? (cloudConfig.mode === 'gas' ? 'Google Drive + IDB' : 'Cloud + IDB') : linkedFileHandle ? 'PC File + IDB' : 'IndexedDB Safe';
       el.storageHealthText.textContent = `${modeLabel} • ${rooms.length} Total`;
     }
   }
@@ -3962,7 +3994,9 @@ function jsonOut_(obj) {
     const cloudOn = cloudConfig.mode !== 'local' && !!cloudConfig.url;
 
     if (el.stEngineVal) {
-      el.stEngineVal.textContent = cloudOn ? 'IndexedDB + Cloud Sync' : 'IndexedDB + Cache';
+      el.stEngineVal.textContent = cloudOn
+        ? (cloudConfig.mode === 'gas' ? 'IndexedDB + Google Drive' : 'IndexedDB + Cloud Sync')
+        : 'IndexedDB + Cache';
     }
     if (el.stLocationSub) {
       el.stLocationSub.textContent = `RoomTrackProDB${lastSavedAt ? ' • Saved ' + lastSavedAt : ''}`;
@@ -3975,13 +4009,25 @@ function jsonOut_(obj) {
     }
     if (el.stSyncVal) {
       el.stSyncVal.textContent = cloudOn
-        ? (cloudConfig.mode === 'gas' ? 'Google Sheet Cloud' : 'Custom Cloud Endpoint')
+        ? (cloudConfig.mode === 'gas' ? 'Google Drive JSON' : 'Custom Cloud Endpoint')
         : (linkedFileHandle ? 'PC File Auto-Save' : 'Local Browser Only');
     }
     if (el.stLastSyncSub) {
       el.stLastSyncSub.textContent = cloudConfig.lastSyncAt
-        ? `Last sync: ${cloudConfig.lastSyncAt}`
+        ? `Last Google Drive sync: ${cloudConfig.lastSyncAt}`
         : 'Data stays on this device until synced';
+    }
+    if (el.driveLinksRow) {
+      const hasLinks = !!(cloudConfig.driveFolderUrl || cloudConfig.driveFileUrl);
+      el.driveLinksRow.classList.toggle('hidden', !hasLinks);
+      if (el.btnOpenDriveFolder) {
+        el.btnOpenDriveFolder.href = cloudConfig.driveFolderUrl || '#';
+        el.btnOpenDriveFolder.classList.toggle('hidden', !cloudConfig.driveFolderUrl);
+      }
+      if (el.btnOpenDriveFile) {
+        el.btnOpenDriveFile.href = cloudConfig.driveFileUrl || '#';
+        el.btnOpenDriveFile.classList.toggle('hidden', !cloudConfig.driveFileUrl);
+      }
     }
     if (el.localFileStatus) {
       el.localFileStatus.textContent = linkedFileHandle
@@ -4074,11 +4120,13 @@ function jsonOut_(obj) {
       });
       const json = await res.json();
       if (!json || json.ok === false) throw new Error((json && json.error) || 'Cloud rejected upload');
+      if (json.folderUrl) cloudConfig.driveFolderUrl = json.folderUrl;
+      if (json.fileUrl) cloudConfig.driveFileUrl = json.fileUrl;
       cloudConfig.lastSyncAt = new Date().toLocaleTimeString('en-IN');
-      cloudConfig.lastSyncStatus = `Push successful at ${cloudConfig.lastSyncAt} (${rooms.length} rooms)`;
+      cloudConfig.lastSyncStatus = `Saved to Google Drive (${json.fileName || 'RoomTrack-Master-Data.json'}) at ${cloudConfig.lastSyncAt} — ${rooms.length} rooms`;
       saveCloudConfig();
       refreshStorageModalUI();
-      if (!silent) showToast(`Cloud synced (${rooms.length} rooms)!`);
+      if (!silent) showToast(`Saved to Google Drive (${rooms.length} rooms)!`);
       return true;
     } catch (err) {
       cloudConfig.lastSyncStatus = `Push failed: ${err.message || 'Network/CORS error'}`;
@@ -4103,9 +4151,11 @@ function jsonOut_(obj) {
       const res = await fetch(pullUrl);
       const json = await res.json();
       if (!json || json.ok === false) throw new Error((json && json.error) || 'Cloud pull failed');
+      if (json.folderUrl) cloudConfig.driveFolderUrl = json.folderUrl;
+      if (json.fileUrl) cloudConfig.driveFileUrl = json.fileUrl;
       const payload = json.data || json;
       if (json.empty) {
-        cloudConfig.lastSyncStatus = 'Cloud sheet is empty right now. Use "Push Local -> Cloud" first.';
+        cloudConfig.lastSyncStatus = 'Google Drive folder is empty right now. Click "Save to Google Drive" first.';
         saveCloudConfig();
         refreshStorageModalUI();
         if (!silent) showToast(cloudConfig.lastSyncStatus);
@@ -6341,27 +6391,46 @@ function jsonOut_(obj) {
     el.btnSaveLinkedFile.addEventListener('click', () => writeLinkedFileNow(false));
     el.btnStorageExportJson.addEventListener('click', exportJSON);
     el.btnCopyGasCode.addEventListener('click', () => copyText(GAS_SCRIPT_SNIPPET, 'Google Apps Script code copied!'));
-    document.getElementById('btnSaveCloudConfig').addEventListener('click', () => {
-      const mode = el.cloudModeSelect.value;
+    el.cloudUrlInput.addEventListener('input', () => {
+      const val = el.cloudUrlInput.value.trim();
+      if (val && el.cloudModeSelect.value === 'local') {
+        el.cloudModeSelect.value = val.includes('script.google.com') ? 'gas' : 'json';
+      }
+    });
+    function applyCloudInputsFromUI() {
+      let mode = el.cloudModeSelect.value;
       const url = el.cloudUrlInput.value.trim();
       const secret = el.cloudSecretInput.value.trim();
       const autoSync = el.cloudAutoSyncCheck.checked;
+      if (url && mode === 'local') {
+        mode = url.includes('script.google.com') ? 'gas' : 'json';
+        el.cloudModeSelect.value = mode;
+      }
       if (mode !== 'local' && !url) {
-        showToast('Please paste your Google Apps Script Web App URL or endpoint.');
+        showToast('Please paste your Google Drive Web App URL.');
         el.cloudUrlInput.focus();
-        return;
+        return false;
       }
       cloudConfig.mode = mode;
       cloudConfig.url = url;
       cloudConfig.secret = secret;
       cloudConfig.autoSync = autoSync;
-      cloudConfig.lastSyncStatus = mode === 'local' ? 'Switched to Local Browser Only mode.' : 'Settings saved! Now click Push or Pull to sync.';
+      saveCloudConfig();
+      return true;
+    }
+    document.getElementById('btnSaveCloudConfig').addEventListener('click', () => {
+      if (!applyCloudInputsFromUI()) return;
+      cloudConfig.lastSyncStatus = cloudConfig.mode === 'local' ? 'Switched to Local Browser Only mode.' : 'Google Drive settings saved! Click "Save to Google Drive" or "Load from Google Drive".';
       saveCloudConfig();
       refreshStorageModalUI();
-      showToast('Storage & Cloud settings saved!');
+      showToast('Google Drive settings saved!');
     });
-    document.getElementById('btnCloudPush').addEventListener('click', () => syncToCloud(false));
-    document.getElementById('btnCloudPull').addEventListener('click', () => syncFromCloud(false));
+    document.getElementById('btnCloudPush').addEventListener('click', () => {
+      if (applyCloudInputsFromUI()) syncToCloud(false);
+    });
+    document.getElementById('btnCloudPull').addEventListener('click', () => {
+      if (applyCloudInputsFromUI()) syncFromCloud(false);
+    });
 
     // Sidebar Navigation & Mobile Drawer
     document.querySelectorAll('.sidebar-nav .nav-item[data-nav]').forEach(btn => {
